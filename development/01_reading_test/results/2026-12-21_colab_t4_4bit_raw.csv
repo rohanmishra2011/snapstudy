@@ -1,0 +1,447 @@
+page,task,seconds,tokens,answer,score_0_to_2,gpu,quant
+01_cs_compression_adc_unicode.jpg,transcribe,21.4,266,"```markdown
+DATE __________
+
+2a) $640 \times 512 \times 1$
+$= 327680$ bytes
+$\frac{327680}{1024} = 320$ KiB
+
+$\begin{cases} 8 \text{ bits} = 256 \text{ colours} \\ 8 \text{ bits} = 1 \text{ byte} \end{cases}$
+
+b) Lossless compression algorithms should be used, specifically the run-length encoding (RLE) algorithm must be used. It will group together the large areas of one colour as identical elements and represent them as a single value with a count and hence this reduces the filesize of the image.
+
+3a) using a fixed number of bits, known as the sample resolution, an analogue to digital converter (ADC) measures the amplitude of the sound at given time intervals and these measurements are known as sound samples. These samples can be converted into binary code and stored in secondary storage in the computer.
+
+b) The app uses Unicode instead of ASCII because Unicode uses 16 bits to represent every character or symbol and hence there is a minimum of $2^{16}$ possible symbols or characters that Unicode can represent. ASCII uses only 7 bits to represent each character or symbol and hence there are only
+```",,Tesla T4,4bit
+01_cs_compression_adc_unicode.jpg,terms,13.5,153,"[{""term"": ""8 bits"", ""definition"": ""256 colours""}, {""term"": ""8 bits"", ""definition"": ""1 byte""}, {""term"": ""run-length encoding (RLE)"", ""definition"": ""lossless compression algorithm""}, {""term"": ""ADC"", ""definition"": ""An analogue to digital converter""}, {""term"": ""sample resolution"", ""definition"": ""known as""}, {""term"": ""sound samples"", ""definition"": ""These samples can be converted into binary code and stored in secondary storage in the computer.""}, {""term"": ""Unicode"", ""definition"": ""uses 16 bits to represent every character or symbol""}, {""term"": ""ASCII"", ""definition"": ""uses only 7 bits to represent each character or symbol""}]",,Tesla T4,4bit
+01_cs_compression_adc_unicode.jpg,diagram,10.0,102,"No, there is no diagram on this page.
+
+The page contains handwritten notes and mathematical calculations related to computer science concepts — specifically, image compression (JPEG), sound sampling, and Unicode vs. ASCII encoding. These are textual explanations and formulas, not visual diagrams.
+
+There are no illustrations, flowcharts, graphs, or schematic diagrams present. The content is purely written in blue ink on lined paper, with some annotations and boxed calculations.
+
+✅ Final Answer: **No diagram is present on this page.**",,Tesla T4,4bit
+01_cs_compression_adc_unicode.jpg,abstain,3.2,2,null,,Tesla T4,4bit
+02_physics_radiation_equations.jpg,transcribe,17.5,226,"```markdown
+DATE __/__/__
+
+Alpha particles (α)
+- Charge of 2+
+- Same as a helium nucleus $^4_2\text{He}$
+- Gamma radiation (γ)
+- electromagnetic waves
+- no charge
+
+Beta-particles (β-)
+- Fast-moving electrons
+- Charge of 1-
+- Neutron = proton + electron
+
+[Figure: Diagram showing alpha particles (α) passing through paper, then aluminum (few mm), and finally thick lead, with beta particles (β-) and gamma radiation (γ) emitted at different points.]
+
+Alpha particles → highest ionising power → highest charge, highest kinetic energy (highest mass)
+
+Alpha radiation
+$$^A_Z X \rightarrow ^{A-4}_{Z-4} X + ^4_2 \alpha$$
+
+beta radiation
+$$^A_Z X \rightarrow ^{A}_{Z+1} X + ^0_{-1} \beta$$
+
+γ-radiation
+$$^A_Z X \rightarrow ^{A}_{Z} X + ^0_0 \gamma$$
+```",,Tesla T4,4bit
+02_physics_radiation_equations.jpg,terms,11.7,140,"[{""term"": ""Alpha particles (α)"", ""definition"": ""Charge of 2+""}, {""term"": ""Beta-particles (β-)"", ""definition"": ""Fast-moving electrons""}, {""term"": ""Gamma radiation (γ)"", ""definition"": ""electromagnetic waves""}, {""term"": ""Alpha radiation"", ""definition"": ""A X → A-4 X + 4 α 2-4 2""}, {""term"": ""Beta radiation"", ""definition"": ""A X → A X + 0 β -1 Z+1""}, {""term"": ""γ-radiation"", ""definition"": ""A X → A X + 0 γ 2 Z""}]",,Tesla T4,4bit
+02_physics_radiation_equations.jpg,diagram,17.3,218,"Yes, there is a diagram on this page. It is a hand-drawn sketch illustrating the interaction of alpha particles with different materials to produce radiation.
+
+The diagram shows a horizontal line representing a material, with three distinct sections labeled above it:
+- ""paper"" (on the left)
+- ""aluminium (few mm)"" (in the middle)
+- ""thick lead"" (on the right)
+
+The diagram depicts the following process:
+- An alpha particle (α) is shown entering from the left.
+- It passes through the ""paper"" section.
+- It then passes through the ""aluminium (few mm)"" section.
+- After passing through the aluminium, it is shown as a beta particle (β⁻) exiting to the right.
+- A dashed arrow indicates that the beta particle continues to the right, where it is labeled as ""γ"" (gamma radiation).
+
+The labels in the diagram are:
+- α (alpha particle)
+- β⁻ (beta particle)
+- paper
+- aluminium (few mm)
+- thick lead
+- γ (gamma radiation)",,Tesla T4,4bit
+02_physics_radiation_equations.jpg,abstain,3.3,2,null,,Tesla T4,4bit
+03_cs_cpu_diagram.jpg,transcribe,15.0,159,"```markdown
+DATE __/__/__
+
+Opcode: The operation to carry out
+Operand: The data to use
+
+[Figure: A hand-drawn block diagram of a computer system showing Input Devices, CPU (with Control Unit, ALU, PC, MAR, MDR), and RAM, with arrows indicating data flow.]
+
+An instruction set is a list of all the commands that can be processed by a CPU
+
+Input devices are hardware components that allow users to interact with a computer system.
+
+- Barcode Scanner
+- QR Code Scanner
+- Keyboard
+- Optical Mouse
+- Microphone
+- Digital Camera
+- Touch Screen (Resistive)
+- Touch Screen (Infrared)
+- Touch Screen (Capacitive)
+- 2D Scanner
+- 3D Scanner
+```",,Tesla T4,4bit
+03_cs_cpu_diagram.jpg,terms,9.9,83,"[{""term"": ""Opcode"", ""definition"": ""The operation to carry out""}, {""term"": ""Operand"", ""definition"": ""The data to use""}, {""term"": ""An instruction set"", ""definition"": ""A list of all the commands that can be processed by a CPU""}, {""term"": ""Input devices"", ""definition"": ""Hardware components that allow users to interact with a computer system""}]",,Tesla T4,4bit
+03_cs_cpu_diagram.jpg,diagram,37.6,482,"Yes, there is a diagram on this page. It’s a hand-drawn block diagram illustrating the internal structure of a computer system, specifically focusing on the CPU and its components.
+
+Here’s a description and list of all labels in the diagram:
+
+---
+
+**Diagram Description:**
+
+The diagram shows a central rectangular box labeled **CPU**, which contains several sub-components arranged in a hierarchical or functional layout:
+
+- At the top left inside the CPU box: **Control Unit (CU)** — with a smaller box labeled **CIR** (Control Instruction Register) beneath it.
+- At the top right inside the CPU box: **ALU** (Arithmetic Logic Unit) — with a smaller box labeled **ACC** (Accumulator) beneath it.
+- Below the CU and ALU, still within the CPU box: **PC** (Program Counter), **MAR** (Memory Address Register), and **MDR** (Memory Data Register). These are shown as connected boxes with arrows indicating data flow between them.
+- To the left of the CPU box: an arrow points from **Input Devices** to the CPU.
+- To the right of the CPU box: an arrow points from the CPU to **RAM**.
+- Below the CPU box: an arrow points from the CPU to **Output Devices**.
+
+Additionally, there’s a curved arrow at the bottom right pointing from the CPU to **RAM**, suggesting data storage or retrieval.
+
+---
+
+**Labels in the Diagram:**
+
+1. **CPU** — Main processor unit.
+2. **Control Unit (CU)** — Manages control signals.
+3. **CIR** — Control Instruction Register (part of CU).
+4. **ALU** — Performs arithmetic and logical operations.
+5. **ACC** — Accumulator (part of ALU).
+6. **PC** — Program Counter.
+7. **MAR** — Memory Address Register.
+8. **MDR** — Memory Data Register.
+9. **Input Devices** — External hardware for user interaction.
+10. **Output Devices** — External hardware for displaying results.
+11. **RAM** — Random Access Memory for temporary data storage.
+
+---
+
+This diagram visually represents how input is processed by the CPU, how instructions are fetched (via PC), how data is fetched and stored (via MAR/MDR), and how results are output — forming the core operational loop of a computer system.",,Tesla T4,4bit
+03_cs_cpu_diagram.jpg,abstain,9.0,73,"The page does not show a teacher's name. The only header field on the sheet is the ""DATE"" line at the top left, and the rest of the page consists of handwritten notes and a diagram about computer hardware (CPU, RAM, input/output devices, etc.). There is no signature, name, or title identifying a teacher anywhere on the page.",,Tesla T4,4bit
+04_maths_factor_theorem.jpg,transcribe,29.6,405,"```markdown
+DATE __________
+
+# Chapter 3 ~ Mathematics
+
+## Factor theorem :-
+
+- If for a polynomial, $P(x)$, $P(c) = 0$, $x - c$ is a factor of $P(x)$
+- If for a polynomial, $P(x)$, $P(\frac{a}{b}) = 0$, $ax - b$ is a factor of $P(x)$
+
+### Exercise 3.3
+
+**Q1)**
+
+$x+1$ is a factor of $x^3 - 3x^2 - 2$ ?
+
+$x = -1$
+
+$(-1)^3 - 3(-1)^2 - 2$
+$-1 + 3 - 2 = -3 + 3 = 0$ ✓
+
+**Q4)**
+
+a)
+
+$x^2 + 3x - 10 = 0$
+
+$x^2 + 2x - 5x - 10 = 0$
+
+$x(x+2) - 5(x+2) = 0$
+
+$6x - 5(x+2) = 0$
+
+$x = 5, x = -2 \quad (a = -6, b = 1)$
+
+$8 + 4a - 2b + 30 = 0 \quad 125 + 25a + 5b + 30 = 0$
+
+$4a - 2b + 22 = 0 \quad 25a + 5b + 155 = 0$
+
+$4a - 2b = -22 \quad 2sa + 5b = -155$
+
+$2a - b = -11 \quad 5a + b = -31$
+
+$7a = -42 \quad -12 - b = -11, b = 1$
+
+$a = -6 \quad 2(-6) - b = -11$
+```",,Tesla T4,4bit
+04_maths_factor_theorem.jpg,terms,7.6,71,"[{""term"": ""Factor theorem"", ""definition"": ""If for a polynomial, P(x), P(c) = 0, xc - c is a factor of P(x)""}, {""term"": ""If for a polynomial, P(x), P(a/b) = 0, ax - b is a factor of P(x)""}]",,Tesla T4,4bit
+04_maths_factor_theorem.jpg,diagram,10.7,121,"No, there is no diagram on this page.
+
+The page contains handwritten mathematical notes and exercises related to factoring polynomials, specifically focusing on Chapter 3: Mathematics. It includes:
+
+- A definition of “Factor Theorem” with two statements.
+- Exercise 3.3 with two sub-problems (Q1 and Q4a).
+- Step-by-step algebraic solutions for factoring quadratic expressions.
+- A system of linear equations solved to find coefficients (a and b).
+- No graphical elements, diagrams, charts, or illustrations are present.
+
+All content is textual and mathematical in nature.",,Tesla T4,4bit
+04_maths_factor_theorem.jpg,abstain,9.1,91,"The page doesn't show a teacher's name. The only header information present is the ""DATE"" field at the top left, which is left blank, and the rest of the page is filled with the chapter title (""Chapter 3 – Mathematics""), the factor theorem notes, and the worked-out exercises. There's no signature, name, or other identifying mark anywhere on the page, so the writer's name can't be determined from this image.",,Tesla T4,4bit
+05_physics_stars_hubble.jpg,transcribe,19.8,228,"```markdown
+DATE __/__/__
+
+High mass star
+Nebula → protostar → stablestar → redsupergiant → supernova → neutron star (black hole)
+
+Low - mass star
+Nebula → protostar → stablestar → red giant → planetary nebula → white dwarf
+
+Hubble's constant :
+
+$$H_0 \left( s^{-1} \right) = \frac{U \left( m/s \right)}{d \left( m \right)}$$
+
+$$H_0 = 2.2 \times 10^{-18} \ s^{-1}$$
+
+20 light years away
+
+1 light year = $9.5 \times 10^{15} m$
+
+$$2.2 \times 10^{-18} = \frac{U}{9.5 \times 10^{15} s}$$
+
+$$2.2 \times 10^{-18} \times 9.5 \times 10^{15} s = 0.0209$$
+$$\approx 0.021 m/s$$
+```",,Tesla T4,4bit
+05_physics_stars_hubble.jpg,terms,11.2,105,"[{""term"": ""High mass star"", ""definition"": ""Nebula -> protostar -> stablestar -> redsupergiant -> supernova -> neutron star (black hole)""}, {""term"": ""low - mass star"", ""definition"": ""Nebula -> protostar -> stablestar -> red giant -> planetary nebula -> white dwarf""}, {""term"": ""Hubble's constant"", ""definition"": ""H0 (s^-1) = U(m/s) / d(m)""}]",,Tesla T4,4bit
+05_physics_stars_hubble.jpg,diagram,15.2,163,"No, there is no diagram on this page.
+
+The page contains handwritten notes and mathematical calculations related to astrophysics — specifically:
+
+- Evolutionary sequences for high-mass stars and low-mass stars (e.g., “Nebula → protostar → stable star → red supergiant → supernova → neutron star (black hole)”)
+- A definition of the Hubble constant: H₀ = 2.2 × 10⁻¹⁸ s⁻¹
+- A calculation involving light years and distance: 1 light year = 9.5 × 10¹⁵ m, then computing H₀ × (distance in light years) = 0.0209 m/s
+
+All content is text-based, with no diagrams, charts, or illustrations present.",,Tesla T4,4bit
+05_physics_stars_hubble.jpg,abstain,4.2,2,null,,Tesla T4,4bit
+06_history_vietnam_timeline.jpg,transcribe,16.6,208,"```markdown
+DATE __/__/____
+
+1945 anti-Japanese resistance movement
+1954 → French leave again
+1954 → peace conference
+1955 → Ngo Dinh Diem
+1962 → Kennedy helping alot
+1963 November → Diem overthrown
+August 1964 → Tonkin Gulf Resolution
+February 1965 → Operation Rolling Thunder
+March 8th 1965 → 3500 combat troops ashore at Da Nang
+1965 → La Drenq Valley
+1965 → 1972 → US bombing
+1967 → Draft introduced
+early 1968 → Tet Offensive
+First half of 1968 → 100 protests, 40,000 students
+November 1969 → 700,000 protesters in DC.
+March 16th 1968 → The My Lai Massacre
+November 1968 → Richard Nixon
+1969 - 1973, Nixon + NSA working to end war
+Jan 1973 → peace agreement in Paris
+```",,Tesla T4,4bit
+06_history_vietnam_timeline.jpg,terms,26.0,351,"[{""term"": ""1945"", ""definition"": ""anti-Japanese resistance movement""}, {""term"": ""1954"", ""definition"": ""French leave again""}, {""term"": ""1954"", ""definition"": ""peace conference""}, {""term"": ""1955"", ""definition"": ""Ngo Dinh Diem""}, {""term"": ""1962"", ""definition"": ""Kennedy helping alot""}, {""term"": ""1963 November"", ""definition"": ""Diem overthrown""}, {""term"": ""August 1964"", ""definition"": ""Tonkin Gulf Resolution""}, {""term"": ""February 1965"", ""definition"": ""Operation Rolling Thunder""}, {""term"": ""March 8th 1965"", ""definition"": ""3500 combat troops ashore at Da Nang""}, {""term"": ""1965"", ""definition"": ""La Drenq Valley""}, {""term"": ""1965-1972"", ""definition"": ""US bombing""}, {""term"": ""1967"", ""definition"": ""Draft introduced""}, {""term"": ""early 1968"", ""definition"": ""Tet Offensive""}, {""term"": ""First half of 1968"", ""definition"": ""100 protests, 40,000 students""}, {""term"": ""November 1969"", ""definition"": ""700,000 protesters in DC""}, {""term"": ""March 16th 1968"", ""definition"": ""The My Lai Massacre""}, {""term"": ""November 1968"", ""definition"": ""Richard Nixon""}, {""term"": ""1969-1973"", ""definition"": ""Nixon + NSA working to end war""}, {""term"": ""Jan 1973"", ""definition"": ""peace agreement in Paris""}]",,Tesla T4,4bit
+06_history_vietnam_timeline.jpg,diagram,22.5,298,"No, there is no diagram on this page.
+
+The image shows a handwritten list of historical events and dates, written in blue ink on lined paper. It includes entries such as:
+
+- 1945 → Anti-Japanese resistance movement  
+- 1954 → French leave again  
+- 1954 → Peace conference  
+- 1955 → Ngo Dinh Diem  
+- 1962 → Kennedy helping alot  
+- 1963 November → Diem overthrown  
+- August 1964 → Tonkin Gulf Resolution  
+- February 1965 → Operation Rolling Thunder  
+- March 8th 1965 → 3500 combat troops ashore at Da Nang  
+- 1965 → La Dren Valley  
+- 1965–1972 → US bombing  
+- 1967 → Draft introduced  
+- Early 1968 → Tet Offensive  
+- First half of 1968 → 100 protests, 40,000 students  
+- November 1969 → 700,000 protesters in DC  
+- March 16th 1968 → The My Lai Massacre  
+- November 1968 → Richard Nixon  
+- 1969–1973, Nixon + NSA working to end war  
+- Jan 1973 → peace agreement in Paris  
+
+There are no diagrams, charts, illustrations, or labeled figures present. The content is purely textual and chronological.
+
+✅ Final Answer: **No diagram is present on this page.**",,Tesla T4,4bit
+06_history_vietnam_timeline.jpg,abstain,3.3,2,null,,Tesla T4,4bit
+07_cs_packet_encryption.jpg,transcribe,14.8,182,"```markdown
+2^(128) possible characters / symbols
+represent. Hence the app users that ASCII can
+it allows the app users to send Unicode because
+and different languages to send different emojis
+enough possible languages / symbols Unicode has
+allow multiple languages and unique symbols
+
+Packet
+Packet header
+Source IP
+Destination IP
+Packet No.
+DATA
+Error checking data
+end of packet
+
+Encryption
+
+| | | |
+|---|---|---|
+| ✓ | | |
+| | ✓ | |
+| | | ✓ |
+| ✓ | | |
+
+b) The student is not fully correct because the hacker can still intercept the data as it is being transmitted over a network or the Internet.
+
+However, encryption turns this information into ciphertext and makes it meaningless without the key to decrypt it. Hence the hacker will not be able to understand the data that is stolen but still can intercept it.
+```",,Tesla T4,4bit
+07_cs_packet_encryption.jpg,terms,147.0,2048,"[{""term"": ""ASCII"", ""definition"": ""it allows the app users to send Unicode because enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages""}, {""term"": ""Unicode"", ""definition"": ""enough possible languages",,Tesla T4,4bit
+07_cs_packet_encryption.jpg,diagram,20.4,267,"Yes, there is a diagram on this page.
+
+It is a hand-drawn sketch of a **packet** (likely representing a network packet or data packet), with labeled fields and a central “DATA” section.
+
+---
+
+### Diagram Description:
+
+The diagram is titled **“Packet”** at the top. It consists of a rectangular box divided into several labeled sections:
+
+- **Packet Header** — This is the topmost section, containing four sub-labels:
+  - Source IP
+  - Destination IP
+  - Packet No.
+  - (The fourth field is blank or implied)
+
+- **DATA** — A large central area labeled “DATA”, indicating the payload or message content of the packet.
+
+- **Error Checking Data** — Located below the DATA section, this part is labeled as containing “error checking data” and “end of packet termination”.
+
+---
+
+### Labels in the Diagram:
+
+1. **Packet** (main title)
+2. **Packet Header**
+3. **Source IP**
+4. **Destination IP**
+5. **Packet No.**
+6. **DATA**
+7. **Error Checking Data**
+8. **end of packet termination**
+
+---
+
+This diagram visually represents how data is structured within a packet, including header metadata and error-checking information — useful for understanding network protocols like TCP/IP or UDP.",,Tesla T4,4bit
+07_cs_packet_encryption.jpg,abstain,7.8,75,"The page doesn't show a teacher's name. The only name-like text on it is the handwritten word ""DATE"" in the top-right corner, which is a blank field for the writer to fill in, not a person's name. There's no signature, name, or other identifying mark anywhere on the page, so I can't tell you who wrote it.",,Tesla T4,4bit
+08_english_summary_writers_effect.jpg,transcribe,11.8,133,"```markdown
+DATE __/__/__
+
+## Summary [IS]
+- No intro/ No conclusion
+- Group related points
+- Don't have to be in order
+- Fit two points into most sentences
+
+## Writers attitude [S]
+1. Overall judgement (one sentence)
+2. Detail 1 (attitude + quote)
+3. Detail 2 (attitude + quote)
+4. Detail 3 (attitude + quote)
+
+## Writers effect [IO]
+Structure: Three paragraphs, one per evidence
+For each evidence, explain the meaning in context.
+Then zoom into the implicit meaning behind each word.
+Then tie it to the effect.
+```",,Tesla T4,4bit
+08_english_summary_writers_effect.jpg,terms,16.8,212,"[{""term"": ""Summary"", ""definition"": ""No intro/ No conclusion""}, {""term"": ""Group related points"", ""definition"": ""Don't have to be in order""}, {""term"": ""Fit two points into most sentences"", ""definition"": ""No intro/ No conclusion""}, {""term"": ""Overall judgement (one sentence)"", ""definition"": ""Detail 1 (attitude + quote)""}, {""term"": ""Detail 1 (attitude + quote)"", ""definition"": ""Detail 2 (attitude + quote)""}, {""term"": ""Detail 2 (attitude + quote)"", ""definition"": ""Detail 3 (attitude + quote)""}, {""term"": ""Detail 3 (attitude + quote)"", ""definition"": ""Structure: Three paragraphs, one per evidence""}, {""term"": ""For each evidence"", ""definition"": ""For each evidence, explain the meaning in context.""}, {""term"": ""Then zoom into the implicit meaning behind each word"", ""definition"": ""Then tie it to the effect.""}]",,Tesla T4,4bit
+08_english_summary_writers_effect.jpg,diagram,8.0,76,"No, there is no diagram on this page.
+
+The page contains handwritten notes outlining essay structure and writing techniques for a “Summary,” “Writer’s Attitude,” and “Writer’s Effect” essays. It includes bullet points, numbered lists, and instructional phrases — but no visual diagrams, charts, or illustrations.
+
+Therefore, there are no labels to list because no diagram exists.",,Tesla T4,4bit
+08_english_summary_writers_effect.jpg,abstain,8.3,78,"The page doesn't show a teacher's name. The only header field on the sheet is the ""DATE"" line at the top, and the rest of the page is just handwritten notes on essay structure (Summary, Writers attitude, Writers effect) with no signature, name, or other identifying mark anywhere on it. So there's no way to tell from this image who wrote it.",,Tesla T4,4bit
+09_cs_input_output_sensors.jpg,transcribe,17.6,200,"```markdown
+DATE __/__/__
+
+Input Devices
+- Allow users to interact with a computer system
+
+Output Devices
+- Receive information from a computer system and present it to users in an understandable form
+
+Input Devices
+- Barcode Scanner
+- QR code scanner
+- Digital Camera
+- Microphone
+- Speaker
+- Optical Mouse
+- Keyboard
+- Resistive Touch Screen
+- Infrared Touch Screen
+- Capacitive Touch Screen
+- 2D Scanner
+- 3D Scanner
+
+Output Devices
+- Actuator
+- Digital Light Processing (DLP) Projector
+- Inkjet Printer
+- Laser Printer
+- LED Screen
+- LCD Screen
+- LCD Projector
+- Speaker
+- 3D Printer
+
+Sensors
+- Accelerometer
+- Flow
+- Levels
+- Proximity
+- Infrared
+- Light
+- Pressure
+- Gas
+- Humidity
+- Temperature
+- pH
+- Moisture
+- Magnetic Field
+```",,Tesla T4,4bit
+09_cs_input_output_sensors.jpg,terms,7.5,50,"[{""term"": ""Input Devices"", ""definition"": ""Allow users to interact with a computer system""}, {""term"": ""Output Devices"", ""definition"": ""Receive information from a computer system and present it to users in an understandable form""}]",,Tesla T4,4bit
+09_cs_input_output_sensors.jpg,diagram,22.0,264,"No, there is no diagram on this page.
+
+The page contains handwritten notes in blue ink, organized into three main sections:
+
+1. **Input Devices** – A list of devices that allow users to interact with a computer system (e.g., Barcode Scanner, QR code scanner, Digital Camera, Microphone, Speaker, Optical Mouse, Keyboard, Resistive Touch Screen, Infrared Touch Screen, Capacitive Touch Screen, 2D Scanner, 3D Scanner).
+
+2. **Output Devices** – A list of devices that receive information from a computer system and present it to users (e.g., Actuator, Digital Light Processing (DLP) Projector, Inkjet Printer, Laser Printer, LED Screen, LCD Screen, LCD Projector, Speaker, 3D Printer).
+
+3. **Sensors** – A list of sensors that detect physical or environmental conditions (e.g., Accelerometer, Flow, Levels, Proximity, Infrared, Light, Pressure, Gas, Humidity, Temperature, pH, Moisture, Magnetic Field).
+
+All text is written in English and appears to be part of a study or reference notebook. There are no diagrams, illustrations, charts, or visual representations — only textual lists under headings.
+
+✅ Final Answer: **No diagram is present on this page.**",,Tesla T4,4bit
+09_cs_input_output_sensors.jpg,abstain,4.2,2,null,,Tesla T4,4bit

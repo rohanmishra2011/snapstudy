@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapStudy: handwritten notes in, flashcards out</title>
+  <meta name="description" content="Photograph or upload your class notes. Patram 1.5 by BharatGen reads them and SnapStudy builds revision notes, flashcards and quizzes, all traced back to what you actually wrote.">
+  <meta name="theme-color" content="#060d22">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/notes/03_cs_cpu_diagram.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar wrap" id="top">
+    <a class="wordmark" href="#top" aria-label="SnapStudy, back to top">
+      <span class="mark" data-pin><img src="assets/logo-mark.svg" alt="" width="40" height="40"></span>
+      <span>snapstudy</span>
+    </a>
+    <nav aria-label="Sections">
+      <a class="link" href="#how">How it works</a>
+      <a class="link sign-in" href="#signin">Sign in</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO: the student's own handwriting as 20,000 points of light, turning into a brain and back -->
+    <section class="hero" aria-labelledby="hero-title" data-ink="#f1f4f7">
+      <div class="hero-field" id="hero-field" aria-hidden="true">
+        <canvas id="hero-canvas"></canvas>
+        <img class="hero-fallback" src="assets/notes/03_cs_cpu_diagram.jpg" alt="" width="900" height="1232">
+      </div>
+
+      <div class="hero-copy wrap">
+        <h1 id="hero-title" class="display lines" aria-label="Notes in. Flashcards out.">
+          <span class="line" aria-hidden="true"><span data-line style="--i:0">Notes in.</span></span>
+          <span class="line" aria-hidden="true"><span data-line style="--i:1">Flashcards out.</span></span>
+        </h1>
+        <p class="lead" data-rise style="--i:2">Photograph your class notes or upload a document. The Patram vision model reads it into a knowledge base of your notes, and SnapStudy builds revision notes, flashcards and quizzes from it, all traced back to what you actually wrote. Nothing made up.</p>
+        <div class="hero-actions" data-rise style="--i:3" id="signin">
+          <button class="google" type="button" id="google-signin">
+            <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+          <a class="ghost" href="#how">See how it works <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="signin-status small" id="signin-status" role="status"></p>
+      </div>
+
+      <p class="hero-note small">The handwriting is a real student’s ink.</p>
+    </section>
+
+    <!-- WHAT IT DOES: each word lands on the water like a drop; press anywhere for another -->
+    <section class="say" aria-labelledby="say-title">
+      <canvas aria-hidden="true"></canvas>
+      <h2 class="unseen" id="say-title">What SnapStudy does</h2>
+      <p class="unseen">You wrote it in class. SnapStudy turns it into revision notes, flashcards, quizzes and lessons.</p>
+      <p class="say-text wrap" aria-hidden="true"><span class="say-word">You</span> <span class="say-word">wrote</span> <span class="say-word">it</span> <span class="say-word">in</span> <span class="say-word" data-drop>class.</span> <span class="say-word" data-drop>SnapStudy</span> <span class="say-word">turns</span> <span class="say-word">it</span> <span class="say-word">into</span> <span class="say-word">revision</span> <span class="say-word" data-drop>notes,</span> <span class="say-word" data-drop>flashcards,</span> <span class="say-word" data-drop>quizzes</span> <span class="say-word">and</span> <span class="say-word" data-drop>lessons.</span></p>
+    </section>
+
+    <!-- HOW IT WORKS: a flowchart of dust, driven by scroll -->
+    <section class="flow" id="how" aria-labelledby="flow-title">
+      <div class="flow-stage">
+        <canvas id="flow-canvas" aria-hidden="true"></canvas>
+        <div class="flow-copy">
+          <h2 id="flow-title">How it works</h2>
+          <ol class="flow-steps">
+            <li>Snap a page of notes, or upload a document.</li>
+            <li>The Patram vision model reads every line.</li>
+            <li>What it reads becomes your own knowledge base.</li>
+            <li>Your revision notes, flashcards and quizzes are built from it.</li>
+          </ol>
+        </div>
+        <div class="flow-labels" aria-hidden="true">
+          <span data-node="0">Handwritten notes</span>
+          <span data-node="1">Documents</span>
+          <span data-node="2">The Patram vision model</span>
+          <span data-node="3">Revision notes</span>
+          <span data-node="4">Flashcards</span>
+          <span data-node="5">Quizzes</span>
+          <span data-node="6">Your knowledge base</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTIONS: the few things to know before signing up -->
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <div class="faq-grid">
+        <h2 id="faq-title" data-words>Before you sign up</h2>
+        <div class="faq-list">
+          <details class="faq-item" name="faq">
+            <summary><span>Which subjects does it work for?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Anything you write by hand or have as a document. We tested it on real pages of Computer Science, Physics, Maths, History and English notes, diagrams and equations included.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>Can I upload a PDF instead?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Yes. Take a photo of the page, or upload a scan or a PDF. A photo sent over WhatsApp, tilted and all, is fine.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>How long does a page take?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>About 18 seconds for the Patram vision model to read a page into your knowledge base. Your revision notes, flashcards and quiz are built from that.</p></div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary><span>Will it make things up?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Every note, card and question comes from what is on your page. When we asked about something that wasn’t on any of nine test pages, it said so nine times out of nine.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot chapter" data-ink="#f1f4f7">
+    <div class="wrap">
+      <div class="foot-top">
+        <p>SnapStudy turns handwritten class notes and documents into revision notes, flashcards and quizzes.</p>
+        <p>Reads with Patram 1.5 by BharatGen, on a free 16&nbsp;GB GPU.</p>
+        <p>Entry for the Patram Innovision Hackathon, Track&nbsp;4: Built for Bharat.</p>
+        <a class="link-plain to-top" href="#top">Back to top</a>
+      </div>
+      <a class="foot-mark" href="#top" aria-label="SnapStudy, back to top">
+        <b class="mark" data-pin><img src="assets/logo-mark.svg" alt="" width="200" height="200"></b>
+        <span>snapstudy</span>
+      </a>
+      <div class="foot-meta small">
+        <p><a class="link-plain" href="#how">How it works</a> · <a class="link-plain" href="#questions">Questions</a></p>
+        <p>India, 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/motion.js" defer></script>
+  <script type="module" src="js/hero-particles.js"></script>
+  <script type="module" src="js/how-flow.js"></script>
+  <script type="module" src="js/home-fx.js"></script>
+</body>
+</html>

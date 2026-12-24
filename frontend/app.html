@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your notes · SnapStudy</title>
+  <meta name="description" content="Your class notes, read by the Patram vision model, with the revision notes, flashcards and quizzes made from them.">
+  <meta name="theme-color" content="#f1f4f7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@14.1.3/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/drawings.js"></script>
+  <script defer src="js/editor.js"></script>
+  <script defer src="js/lesson.js"></script>
+  <script defer src="js/loading.js"></script>
+  <script defer src="js/app.js"></script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <script type="module" src="js/app-fx.js"></script>
+</head>
+<body>
+  <canvas class="land" id="land" aria-hidden="true"></canvas>
+  <a class="skip" href="#view">Skip to content</a>
+  <div class="shell">
+    <aside class="side">
+      <a class="wordmark" href="#/" aria-label="SnapStudy, your notes">
+        <span class="mark" data-pin><img src="assets/logo-mark.svg" alt="" width="32" height="32"></span><span>snapstudy</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="library"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2v11H6a2 2 0 0 1-2-2zM4 14.5a2 2 0 0 1 2-2h9.5M7.5 7h4.5"/></svg>Notes</a>
+        <a href="#/cards" data-nav="cards"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6.5" width="12" height="9.5" rx="1.5"/><path d="M6 6.500V5A1.500 1.500 0 0 1 7.500 3.500H16A1.500 1.500 0 0 1 17.500 5v6A1.500 1.500 0 0 1 16 12.500h-1.500"/></svg>Flashcards</a>
+        <a href="#/quiz" data-nav="quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500l1.500 1.500L7 4M3 13.500l1.500 1.500L7 12M10 5.500h7M10 13.500h7"/></svg>Quiz</a>
+      </nav>
+      <!-- Google sign-in fills this in once the keys exist -->
+      <p class="account" id="account"><strong>Not signed in</strong><span id="saved">Saved in this browser only</span></p>
+    </aside>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <input id="file" type="file" multiple hidden accept="image/jpeg,image/png,image/webp,application/pdf,.pdf">
+  <div class="dropping" id="dropping" hidden><p>Drop your pages anywhere</p></div>
+  <dialog class="loading" id="loading" tabindex="-1" autofocus aria-labelledby="loading-title">
+    <h2 id="loading-title">Patram is reading your notes</h2>
+    <p id="loading-step" aria-live="polite"></p>
+    <!-- a teacher's red highlighter: each stroke is drawn by js/loading.js as the reading moves on -->
+    <svg class="grade" viewBox="0 0 330 230" aria-hidden="true">
+      <defs><filter id="marker" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+      <g filter="url(#marker)">
+        <path pathLength="1" d="M34 208C62 150 88 88 112 24C138 84 160 146 186 204"/>
+        <path pathLength="1" d="M52 146C92 137 134 134 180 137"/>
+        <path pathLength="1" d="M264 62C261 94 261 124 265 158"/>
+        <path pathLength="1" d="M216 113C246 107 280 106 314 109"/>
+      </g>
+    </svg>
+    <p class="percent" id="loading-bar" role="progressbar" aria-label="Reading your notes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loading-n">0</span>%</p>
+    <button class="text-btn" type="button" id="loading-hide">Keep going in the background</button>
+  </dialog>
+  <p class="toast" id="toast" role="status"></p>
+  <noscript>SnapStudy needs JavaScript to show your notes.</noscript>
+</body>
+</html>

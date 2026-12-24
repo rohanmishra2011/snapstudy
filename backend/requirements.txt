@@ -1,0 +1,14 @@
+# Web app + pipeline (CPU parts)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pillow>=10
+numpy>=1.26
+opencv-python-headless>=4.9
+pymupdf>=1.24
+# Patram 1.5 (GPU) - versions from the model card
+transformers==4.57.6
+accelerate
+einops
+huggingface_hub
+bitsandbytes

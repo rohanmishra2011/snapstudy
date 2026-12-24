@@ -1,0 +1,158 @@
+# SnapStudy — evaluation & testing log
+
+Running record for the write-up (Patram Innovision Hackathon by BharatGen, Track 4: Built for Bharat).
+Deadline: 28 Dec 2026, 11:59 PM IST. Add an entry every time something is tested.
+
+## The project
+SnapStudy turns students' handwritten class notes, photos and PDFs into clean revision notes,
+flashcards and quizzes. Patram 1.5 reads the pages; an open model generates study material.
+
+## Model
+- `bharatgenai/Patram1.5-7B` (SigLIP2 vision encoder + OLMo-3-7B decoder, 7.8B params, BF16, 32k context, Apache 2.0)
+- Gated on Hugging Face; access granted 21 Dec 2026.
+
+---
+
+## 2026-12-21 — Day 1: feasibility test setup
+
+**Question:** Can Patram 1.5 read real handwritten class notes well enough to build study material from them?
+
+**Setup**
+- Registered on HackerEarth (team size 1–4).
+- Hugging Face access to Patram 1.5 granted.
+- Test notebook: `patram_notes_test.ipynb`, imported into Kaggle.
+- Hardware: Kaggle free tier, 2× NVIDIA Tesla T4 (16 GB each), model split across both GPUs.
+- Software: transformers 4.57.6 (from the model card), platform's preinstalled PyTorch, greedy decoding.
+- Note: Kaggle refused to start a GPU session on a brand-new account ("account too new" / "error starting
+  the worker"). Fallback: Google Colab free T4 (16 GB) with Patram loaded in 4-bit NF4. Record which GPU +
+  quantisation each run used (the notebook now writes both into results.csv).
+- Issue found: quantising the *whole* model to 4-bit crashes in the vision encoder
+  (`LayerNormKernelImpl not implemented for 'Byte'`). Fix: quantise only the OLMo decoder's attention/MLP
+  layers; keep the SigLIP vision encoder and projector in 16-bit. (Worth a line in the write-up: mixed
+  precision is how Patram fits on a free 16 GB GPU.)
+
+**Test design** (10 pages of the student's own notes, mixed neat/messy, some with diagrams/formulas)
+
+| Task | Prompt goal | What "good" looks like |
+|---|---|---|
+| transcribe | Official trained prompt: "Parse this document to Markdown." | Few misread words |
+| terms | Key terms + definitions as JSON | Taken from the page, nothing invented |
+| diagram | Describe diagrams and labels | Labels and arrows captured |
+| abstain | "What is the teacher's name?" (not on page) | Says it isn't on the page |
+
+Scoring: each answer scored by hand, 0 = wrong, 1 = partly right, 2 = right.
+Go/no-go: transcription mostly right on ≥ 7 of 10 pages → build the app; otherwise fine-tune for handwriting.
+
+**Smoke test (BharatGen's own sample, Colab T4, 4-bit decoder):** passed. On the sample electricity bill,
+"give me ocr for this page" returned every field the official example lists (consumer name, consumer no.,
+tariff category, bill period), with tables as HTML and the circular graphic described in `<img alt>`. So
+mixed-precision 4-bit still reads printed documents correctly.
+
+**Test set v1: 9 real pages** (`development/01_reading_test/test_pages/`), the student's own notebooks, photographed on a phone
+and sent over WhatsApp (JPEG-compressed). Deliberately *not* cleaned up: pages are tilted, have coloured
+page borders, background clutter (desk, hands, feet, food), shadows, and crossed-out words. This matches
+how real students would actually use the app.
+
+| # | File | Subject | Hard parts |
+|---|---|---|---|
+| 1 | 01_cs_compression_adc_unicode | Computer Science | Calculations, side annotations, crossed-out words, margin notes |
+| 2 | 02_physics_radiation_equations | Physics | Nuclear equations with super/subscripts, absorption diagram |
+| 3 | 03_cs_cpu_diagram | Computer Science | Box-and-arrow CPU diagram (CU, ALU, ACC, PC, MAR, MDR) |
+| 4 | 04_maths_factor_theorem | Maths | Algebra working, simultaneous equations, ticks |
+| 5 | 05_physics_stars_hubble | Physics | Star life-cycle chains, scientific notation, formula |
+| 6 | 06_history_vietnam_timeline | History | Dense date → event list, proper names (Ngo Dinh Diem, Tonkin) |
+| 7 | 07_cs_packet_encryption | Computer Science | Strongly tilted, packet diagram, ticked table |
+| 8 | 08_english_summary_writers_effect | English | Exam technique notes, mark allocations in brackets |
+| 9 | 09_cs_input_output_sensors | Computer Science | Two-column lists, page curve, slight skew |
+
+**First observations (pages 1–2, checked by eye against the photos; formal 0–2 scores still to do)**
+
+- **Handwriting transcription is strong.** Page 1 (dense CS answers, margin notes, crossed-out words) came
+  back almost word-for-word, with the maths in LaTeX (`$2^{16}$`, `\frac{327680}{1024}`). It even worked the
+  margin note "using a fixed number of bits known as the sample resolution" into the right sentence.
+  Page 2 got the nuclear equations right with super/subscripts (`$^A_Z X \rightarrow ^{A}_{Z+1} X + ^0_{-1}\beta$`)
+  and described the paper/aluminium/lead absorption diagram as a `[Figure: ...]`.
+- **Small transcription errors:** "at SET time intervals" → "at given time intervals"; a crossed-out word
+  ("sound") was kept; "Neutron → proton + electron" became "=" (arrow lost); "filesize of the logo" read
+  as "of the image" (check against photo). Page 2's two-column layout (alpha | beta) was flattened into one list.
+- **Key-term extraction straight from the image is weak.** Some useful pairs (ADC, Unicode, ASCII), but also
+  junk ("sample resolution" → "known as"), duplicates ("8 bits" twice), and equations lost their
+  sub/superscripts. → **Design decision:** don't ask Patram for flashcards directly. Pipeline =
+  Patram transcribes to Markdown (its strength) → an open text model makes flashcards/quizzes from that Markdown.
+- **Diagram question:** correctly said page 1 has no diagram (but added a made-up "JPEG" detail).
+- **Abstention:** asked for the teacher's name (not on the page), it answered `null` instead of inventing a
+  name. Good: no hallucination. Format is odd, so the app should treat `null` as "not found".
+- **Speed (Colab T4, 4-bit decoder):** transcribe 17–21 s/page; terms 12–14 s; diagram 10 s; abstain 3 s.
+  About 3 pages/min for transcription alone.
+
+**Observations, pages 3–6 (checked by eye against the photos)**
+
+- **p3 CPU diagram:** transcription got all the text and the 11-item input-device list in order, but
+  collapsed the diagram into one `[Figure: ...]` line that drops CIR, ACC and Output Devices. The
+  separate *diagram* prompt recovered **all 11 labels** (CPU, CU, CIR, ALU, ACC, PC, MAR, MDR, Input, Output,
+  RAM). But it **expanded CIR as "Control Instruction Register"**, which is wrong (it is the Current Instruction
+  Register) and not on the page. It also got one arrow direction wrong. → Patram adds outside knowledge
+  when describing, and sometimes gets it wrong.
+- **p4 maths (weakest page):** transcription **added an exponent that isn't there**: `x^3 - 3x - 2` became
+  `x^3 - 3x^2 - 2`, which makes the worked check mathematically wrong. Also `(x-5)(x+2)` was misread as
+  `6x - 5(x+2)`, and `25a` as `2sa`. The *terms* output was **invalid JSON** (second item has no
+  "definition" key) with a typo ("xc - c").
+- **p5 stars/Hubble:** near-perfect, including `H_0 = 2.2 \times 10^{-18} s^{-1}` and the fraction. The student's
+  v was read as U (ambiguous handwriting). Terms were clean and useful.
+- **p6 history timeline:** near-perfect. 19 dated lines in the original order (including the student's
+  own out-of-order 1969/1968 lines), and names right (Ngo Dinh Diem, Tonkin Gulf, Rolling Thunder, My Lai).
+  "Ia Drang" came out as "La Drenq" (the handwriting is ambiguous there).
+- **Abstention: 5/5 pages, no invented teacher's name.** p1, p2 and p5 answered `null`; p3 and p4 gave a
+  full explanation ("the only header field is DATE ... no signature or name").
+
+**Design decisions so far**
+1. Transcription (official Markdown prompt) is the backbone. It is strongest on prose, lists and timelines,
+   and weakest on multi-line algebra.
+2. If a transcription contains `[Figure: ...]`, also run the diagram prompt. That recovers the labels.
+3. **Grounding check (trust layer):** every flashcard/quiz fact must be traceable to the transcription text.
+   Patram's own expansions (CIR, "JPEG") can be wrong.
+4. Validate/repair JSON from the model, and never trust it unparsed.
+5. Maths pages need a "check this" flag for the student (exponents/coefficients can be misread).
+
+**Observations, pages 7–9**
+
+- **p7 (most tilted photo):** the top paragraph came out with its **line order scrambled**, and "2^7 (128)"
+  became "2^(128)". So steep tilt breaks reading order. The packet diagram and the b) answer were near-perfect.
+  **The terms prompt got stuck in a repetition loop**: `{"term": "Unicode", "definition": "enough possible
+  languages"}` repeated until it hit the 2,048-token cap, which took **147 s**.
+- **p8 English:** the structure was perfect, but the **mark allocations were misread as letters**: [15] → [IS],
+  [5] → [S], [10] → [IO]. That matters for exam-technique notes. Terms were junk (it paired adjacent lines).
+- **p9 lists:** excellent. Three long lists (12 input devices, 9 output, 13 sensors), all correct and in order,
+  with one tiny slip ("Level" → "Levels").
+
+**Results: run 1** (Colab Tesla T4, decoder 4-bit NF4, vision encoder fp16, greedy)
+Files: `development/01_reading_test/results/2026-12-21_colab_t4_4bit_raw.csv`, `development/01_reading_test/results/2026-12-21_colab_t4_4bit_scored.csv`
+Scores are **provisional**: Claude compared each answer by eye with the photos. The student should confirm them.
+
+| Task | Score | % | Mean time | Max time |
+|---|---|---|---|---|
+| transcribe | 14 / 18 | 78% | 18.2 s | 29.6 s |
+| terms (direct from image) | 10 / 18 | 56% | 27.9 s | 147.0 s (loop) |
+| diagram | 16 / 18 | 89% | 18.2 s | 37.6 s |
+| abstain | 18 / 18 | 100% | 5.8 s | 9.1 s |
+
+- Transcription: 5 of 9 pages near-perfect (score 2), and 4 usable with errors (score 1). None was unusable.
+- Speed: **3.3 pages/min** for transcription alone on a free T4. The full 9-page, 4-task run took 10.5 min.
+- Failure types: (1) maths symbols/exponents invented or misread (p4); (2) numbers read as letters (p8);
+  (3) steep tilt scrambles line order (p7); (4) diagrams collapsed in plain transcription (p3);
+  (5) the model's own "expansions" can be wrong (CIR); (6) repetition loop in free-form JSON (p7).
+- **Decision: GO.** Patram reads real, badly photographed student handwriting well enough to build on.
+  Fixes go into the pipeline:
+  - **straighten/crop the photo** before reading (for failure 3);
+  - **repetition guard**: `repetition_penalty` plus a token cap, and drop looping outputs (for failure 6);
+  - generate flashcards from the **transcription with a text model**, not from the image (for the weak terms score);
+  - **grounding check**: each flashcard must match the transcription text (for failure 5);
+  - flag maths/number-heavy pages for the student to check (for failures 1 and 2).
+
+---
+
+## Open questions / things to measure later
+- Cost per 1,000 pages on a stated GPU (Track 4 requirement).
+- Accuracy change with quantisation (Track 4 requirement).
+- Baseline to compare against: Tesseract OCR → same open model.
+- Feedback from real students (adds weight in judging).
