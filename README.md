@@ -178,6 +178,11 @@ end. No model writes the checks that ask for a date, a missing step, a term or t
 cuts them from lines already in the notes. The rest reuse the page's own flashcards and quiz questions. Lines flagged
 "check this" or taken from a drawing are shown but never asked about.
 
+### Daily review
+
+**Today's review** brings flashcards back just before they are forgotten. A card the student knows comes back after 1, 3, 7 and 16 days.
+A card they miss comes back the next day and starts again. The dates are kept in the student's own browser (`frontend/js/review.js`).
+
 ## What is in this repository
 
 | Folder | What it holds |

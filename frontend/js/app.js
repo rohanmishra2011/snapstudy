@@ -1,6 +1,7 @@
 // SnapStudy: the app. Five screens, chosen by the address after the #:
 //   #/                      your notes            #/page/<id>/<notes|cards|quiz|read>[/<c|q><n>], or /notes/edit
 //   #/learn/<id>            a lesson on one note
+//   #/review[/<scope>]      flashcards due today (js/review.js decides the days)
 //   #/cards[/<scope>]       flashcards            #/quiz[/<scope>]        scope: s:<subject> or p:<page id>
 // The server (backend/snapstudy/server.py) reads pages one at a time: POST /api/jobs, then poll GET /api/jobs/<id>.
 (() => {
@@ -35,6 +36,7 @@
   const tint = (s) => (s === UNSORTED ? 'none' : ['pink', 'yellow', 'teal', 'blue'][subjects().filter((x) => x !== UNSORTED).indexOf(s) % 4]);
   const done = () => pages.filter((p) => p.status === 'done');
   const toLearn = (list) => list.flatMap((p) => p.flashcards || []).filter((c) => !c.known).length;
+  const dueNow = (list) => list.flatMap((p) => p.flashcards || []).filter((c) => Review.isDue(c));
   const save = (p) => Store.put(p).then(() => { if (Store.failed) $('#saved').textContent = 'Can’t save in this browser'; });
   let toastTimer;
   function tell(text) { toast.textContent = text; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 3000); }
@@ -201,7 +203,7 @@
     const caret = focus && at.matches('input[type="text"], input[type="search"]') ? [at.selectionStart, at.selectionEnd] : null;
     const typed = $('[data-editor] input', view);
     if (editing && typed) editing.value = typed.value;   // a page finishing must not wipe a half-typed name
-    const screens = { library, page: pageView, cards: cardsView, quiz: quizView, learn: learnView };
+    const screens = { library, page: pageView, cards: cardsView, review: reviewView, quiz: quizView, learn: learnView };
     document.body.dataset.screen = screens[name] ? name : 'library';
     (screens[name] || library)(...args);
     const heap = $('[data-pile]', view);
@@ -209,7 +211,7 @@
     clearTimeout(arriving); view.classList.toggle('arrive', moved);
     if (moved) { document.querySelectorAll('.go, .row-note').forEach((el, i) => el.style.setProperty('--n', i)); arriving = setTimeout(() => view.classList.remove('arrive'), 900); }
     document.querySelectorAll('[data-nav]').forEach((a) => {
-      if (a.dataset.nav === (name === 'page' || name === 'learn' ? 'library' : name)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.dataset.nav === (name === 'page' || name === 'learn' ? 'library' : name === 'review' ? 'cards' : name)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.title = `${$('h1', view)?.textContent || 'Your notes'} · SnapStudy`;
     if (focus) {
@@ -235,6 +237,7 @@
     }
     if (show.startsWith('s:') && !subjects().includes(show.slice(2))) show = '';
     const ready = scoped(show), left = toLearn(ready), cards = ready.flatMap((p) => p.flashcards || []).length;
+    const all = ready.flatMap((p) => p.flashcards || []), due = dueNow(ready).length, soon = Review.next(all);
     const qs = ready.flatMap((p) => p.quiz || []), right = qs.filter((q) => q.last === true).length, tried = qs.filter((q) => q.last !== undefined).length;
     const to = (kind) => `#/${kind}${show ? `/${encodeURIComponent(show)}` : ''}`;
     const chip = (v, label, n, colour) => `<button class="chip" type="button" data-act="show" data-show="${esc(v)}" data-key="show-${esc(v)}" aria-pressed="${v === show}"${colour ? ` data-tint="${colour}"` : ''}>${esc(label)} <span class="count">${n}</span></button>`;
@@ -245,6 +248,7 @@
       </header>
       ${noticeHTML()}
       ${cards || qs.length ? `<div class="next">
+        ${due || soon ? `<a class="go" href="${to('review')}" data-key="go-review"><span class="big">${due ? `${plural(due, 'card')} due today` : 'Nothing due today'}</span><span class="quiet">${due ? 'A quick look now keeps them in your head' : `${plural(soon.count, 'card')} ${soon.count === 1 ? 'comes' : 'come'} back ${Review.when(soon.due)}`}</span><span class="cta">${due ? 'Start today’s review' : 'See your review'}</span></a>` : ''}
         ${cards ? `<a class="go" href="${to('cards')}" data-key="go-cards"><span class="big">${left ? `${plural(left, 'card')} to learn` : 'Every card learnt'}</span><span class="meter" aria-hidden="true"><i style="width:${Math.round((1 - left / cards) * 100)}%"></i></span><span class="quiet">${cards - left} of ${cards} learnt</span><span class="cta">${left ? 'Study flashcards' : 'Go through them again'}</span></a>` : ''}
         ${qs.length ? `<a class="go" href="${to('quiz')}" data-key="go-quiz"><span class="big">${plural(qs.length, 'quiz question')}</span><span class="meter" aria-hidden="true"><i style="width:${Math.round(right / qs.length * 100)}%"></i></span><span class="quiet">${tried ? `${right} of ${tried} answered right last time` : 'Not tried yet'}</span><span class="cta">${tried ? 'Take it again' : 'Start the quiz'}</span></a>` : ''}
       </div>` : ''}
@@ -458,7 +462,7 @@
   function remade(p, got, error) {
     if (got) {
       // a card or question that came out the same keeps what the student had learnt
-      for (const c of got.flashcards) { const old = p.flashcards?.find((o) => o.front === c.front && o.back === c.back); if (old?.known !== undefined) c.known = old.known; }
+      for (const c of got.flashcards) { const old = p.flashcards?.find((o) => o.front === c.front && o.back === c.back); if (old?.known !== undefined) for (const k of ['known', 'step', 'due', 'on']) if (old[k] !== undefined) c[k] = old[k]; }
       for (const q of got.quiz) { const old = p.quiz?.find((o) => o.question === q.question && o.options[o.answer] === q.options[q.answer]); if (old?.last !== undefined) q.last = old.last; }
       const { flashcards, flashcard_report, quiz, quiz_report } = got;
       Object.assign(p, { flashcards, flashcard_report, quiz, quiz_report, basis: p.remake_from });
@@ -492,15 +496,23 @@
   const progress = (n, total) => `<div class="meter wide" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}"><i style="width:${(n / total) * 100}%"></i></div>`;
 
   // ---- flashcards ----
-  function cardsView(scope = '') {
+  const reviewView = (scope = '') => cardsView(scope, true);
+  function cardsView(scope = '', daily = false) {
+    const title = daily ? 'Today’s review' : 'Flashcards';
     const all = scoped(scope).flatMap((p) => (p.flashcards || []).map((c, i) => ({ p, c, i })));
-    if (!all.length) return nothing('Flashcards', 'flashcards');
+    if (!all.length) return nothing(title, 'flashcards');
     if (session?.kind !== 'cards') {
-      const left = all.filter((x) => !x.c.known);
-      session = { kind: 'cards', queue: left.length ? left : all, open: false, learnt: 0, total: (left.length || all.length), again: 0 };
+      const left = all.filter((x) => (daily ? Review.isDue(x.c) : !x.c.known));
+      const queue = left.length || daily ? left : all;
+      session = { kind: 'cards', queue, open: false, learnt: 0, total: queue.length, again: 0 };
     }
     const s = session, x = s.queue[0];
-    const head = `<header class="top"><div><h1>Flashcards</h1></div>${picker('cards', scope, 'flashcards')}</header>`;
+    const head = `<header class="top"><div><h1>${title}</h1>${daily ? '<p class="sub">Cards you know come back after 1, 3, 7 and 16 days. A card you miss comes back tomorrow.</p>' : ''}</div>${picker(daily ? 'review' : 'cards', scope, 'flashcards')}</header>`;
+    if (!x && daily) {
+      const soon = Review.next(all.map((y) => y.c)), fresh = all.filter((y) => y.c.known === undefined).length;
+      view.innerHTML = `${head}<div class="finish">${s.total ? `<div class="pile" data-pile="${s.total}" aria-hidden="true"></div>` : ''}<h2>${s.total ? `That’s today’s review done` : 'Nothing is due today'}</h2><p>${s.total ? `You went through ${plural(s.total, 'card')}. ` : ''}${soon ? `${plural(soon.count, 'card')} ${soon.count === 1 ? 'comes' : 'come'} back ${Review.when(soon.due)}.` : 'Study some flashcards first, and they’ll come back here on the right day.'}</p><div class="row"><a class="btn" href="#/cards${scope ? `/${encodeURIComponent(scope)}` : ''}" data-key="main">${fresh ? `Learn ${plural(fresh, 'new card')}` : 'Go to flashcards'}</a></div></div>`;
+      return;
+    }
     if (!x) {
       view.innerHTML = `${head}<div class="finish"><div class="pile" data-pile="${s.total}" aria-hidden="true"></div><h2>${plural(s.total, 'card')} learnt</h2><p>${s.again ? `You sent ${plural(s.again, 'card')} round again before getting there.` : 'All of them first time.'}</p><div class="row"><button class="btn" type="button" data-act="cards-restart" data-key="main">Go through them again</button><a class="btn plain" href="#/quiz${scope ? `/${encodeURIComponent(scope)}` : ''}">Try the quiz</a></div></div>`;
       return;
@@ -518,7 +530,7 @@
   }
   function answerCard(known) {
     const s = session, x = s.queue.shift();
-    x.c.known = known; save(x.p);
+    Review.mark(x.c, known); save(x.p);
     if (known) s.learnt++; else { s.again++; s.queue.push(x); }
     s.open = false; redraw();
   }
@@ -605,7 +617,7 @@
   function answered(x, good) {   // the first try is what counts; a miss comes round once more at the end
     const s = session;
     if (!x.again) { s.asked++; if (good) s.right++; else { s.missed.push(x); s.steps.push({ ...x, again: true }); } }
-    if (x.item) { if (x.type === 'recall') x.item.known = good; else x.item.last = good; save(s.p); }
+    if (x.item) { if (x.type === 'recall') Review.mark(x.item, good); else x.item.last = good; save(s.p); }
   }
   function learnPick(k) {
     const s = session, x = s.steps[s.at];
