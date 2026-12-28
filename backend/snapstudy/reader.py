@@ -80,7 +80,7 @@ class PatramReader:
         import gc
         import torch
 
-        if park and not self.parked:
+        if park and not self.parked and self.info.get("quant") != "8bit":  # an 8-bit model can't be moved off the GPU
             self.model.to("cpu")
             self.parked = True
         gc.collect()

@@ -100,7 +100,7 @@ Then open http://localhost:8000.
 |---|---|
 | `SNAPSTUDY_QUANT` | `auto`, `none`, `8bit` or `4bit`. Auto picks 4-bit when the GPU has less than 22 GB |
 | `SNAPSTUDY_WRITER` | The Ollama model that writes the study pack. It works with `SNAPSTUDY_DEMO=1` too |
-| `SNAPSTUDY_SWAP=1` | Keeps only one model on the GPU at a time, for when both don't fit |
+| `SNAPSTUDY_SWAP=1` | Keeps only one model on the GPU at a time, for when both don't fit. It does nothing in 8-bit, because an 8-bit model can't be moved |
 | `SNAPSTUDY_MAX_PAGES` | Most pages in one upload (20) |
 | `SNAPSTUDY_CACHE` | Where the writer's answers are kept. Use a new folder when you time it |
 
@@ -298,7 +298,7 @@ flowchart TD
 | 28 Dec | Error rates on the same 9 readings, against Tesseract | In the [results](#results-so-far) above |
 | 28 Dec | Are the saved flashcards and answers supported? | 61 of 70 flashcards and 28 of 30 quiz answers |
 | 28 Dec | Tesseract on all 35 pages | 65.2% of characters wrong |
-| Every change | 28 automatic tests for scoring, checks, review dates and resuming | All pass |
+| Every change | 29 automatic tests for scoring, checks, review dates and resuming | All pass |
 | 28 Dec | The website in a hidden browser, on desktop and phone sizes | No page errors |
 | | Patram on all 35 pages, a live study pack, 8-bit, IAM | not run yet |
 

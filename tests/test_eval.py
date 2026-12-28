@@ -155,3 +155,15 @@ def test_tesseract_is_compared_on_the_same_photos_as_patram(tmp_path):
     base = next(line.split("|")[2].strip() for line in head.splitlines() if line.startswith("| Tesseract"))
     assert base in done
     assert run_eval.subject("04_maths_factor_theorem") == "Maths"
+
+
+def test_a_blank_label_is_not_scored(tmp_path, monkeypatch):
+    (tmp_path / "labels").mkdir()
+    for n, text in (("01_a", "one two"), ("02_b", "")):
+        (tmp_path / "labels" / f"{n}.txt").write_text(f"status: unchecked\n--- text\n{text}\n--- facts\n--- diagram labels\n")
+        run_eval.save(tmp_path / "out" / "notes" / "tesseract" / f"{n}.json", {"page": n, "text": "one two", "seconds": 1.0})
+        run_eval.save(tmp_path / "out" / "notes" / "patram_4bit" / f"{n}.json", {"page": n, "text": "one two", "seconds": 1.0})
+    monkeypatch.setattr(run_eval, "LABELS", tmp_path / "labels")
+    monkeypatch.setattr(run_eval, "pages", lambda: {"01_a": None, "02_b": None})
+    md = run_eval.report(tmp_path / "out", tmp_path / "res")
+    assert "a photo and a label:** 1" in md and "(not scored):** 02_b" in md

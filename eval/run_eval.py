@@ -313,7 +313,7 @@ def grounding(writer: dict, truth: dict) -> dict | None:
             r["dropped"] += rep["dropped"]
             for it in w["quiz" if kind.startswith("quiz") else "flashcards"]:
                 r["shown"] += 1
-                if n in truth:  # against the correct text, so a card copied from a misreading is caught
+                if truth.get(n, {}).get("text"):  # against the correct text, so a card copied from a misreading is caught
                     real = truth[n]["text"] + "\n" + "\n".join(truth[n]["diagram labels"])
                     c = claim(it)
                     r["with_label"] += 1
@@ -345,7 +345,7 @@ def table(head: list[str], rows: list[list]) -> str:
 
 def report(out: Path, results: Path) -> str:
     truth, photos = labels(), pages()
-    names = [n for n in photos if n in truth]
+    names = [n for n in photos if truth.get(n, {}).get("text")]  # a label nobody has filled in yet doesn't count
     notes = score_notes(out, truth, names)
     writer = {n: w for n, w in load_all(out / "notes" / "writer").items() if n in photos}
     main = best_patram(notes)
@@ -355,7 +355,7 @@ def report(out: Path, results: Path) -> str:
           f"Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest output: {newest}.", "",
           f"- **Pages with a photo and a label:** {len(names)}" + ("" if len(names) >= TARGET else f" (the hackathon asks for at least {TARGET}, so this is not finished)"),
           f"- **Labels checked by a person:** {checked} of {len(names)}." + ("" if checked == len(names) else " Claude drafted the labels from the photos, and the ones not yet checked make these results provisional."), ""]
-    if missing := sorted(set(photos) - set(truth)):
+    if missing := sorted(set(photos) - set(names)):
         md += [f"- **Photos without a label (not scored):** {', '.join(missing)}", ""]
 
     md += ["## 1. Reading accuracy, Patram against Tesseract", ""]
