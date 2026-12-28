@@ -185,8 +185,18 @@ Scores are **provisional**: Claude compared each answer by eye with the photos. 
 **Cost** (18.2 s a page, reading the text only): $1.77 per 1,000 pages for a T4 alone at Google Cloud's on-demand price of $0.35 an hour, or
 $2.66 for an AWS g4dn.xlarge at $0.526 an hour. Prices were read on 28 and 27 Dec 2026. Links are in `eval/results/results.md`.
 
+**Later the same day: 26 new pages**
+- The student took 30 new photos of their own notes. Four showed pages already in the test (02, 05, 06 and 08), so 26 were added as pages 10 to 35:
+  English 9, Geography 9, Maths 4, History 2, Physics 1 and Computer Science 1. The test now has 35 pages.
+- The photos had no location data. Two were turned upright. None has a labelled drawing.
+- Claude drafted the correct text from the photos alone. **None of the 35 labels has been checked by a person.** `eval/labels/README.md` lists the words that
+  were hard to read.
+- Tesseract on all 35 pages: CER 65.2%, WER 106.3%, and 6 of 398 key facts exact. Patram has not read the new pages yet.
+- The text clean-up was widened before Patram read any of them, so that integrals, degrees, powers and list numbers written in two ways count as the same. On the first 9
+  pages this changed one page's CER, from 27.2% to 27.5%. The totals did not change.
+
 **Not run yet**
-- 30 or more pages. Only 9 have a photo and a label.
+- Patram on the 26 new pages.
 - Live Patram and the writer together on one GPU, and so the time for a whole study pack.
 - 8-bit against 4-bit (Track 4 asks what quantisation does to accuracy).
 - The public benchmark (100 lines from the IAM handwriting test set).

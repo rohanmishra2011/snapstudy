@@ -22,7 +22,7 @@ Patram is about 16 GB, which is too big for a free 16 GB GPU. We load its text d
 
 The test pages are my own handwritten notes, photographed on a phone and not cleaned up. Each page has a correct text to compare with, and a list of about 12 key facts that must be read exactly. The baseline is Tesseract, a free text reader, on the same photos with the same comparison rules. One script runs everything, and it can recalculate the results from the saved outputs without a GPU.
 
-**These results are provisional.** They cover 9 pages, not the 30 that Track 4 asks for. Claude, an AI model, drafted the correct text from the photos, and I have not checked it yet.
+**These results are provisional.** The test set has 35 pages, and Patram has read 9 of them so far. Claude, an AI model, drafted the correct text from the photos, and I have not checked it yet.
 
 ## Results so far
 
@@ -49,4 +49,4 @@ The test pages are my own handwritten notes, photographed on a phone and not cle
 
 ## What comes next
 
-Test on 30 or more pages with checked text. Compare facts with the page text alone, so that names Patram adds are caught. Read two-column pages one column at a time. Try it with classmates and write down what they say. Later, try notes in Hindi and Kannada.
+Check every label by hand. Compare facts with the page text alone, so that names Patram adds are caught. Read two-column pages one column at a time. Try it with classmates and write down what they say. Later, try notes in Hindi and Kannada.
