@@ -1,0 +1,27 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Antarctica
+average summer temperature = -28 C
+interior annual average = -43.5C
+coastal annual average = -10
+seasonal average range = 8C to -60C
+precipitation annual average = 166mm
+coastal areas ≈ 200mm
+inner areas around 50mm
+Humidity = 0.03%
+Strong katabatic winds which blow up snow -> visibility x
+weather is variable
+--- facts
+average summer temperature = -28 C
+interior annual average = -43.5C
+coastal annual average = -10
+8C to -60C
+precipitation annual average = 166mm
+coastal areas ≈ 200mm
+inner areas around 50mm
+Humidity = 0.03%
+Strong katabatic winds
+weather is variable
+--- diagram labels

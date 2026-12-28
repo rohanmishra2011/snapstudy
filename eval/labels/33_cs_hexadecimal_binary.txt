@@ -1,0 +1,34 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Uses of Hexadecimal
+- Often used when working with larger values. It takes fewer digits to represent a hexidecimal value than binary. More bits makes it harder for a human to read, and theyre more prone to errors copying the data over. Hexidecimal is used in MAC addresses, colour codes, error messages
+1001
+0100
+1101
+1001
+0100
+1101
+1001
+0100
+1101
+1 1 1
+00011001
+10001001
+10100010
+Overflow error: binary addition exceeds the number of available bits
+--- facts
+Uses of Hexadecimal
+working with larger values
+takes fewer digits
+harder for a human to read
+more prone to errors
+MAC addresses
+colour codes
+error messages
+00011001
+10100010
+Overflow error
+exceeds the number of available bits
+--- diagram labels

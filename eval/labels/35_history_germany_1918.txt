@@ -1,0 +1,26 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+- Sailors in Northern Germany mutinied and took over the town of Kiel. This triggered other revolts. The Kaiser's old enemies, the Socialists, led uprisings of workers and soldiers in other German ports. Soon, other German cities followed. In Bavaria, an independent Socialist Republic was declared. On November 9th 1918, the Kaiser abdicated his throne and fled to the Netherlands
+- Friedrich Ebert took over as leader of the Repubi
+Economic Impact
+- Income ((1)/(3) of 1913)
+- Production ((2)/(3) of 1913)
+- 1918 -> 50% of milk, 60% of butter and meat
+- 1918 -> 300,000 dead -> starvation + hypothermia
+- 600,000 widows, 2 million fatherless children, (1)/(3) of budget in war pensions -> 1925
+--- facts
+took over the town of Kiel
+independent Socialist Republic was declared
+November 9th 1918
+the Kaiser abdicated his throne
+Friedrich Ebert
+Income ((1)/(3) of 1913)
+Production ((2)/(3) of 1913)
+50% of milk
+300,000 dead
+600,000 widows
+2 million fatherless children
+(1)/(3) of budget in war pensions
+--- diagram labels

@@ -1,0 +1,25 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+1) ∫e^x dx = e^x + c
+2) (1)/(x) -> ln, eg. ∫(1)/(x) dx = ln x + c
+3) ∫(1)/(ax+b) dx = (1)/((d(ax+b))/(dx)) (ln(ax+b)) + c
+∫(10)/(4x+3) = 10((1)/(4))(ln 4x + 3) + c
+= (5)/(2) (ln 4x + 3) + c
+4) cos x -> sin x
+∫cos x dx = sin x + c
+5) ∫sin x dx = -cos x + c
+6) ∫sec^2 x = tan x
+--- facts
+∫e^x dx = e^x + c
+(1)/(x) -> ln
+∫(1)/(x) dx = ln x + c
+∫(1)/(ax+b) dx
+(1)/((d(ax+b))/(dx)) (ln(ax+b)) + c
+10((1)/(4))(ln 4x + 3) + c
+(5)/(2) (ln 4x + 3) + c
+∫cos x dx = sin x + c
+∫sin x dx = -cos x + c
+∫sec^2 x = tan x
+--- diagram labels

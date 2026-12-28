@@ -1,0 +1,26 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+factorising a cubic completely
+e.g. x^3 + ax^2 + bx + c
+STEP 1 -> Find the positive and negative factors of c
+STEP 2 -> test them all with the polynomial to see if 0 is obtained. If it is x - (the factor) is a factor of f(x)
+STEP 3 -> Division, STEP -> Factorise the quotient
+e.g. x^3 - 3x^2 - 13x + 15
+15 = ±1, ±3, ±15, ±15
+x - 1 is a factor
+(1)^3 - 3(1)^2 - 13 + 15
+1 - 3 + 2 = -2 + 2 = 0
+--- facts
+factorising a cubic completely
+x^3 + ax^2 + bx + c
+positive and negative factors of c
+to see if 0 is obtained
+x - (the factor)
+Division
+Factorise the quotient
+x^3 - 3x^2 - 13x + 15
+±1, ±3, ±15, ±15
+x - 1 is a factor
+(1)^3 - 3(1)^2 - 13 + 15
+--- diagram labels

@@ -1,0 +1,33 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Drainage basins
+1. Direct channel precipitation
+2. Overland flow
+3. Throughflow
+4. Groundwater flow
+- The watershed: boundary between drainage basins
+Methods of erosion
+- Abrasion
+- Attrition
+- Hydraulic action
+- Sollution
+Methods of transportation
+- Saltation
+- Traction
+- Suspension
+- Solution
+--- facts
+Direct channel precipitation
+Overland flow
+Throughflow
+Groundwater flow
+boundary between drainage basins
+Abrasion
+Attrition
+Hydraulic action
+Saltation
+Traction
+Suspension
+--- diagram labels

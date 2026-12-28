@@ -1,0 +1,35 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Climate change
+Farming
+Overfishing
+Explosive fishing
+Tourism
+Construction
+Replant
+Legally protect
+Sustainable logging
+Ecotourism
+Ganges/Bhramaputra -> Bangladesh
+Ganges -> India Namami Ganges Program
+Nassau County, Florida
+South Fletcher Avenue are only metres from the sea
+Fernandina beach lost over 50 feet of sand after Hurricane Mathew
+Great Barrier Reef Marine Park Authority
+Reef 2050 plan
+--- facts
+Climate change
+Overfishing
+Explosive fishing
+Legally protect
+Ecotourism
+Ganges/Bhramaputra -> Bangladesh
+Namami Ganges Program
+Nassau County, Florida
+lost over 50 feet of sand
+Hurricane Mathew
+Marine Park Authority
+Reef 2050 plan
+--- diagram labels

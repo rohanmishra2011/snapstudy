@@ -1,0 +1,37 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Threats to Antarctica
+- Resource exploitation
+- Overfishing
+- Tourism
+- Need for water
+- Scientific research
+- Climate change
+Impact
+- Overfishing
+- Tourism
+- Global climate system
+- Biodiversity loss
+- Ozone depletion
+- Food web collapse
+Antarctica Treaty System
+1959 -> 12 countries
+Madrid protocol -> 1991
+Marine protected areas
+Ban on mining, drilling, resource extraction
+--- facts
+Resource exploitation
+Overfishing
+Need for water
+Scientific research
+Global climate system
+Biodiversity loss
+Ozone depletion
+Food web collapse
+Antarctica Treaty System
+1959 -> 12 countries
+Madrid protocol -> 1991
+Marine protected areas
+--- diagram labels

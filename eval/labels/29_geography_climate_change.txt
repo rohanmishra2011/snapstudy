@@ -1,0 +1,37 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Temperature data
+Ice cores
+Arctic ice
+Books and art
+Tree rings
+Pollen
+Global temperature
+Rising sea levels
+Weather patterns
+Food production
+Ecosystems
+Milankovich cycle
+Volcanic eruptions
+Atmospheric dust
+Sunspot activity
+Kyoto, 1997
+- First legally binding targets to cut emmisions for richer countries however China and India did not have to cut, the USA never ratified it and Canada left in 2011
+Namami
+Bangladesh Climate Change Strategy and Action Plan (2009)
+--- facts
+Ice cores
+Tree rings
+Pollen
+Rising sea levels
+Milankovich cycle
+Volcanic eruptions
+Sunspot activity
+Kyoto, 1997
+First legally binding targets
+USA never ratified it
+Canada left in 2011
+Action Plan (2009)
+--- diagram labels

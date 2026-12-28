@@ -1,0 +1,32 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+How to breakdown evidence
+1. Evidence
+2. Explicit
+3. Implicit
+4. Method
+5. Effect.
+A full paragraph
+Point
+Evidence
+Technique
+Analysis
+Link
+Conclusion
+1. Your judgement (biggest reason, not every reason)
+--- facts
+How to breakdown evidence
+2. Explicit
+3. Implicit
+4. Method
+5. Effect
+A full paragraph
+Point
+Technique
+Analysis
+Link
+Your judgement
+biggest reason, not every reason
+--- diagram labels

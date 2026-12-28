@@ -1,0 +1,30 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Volcanic Hazards
+- Tephra
+- Pyroclastic flow
+- Lahars
+- Lava flow
+- Earthquakes
+- Toxic gasses
+- Geothermal energy
+- Fertile soil
+- Access to water from fractured rock aquifiers
+- Tourism and trade
+- Some people are too poor to move
+- Some people have family there and do not want to move.
+--- facts
+Volcanic Hazards
+Tephra
+Pyroclastic flow
+Lahars
+Toxic gasses
+Geothermal energy
+Fertile soil
+fractured rock aquifiers
+Tourism and trade
+too poor to move
+have family there
+--- diagram labels

@@ -1,0 +1,37 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Letter
+1. "Dear, ..."
+2. Two sentences about why your writing
+3. A body paragraph per bullet point
+4. Close with a final thought or request
+5. "Sincerely....", "Love......"
+Report
+1. Title
+2. Sentence of purpose
+3. Body (one paragraph per bullet) (Subheadings)
+4. Conclusion / Recommendations
+Journal
+1. A time cue that sets the moment ("Today morning.....")
+2. Body for each bullet (what happened -> how you feel now)
+3. Close (what you learnt, hope)
+Speech
+1. Hook -> Greet audience -> who you are, why your speaki
+2. Section per bullet (Firstly ...., etc)
+3. A strong final line
+--- facts
+Two sentences about why
+A body paragraph per bullet point
+final thought or request
+Sentence of purpose
+one paragraph per bullet
+Subheadings
+Conclusion / Recommendations
+A time cue
+how you feel now
+what you learnt, hope
+Hook -> Greet audience
+A strong final line
+--- diagram labels

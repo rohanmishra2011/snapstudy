@@ -1,0 +1,33 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+English Literature
+AO1 -> Knowledge of the text
+AO2 -> Understanding of the deeper meaning
+AO3 -> You explain how the writer does it
+AO4 -> Personal response
+Introduction
+Paragraph 1 -> One topic
+Paragraph 2 -> One topic
+Paragraph 3 -> One topic
+Conclusion
+Introduction
+1. Context
+2. Thesis Statement
+3. Literary Techniques.
+Topic Sentence
+[Writer] makes the moment so [key word] by showing [your idea]
+--- facts
+Knowledge of the text
+Understanding of the deeper meaning
+how the writer does it
+Personal response
+Paragraph 1 -> One topic
+Context
+Thesis Statement
+Literary Techniques
+Topic Sentence
+[Writer] makes the moment so
+by showing [your idea]
+--- diagram labels

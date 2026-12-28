@@ -1,0 +1,27 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+History
+Germany lost 13% of its land, 12.5% of its population, 48% of its iron production, 16% of its coalfield production
+Alsace Lorraine, Eupen and Malmedy, North-Schleswig, Polish corridor, Port of Danzig, Colonies, Rhineland
+1918, 1 USD = 4.2 marks
+1923, 1 USD = 4.2 trillion marks
+Russia lost 34% of its population, 54% of its industrial land, 32% of agricultural land, 6 billion marks
+1, 4, 5
+1, 2, 3 -> 2, 3 comes
+4, 5, 6 -> 4 or 5, 6 comes
+--- facts
+13% of its land
+12.5% of its population
+48% of its iron production
+16% of its coalfield production
+Alsace Lorraine
+Eupen and Malmedy
+Polish corridor
+Port of Danzig
+1923, 1 USD = 4.2 trillion
+34% of its population
+54% of its industrial land
+6 billion marks
+--- diagram labels

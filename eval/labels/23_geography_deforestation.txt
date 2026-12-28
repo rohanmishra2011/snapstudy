@@ -1,0 +1,40 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Road construction
+Settlements
+Wildfires
+Hydropower
+Agriculture
+Logging
+Selective logging
+Afforestation
+Agroforestry
+Ecotourism
+National parks
+Debt for nature swaps
+CITES
+FSC
+Road construction
+Settlements
+Wildfires
+Logging
+Agriculture
+Hydropower
+Heart of Borneo (2007)
+220,000 km^2
+--- facts
+Road construction
+Settlements
+Hydropower
+Selective logging
+Afforestation
+Agroforestry
+National parks
+Debt for nature swaps
+CITES
+FSC
+Heart of Borneo (2007)
+220,000 km^2
+--- diagram labels

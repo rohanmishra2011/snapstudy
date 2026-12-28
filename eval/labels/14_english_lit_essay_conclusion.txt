@@ -1,0 +1,17 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+In conclusion, in the poem, "Storyteller", Lochhead strikingly shows the impact of the stories by showcasing their impact on the community and the sense of togetherness seen in the poem, the nocturnal element of the stories that brings hope to the workers throughout their daily work and eases their minds. Finally, it shows the ability of the stories to manifest and cultivate identities including that of the storyteller and give people a sense of purpose in their community which I believe is the sole strongest impact of the stories.
+--- facts
+"Storyteller", Lochhead
+impact of the stories
+impact on the community
+sense of togetherness
+nocturnal element of the stories
+brings hope to the workers
+eases their minds
+manifest and cultivate identities
+a sense of purpose
+sole strongest impact
+--- diagram labels

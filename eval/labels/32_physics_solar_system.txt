@@ -1,0 +1,33 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune
+The solar system consists of
+- The sun
+- Eight planets
+- Dwarf planets
+- Natural and artificial satellites
+- Asteroids and comets
+Asteroid
+- Small rocky object, between Mars and Jupiter (asteroid belt), orbits the Sun
+Comets
+- Made of dust an ice and have highly eliptical orbits around the Sun. The ice melts as the comet nears the Sun to form a comet tail.
+4 Inner Planets -> rocky and small, 4 Outer planets -> gaseous and large
+time = (distance)/(speed) = (5.8 x 10^10)/(3 x 10^8)
+≈ 193.333
+≈ 193s
+--- facts
+Mercury, Venus, Earth, Mars
+Jupiter, Saturn, Uranus, Neptune
+Natural and artificial satellites
+Small rocky object
+between Mars and Jupiter
+Made of dust an ice
+highly eliptical orbits
+rocky and small
+gaseous and large
+time = (distance)/(speed)
+(5.8 x 10^10)/(3 x 10^8)
+≈ 193s
+--- diagram labels

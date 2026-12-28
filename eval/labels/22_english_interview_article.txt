@@ -1,0 +1,28 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Interview
+Bullet -> Questions
+- Start by responding directly
+- Then add feeling
+Interviewer:
+Interviewee:
+Article
+1. Headline (Catchy, snazzy)
+2. Intro paragraph that sets up the topic, and hooks the reader
+3. Body paragraph for each bullet
+4. Concluding paragraph with final judgement
+--- facts
+Bullet -> Questions
+Start by responding directly
+Then add feeling
+Interviewer:
+Interviewee:
+Headline (Catchy, snazzy)
+Intro paragraph
+sets up the topic
+hooks the reader
+Body paragraph for each bullet
+Concluding paragraph with final judgement
+--- diagram labels

@@ -1,0 +1,27 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+1) ∫cos(ax+b) dx = (1)/((d(ax+b))/(dx)) (sin(ax+b)) + c
+2) ∫sin(ax+b) dx = (1)/((d(ax+b))/(dx)) (-cos(ax+b)) + c
+3) ∫sec^2(ax+b) dx = (1)/((d(ax+b))/(dx)) (sec^2(ax+b)) + c
+(dy)/(dx) = 6x^2 - 4, curve goes through 1,3
+∫(6x^2 - 4) dx = (6x^3)/(3) - (4x)/(1) + c = 2x^3 - 4x + c
+y = 2x^3 - 4x + c
+3 = 2(1)^3 - 4(1) + c
+3 = 2 - 4 + c
+3 = -2 + c, c = 5
+Curve = 2x^3 - 4x + 5
+--- facts
+∫cos(ax+b) dx
+(sin(ax+b)) + c
+∫sin(ax+b) dx
+(-cos(ax+b)) + c
+∫sec^2(ax+b) dx
+(dy)/(dx) = 6x^2 - 4
+curve goes through 1,3
+(6x^3)/(3) - (4x)/(1) + c
+3 = 2(1)^3 - 4(1) + c
+c = 5
+Curve = 2x^3 - 4x + 5
+--- diagram labels

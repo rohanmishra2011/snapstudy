@@ -1,9 +1,9 @@
 # SnapStudy evaluation results
 
-Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest output: 2026-12-28 06:57 UTC.
+Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest output: 2026-12-28 07:24 UTC.
 
-- **Pages with a photo and a label:** 9 (the hackathon asks for at least 30, so this is not finished)
-- **Labels checked by a person:** 0 of 9. The rest were drafted by Claude from the photos and nobody has checked them yet, so treat these results as provisional.
+- **Pages with a photo and a label:** 35
+- **Labels checked by a person:** 0 of 35. Claude drafted the labels from the photos, and the ones not yet checked make these results provisional.
 
 ## 1. Reading accuracy, Patram against Tesseract
 
@@ -17,7 +17,19 @@ Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest outpu
 
 Lower is better for the first two, higher for the rest. An error rate can pass 100% when a reader adds a lot of text that isn't there.
 
+The Tesseract row uses the same 9 photos as Patram. Over all 35 photos Tesseract's CER is 65.2%, its WER is 106.3%, and it read 6 of 398 key facts exactly.
+
 Patram 1.5, 4-bit, first run of 21 Dec (photos not straightened) made fewer character mistakes than Tesseract on **9 of 9** pages.
+
+**By subject**, for Patram 1.5, 4-bit, first run of 21 Dec (photos not straightened):
+
+| Subject | Pages | CER | WER | Key facts read exactly | Tesseract CER |
+|---|---|---|---|---|---|
+| Computer science | 4 | 12.6% | 17.6% | 44 of 47 (93.6%) | 67.4% |
+| English | 1 | 2.0% | 9.7% | 9 of 12 (75.0%) | 61.4% |
+| History | 1 | 0.8% | 3.5% | 10 of 12 (83.3%) | 60.7% |
+| Maths | 1 | 14.2% | 24.6% | 8 of 12 (66.7%) | 71.5% |
+| Physics | 2 | 16.5% | 25.9% | 18 of 22 (81.8%) | 65.9% |
 
 ## 2. What quantisation does to accuracy
 
@@ -73,7 +85,7 @@ Patram here is: Patram 1.5, 4-bit, first run of 21 Dec (photos not straightened)
 | 04_maths_factor_theorem | unchecked | 14.2% | 24.6% | 8 of 12 | 71.5% | 29.6 s |
 | 05_physics_stars_hubble | unchecked | 6.0% | 22.7% | 9 of 11 | 58.6% | 19.8 s |
 | 06_history_vietnam_timeline | unchecked | 0.8% | 3.5% | 10 of 12 | 60.7% | 16.6 s |
-| 07_cs_packet_encryption | unchecked | 27.2% | 35.8% | 10 of 11 | 72.7% | 14.8 s |
+| 07_cs_packet_encryption | unchecked | 27.5% | 35.8% | 10 of 11 | 72.7% | 14.8 s |
 | 08_english_summary_writers_effect | unchecked | 2.0% | 9.7% | 9 of 12 | 61.4% | 11.8 s |
 | 09_cs_input_output_sensors | unchecked | 1.4% | 4.4% | 11 of 12 | 69.2% | 17.6 s |
 
@@ -82,9 +94,9 @@ Patram here is: Patram 1.5, 4-bit, first run of 21 Dec (photos not straightened)
 1. Code fences, HTML tags, Markdown marks (# * ` |) and bullet signs at the start of a line are removed.
 2. Patram's own picture captions, such as [Figure: ...], are removed. Diagram labels are scored separately.
 3. The notebook's printed DATE box is removed.
-4. LaTeX is turned into plain maths: \frac{a}{b} becomes a/b, x^{2} becomes x^2, \times becomes x, \alpha becomes α.
-5. All arrows become one arrow. Curly quotes and long dashes become plain ones.
-6. Letters are made lower case, and extra spaces are removed, including spaces around + - = / ^ _, inside brackets and before , ; : ? !
+4. LaTeX is turned into plain maths: \frac{a}{b} becomes a/b, x^{2} becomes x^2, \times becomes x, \int becomes ∫, \alpha becomes α. x^(n+1) and x^{n+1} count as the same.
+5. All arrows become one arrow. Curly quotes and long dashes become plain ones. A list number written 1) or 1. counts as the same.
+6. Letters are made lower case, and extra spaces are removed, including spaces around + - = / ^ _, after ∫ and ±, before °, inside brackets and before , ; : ? !
 7. Spelling, numbers, signs, brackets and punctuation are left alone, so mistakes in them count.
 
 The same clean-up is used for the label, for Patram and for Tesseract. The code is in `eval/scoring.py`.

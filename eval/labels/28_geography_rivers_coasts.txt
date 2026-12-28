@@ -1,0 +1,46 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Upper course
+- Waterfalls and gorges
+- Rapids
+- Interlocking spurs
+- Potholes
+- V-Shaped valleys
+Ganges/Bhramaputra, Bangladesh -> Flooding
+- Natural causes
+- Cyclones, Himalaya ice and snow
+Coastal processes
+- Hydraulic action
+- Attrition
+- Abrasion
+- Solution
+5° -> 30°
+27°C, 50-60m deep
+Seawalls
+Groynes
+Rip Raps
+Gabions
+Revetments
+Beach replenishment
+Dune regeneration
+Cliff regrading
+Manged retreat
+FAP
+Flooding
+Namami Gange Program
+--- facts
+Waterfalls and gorges
+Interlocking spurs
+V-Shaped valleys
+Cyclones
+Hydraulic action
+Abrasion
+5° -> 30°
+27°C
+Groynes
+Gabions
+Dune regeneration
+Namami Gange Program
+--- diagram labels
