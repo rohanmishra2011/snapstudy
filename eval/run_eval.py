@@ -329,6 +329,12 @@ def score_line(truth: str, answer: str) -> dict:
     return score_page(apart(truth), apart(answer))
 
 
+def subject(page: str) -> str:
+    """The subject is the second part of the photo's name, as in 04_maths_factor_theorem."""
+    part = (page.split("_") + ["", ""])[1]
+    return {"cs": "Computer science"}.get(part, part.capitalize() or "Other")
+
+
 def pct(x) -> str:
     return "n/a" if x is None else f"{100 * x:.1f}%"
 
@@ -348,7 +354,7 @@ def report(out: Path, results: Path) -> str:
     md = ["# SnapStudy evaluation results", "",
           f"Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest output: {newest}.", "",
           f"- **Pages with a photo and a label:** {len(names)}" + ("" if len(names) >= TARGET else f" (the hackathon asks for at least {TARGET}, so this is not finished)"),
-          f"- **Labels checked by a person:** {checked} of {len(names)}." + ("" if checked == len(names) else " The rest were drafted by Claude from the photos and nobody has checked them yet, so treat these results as provisional."), ""]
+          f"- **Labels checked by a person:** {checked} of {len(names)}." + ("" if checked == len(names) else " Claude drafted the labels from the photos, and the ones not yet checked make these results provisional."), ""]
     if missing := sorted(set(photos) - set(truth)):
         md += [f"- **Photos without a label (not scored):** {', '.join(missing)}", ""]
 
@@ -358,7 +364,9 @@ def report(out: Path, results: Path) -> str:
         both = [r["page"] for r in notes[main]["rows"]]
         for s in SYSTEMS:
             if s in notes:
-                sub = [r for r in notes[s]["rows"]]
+                sub = notes[s]["rows"] if s != "tesseract" else [r for r in notes[s]["rows"] if r["page"] in both]  # same photos as Patram
+                if not sub:
+                    continue
                 a = totals(sub)
                 dl = sum(r.get("diagram_labels", 0) for r in sub)
                 df = sum(r.get("diagram_found", 0) for r in sub)
@@ -369,10 +377,23 @@ def report(out: Path, results: Path) -> str:
                "Lower is better for the first two, higher for the rest. An error rate can pass 100% when a reader adds a lot of text that isn't there.", ""]
         if "tesseract" in notes:
             t = {r["page"]: r for r in notes["tesseract"]["rows"]}
+            if len(t) > len(both):
+                a = notes["tesseract"]["all"]
+                md += [f"The Tesseract row uses the same {len(both)} photos as Patram. Over all {a['pages']} photos Tesseract's CER is {pct(a['cer'])}, its WER is {pct(a['wer'])}, and it read "
+                       f"{a['facts_ok']} of {a['facts']} key facts exactly.", ""]
             m = {r["page"]: r for r in notes[main]["rows"]}
             pair = [n for n in both if n in t]
             wins = sum(m[n]["char_edits"] < t[n]["char_edits"] for n in pair)
             md += [f"{SYSTEMS[main]} made fewer character mistakes than Tesseract on **{wins} of {len(pair)}** pages.", ""]
+        groups: dict[str, list] = {}
+        for r in notes[main]["rows"]:
+            groups.setdefault(subject(r["page"]), []).append(r)
+        rows = []
+        for g, sub in sorted(groups.items()):
+            a = totals(sub)
+            other = [t2 for t2 in notes.get("tesseract", {"rows": []})["rows"] if t2["page"] in {r["page"] for r in sub}]
+            rows.append([g, a["pages"], pct(a["cer"]), pct(a["wer"]), f"{a['facts_ok']} of {a['facts']} ({pct(a['facts_found'])})", pct(totals(other)["cer"]) if other else "not run yet"])
+        md += [f"**By subject**, for {SYSTEMS[main]}:", "", table(["Subject", "Pages", "CER", "WER", "Key facts read exactly", "Tesseract CER"], rows), ""]
     else:
         md += ["Not run yet.", ""]
 

@@ -15,9 +15,9 @@ CLEANUP_RULES = [
     "Code fences, HTML tags, Markdown marks (# * ` |) and bullet signs at the start of a line are removed.",
     "Patram's own picture captions, such as [Figure: ...], are removed. Diagram labels are scored separately.",
     "The notebook's printed DATE box is removed.",
-    "LaTeX is turned into plain maths: \\frac{a}{b} becomes a/b, x^{2} becomes x^2, \\times becomes x, \\alpha becomes α.",
-    "All arrows become one arrow. Curly quotes and long dashes become plain ones.",
-    "Letters are made lower case, and extra spaces are removed, including spaces around + - = / ^ _, inside brackets and before , ; : ? !",
+    "LaTeX is turned into plain maths: \\frac{a}{b} becomes a/b, x^{2} becomes x^2, \\times becomes x, \\int becomes ∫, \\alpha becomes α. x^(n+1) and x^{n+1} count as the same.",
+    "All arrows become one arrow. Curly quotes and long dashes become plain ones. A list number written 1) or 1. counts as the same.",
+    "Letters are made lower case, and extra spaces are removed, including spaces around + - = / ^ _, after ∫ and ±, before °, inside brackets and before , ; : ? !",
     "Spelling, numbers, signs, brackets and punctuation are left alone, so mistakes in them count.",
 ]
 
@@ -25,15 +25,17 @@ _GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "Delta": "�
           "pi": "π", "rho": "ρ", "sigma": "σ", "omega": "ω", "Omega": "Ω", "epsilon": "ε", "phi": "φ"}
 _WORDS = {"times": "x", "cdot": ".", "div": "÷", "approx": "≈", "neq": "≠", "leq": "≤", "geq": "≥", "le": "≤", "ge": "≥",
           "pm": "±", "degree": "°", "circ": "°", "infty": "∞", "checkmark": "✓", "therefore": "∴", "because": "∵",
-          "sim": "~", "ldots": "...", "dots": "...", "sqrt": "sqrt", "sin": "sin", "cos": "cos", "tan": "tan", "log": "log", "ln": "ln"}
-_SUPER = str.maketrans({"⁰": "^0", "¹": "^1", "²": "^2", "³": "^3", "⁴": "^4", "⁵": "^5", "⁶": "^6", "⁷": "^7", "⁸": "^8",
-                        "⁹": "^9", "⁻": "^-", "⁺": "^+", "₀": "_0", "₁": "_1", "₂": "_2", "₃": "_3", "₄": "_4"})
+          "sim": "~", "ldots": "...", "dots": "...", "sqrt": "sqrt", "sin": "sin", "cos": "cos", "tan": "tan", "sec": "sec", "cosec": "cosec", "csc": "csc", "cot": "cot", "exp": "exp", "int": "∫", "sum": "Σ", "log": "log", "ln": "ln"}
+_SMALL = [(re.compile(f"[{small}]+"), mark, str.maketrans(small, full)) for small, mark, full in
+          (("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ", "^", "0123456789-+n"), ("₀₁₂₃₄₅₆₇₈₉₋₊", "_", "0123456789-+"))]
 _SAME = str.maketrans({"×": "x", "−": "-", "–": "-", "—": "-", "‐": "-", "‑": "-", "’": "'", "‘": "'", "“": '"', "”": '"',
-                       "✔": "✓", "☑": "✓", "•": " ", "·": ".", "\u00a0": " "})
+                       "✔": "✓", "☑": "✓", "•": " ", "·": ".", "⁄": "/", "\u00a0": " "})
 _ARROWS = re.compile(r"\\(?:long)?(?:right|Right)arrow\b|\\(?:implies|to)\b|<?[-=]{1,2}>|[→⇒⟶➔➜➡]")
 
 
 def _latex(s: str) -> str:
+    s = re.sub(r"\\[\[\]()]|\\[,;:!]", " ", s)  # the marks that open and close maths, and thin spaces
+    s = re.sub(r"&\s*(?==)", "", s)  # the mark that lines up equals signs
     s = re.sub(r"\\(?:begin|end)\{[^}]*\}(?:\{[lcr| ]*\})?", " ", s)
     s = re.sub(r"\\(?:left|right|big|Big|displaystyle|limits)(?![a-zA-Z])", "", s)
     s = re.sub(r"\\(?:text|mathrm|mathbf|textbf|mathit|boxed|underline|operatorname)\s*\{([^{}]*)\}", r"\1", s)
@@ -57,13 +59,18 @@ def plain(text: str) -> str:
     s = re.sub(r"\[Figure[^\]]*\]?|<img[^>]*>", " ", s)
     s = re.sub(r"</?[a-zA-Z][^>]*>", " ", s)
     s = _ARROWS.sub(" → ", s)
-    s = unicodedata.normalize("NFKC", s.translate(_SUPER)).translate(_SAME)
-    s = _latex(s)
+    for small, mark, full in _SMALL:
+        s = small.sub(lambda m: mark + m[0].translate(full), s)
+    s = _latex(unicodedata.normalize("NFKC", s).translate(_SAME))
+    s = re.sub(r"([\^_])\s*\(([^()]*)\)", r"\1\2", s)
+    s = re.sub(r"\s*\^?\s*°(?:\s+(?=[CF]\b))?", "°", s)
+    s = re.sub(r"([∫±])\s+", r"\1", s)
     lines = []
     for line in s.splitlines():
         line = re.sub(r"^\s*DATE[\s_/:.]*$", "", line)
         line = re.sub(r"[*`#|]|(?<!_)__(?!_)", " ", line)
         line = re.sub(r"^[\s>]*(?:[-+](?=\s)\s*)?", "", line)
+        line = re.sub(r"^(\d{1,2})[.)](?=\s)", r"\1.", line)
         if re.fullmatch(r"[\s:\-_=/.]*", line):  # table rules and empty write-on lines
             continue
         line = re.sub(r"\s*([+=/^_\-])\s*", r"\1", _fractions(line))

@@ -17,6 +17,15 @@ def test_same_maths_written_two_ways_is_equal():
     assert plain(r"$H_0 = 2.2 \times 10^{-18} \ s^{-1}$") == plain("H_0 = 2.2 x 10^-18 s^-1")
 
 
+def test_integrals_degrees_and_powers_written_two_ways_are_equal():
+    assert plain(r"$\int x^n \, dx = \frac{x^{n+1}}{n+1} + c$") == plain("∫x^n dx = (x^(n+1))/(n+1) + c")
+    assert plain(r"\[ \int \sec^2(ax+b) \, dx = \frac{1}{\frac{d(ax+b)}{dx}} (\sec^2(ax+b)) + c \]") == plain("∫sec^2(ax+b) dx = (1)/((d(ax+b))/(dx)) (sec^2(ax+b)) + c")
+    assert plain(r"$15 = \pm 1, \pm 3$, $5^\circ \rightarrow 30^\circ$, $27^\circ C$") == plain("15 = ±1, ±3, 5° -> 30°, 27°C")
+    assert plain("5.8 × 10¹⁰, x³ + ½, 220 km²") == plain("5.8 x 10^10, x^3 + (1)/(2), 220 km^2")
+    assert plain("1) one\n2) two") == plain("1. one\n2. two")
+    assert plain("x^3 + 1") != plain("x^2 + 1") and plain("27°C") != plain("21°C") and plain("∫x dx") != plain("x dx")
+
+
 def test_layout_marks_do_not_count():
     assert plain("```markdown\nDATE __/__/__\n\n## Summary\n- **Fast** electrons\n[Figure: a box]\n```") == "summary fast electrons"
 
@@ -137,3 +146,12 @@ def test_photos_lose_location_and_turn_upright(tmp_path, monkeypatch):
     assert (tmp_path / "labels" / "10_physics_waves.txt").exists() and len(list((tmp_path / "pages").iterdir())) == 1
     pp.main()                         # running it twice changes nothing
     assert [f.name for f in (tmp_path / "pages").iterdir()] == ["10_physics_waves.jpg"]
+
+
+def test_tesseract_is_compared_on_the_same_photos_as_patram(tmp_path):
+    text = run_eval.report(ROOT / "eval" / "outputs", tmp_path)
+    head = text[: text.index("**By subject**")]
+    done = {line.split("|")[2].strip() for line in head.splitlines() if line.startswith("| Patram") and "| not run yet |" not in line}
+    base = next(line.split("|")[2].strip() for line in head.splitlines() if line.startswith("| Tesseract"))
+    assert base in done
+    assert run_eval.subject("04_maths_factor_theorem") == "Maths"
