@@ -1,0 +1,14 @@
+{
+ "page": "09_cs_input_output_sensors",
+ "text": "```markdown\nDATE __/__/__\n\nInput Devices\n- Allow users to interact with a computer system\n\nOutput Devices\n- Receive information from a computer system and present it to users in an understandable form\n\nInput Devices\n- Barcode Scanner\n- QR code scanner\n- Digital Camera\n- Microphone\n- Speaker\n- Optical Mouse\n- Keyboard\n- Resistive Touch Screen\n- Infrared Touch Screen\n- Capacitive Touch Screen\n- 2D Scanner\n- 3D Scanner\n\nOutput Devices\n- Actuator\n- Digital Light Processing (DLP) Projector\n- Inkjet Printer\n- Laser Printer\n- LED Screen\n- LCD Screen\n- LCD Projector\n- Speaker\n- 3D Printer\n\nSensors\n- Accelerometer\n- Flow\n- Levels\n- Proximity\n- Infrared\n- Light\n- Pressure\n- Gas\n- Humidity\n- Temperature\n- pH\n- Moisture\n- Magnetic Field\n```",
+ "seconds": 17.6,
+ "tokens": 200,
+ "diagram": "No, there is no diagram on this page.\n\nThe page contains handwritten notes in blue ink, organized into three main sections:\n\n1. **Input Devices** – A list of devices that allow users to interact with a computer system (e.g., Barcode Scanner, QR code scanner, Digital Camera, Microphone, Speaker, Optical Mouse, Keyboard, Resistive Touch Screen, Infrared Touch Screen, Capacitive Touch Screen, 2D Scanner, 3D Scanner).\n\n2. **Output Devices** – A list of devices that receive information from a computer system and present it to users (e.g., Actuator, Digital Light Processing (DLP) Projector, Inkjet Printer, Laser Printer, LED Screen, LCD Screen, LCD Projector, Speaker, 3D Printer).\n\n3. **Sensors** – A list of sensors that detect physical or environmental conditions (e.g., Accelerometer, Flow, Levels, Proximity, Infrared, Light, Pressure, Gas, Humidity, Temperature, pH, Moisture, Magnetic Field).\n\nAll text is written in English and appears to be part of a study or reference notebook. There are no diagrams, illustrations, charts, or visual representations — only textual lists under headings.\n\n✅ Final Answer: **No diagram is present on this page.**",
+ "diagram_seconds": 22.0,
+ "abstain": "null",
+ "abstain_seconds": 4.2,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

@@ -1,0 +1,147 @@
+{
+ "page": "09_cs_input_output_sensors",
+ "from": "frontend/saved/40a0987ca303c228.json",
+ "notes": "## Input and Output Devices\n\n### Input Devices\n- **Barcode Scanner**\n- **QR code scanner**\n- **Digital Camera**\n- **Microphone**\n- **Optical Mouse**\n- **Keyboard**\n- **Resistive Touch Screen**\n- **Infrared Touch Screen**\n- **Capacitive Touch Screen**\n- **2D Scanner**\n- **3D Scanner**\n\n### Output Devices\n- **Actuator**\n- **Digital Light Processing (DLP) Projector**\n- **Inkjet Printer**\n- **Laser Printer**\n- **LED Screen**\n- **LCD Screen**\n- **LCD Projector**\n- **Speaker**\n- **3D Printer**\n\n### Sensors\n- **Accelerometer**\n- **Flow**\n- **Levels**\n- **Proximity**\n- **Infrared**\n- **Light**\n- **Pressure**\n- **Gas**\n- **Humidity**\n- **Temperature**\n- **pH**\n- **Moisture**\n- **Magnetic Field**\n\n### Also in your notes\n- Allow users to interact with a computer system\n- Receive information from a computer system and present it to users in an understandable form",
+ "notes_report": {
+  "kept": 33,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 33,
+  "dropped": 0,
+  "added_back": 2
+ },
+ "flashcards": [
+  {
+   "back": "Input devices allow users to interact with a computer system",
+   "front": "What do input devices enable users to do with a computer system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Output devices present information from a computer system to users in an understandable form",
+   "front": "What is the main function of output devices?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "A barcode scanner is an input device",
+   "front": "Is a barcode scanner an input or output device?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "A QR code scanner is an input device",
+   "front": "Is a QR code scanner an input or output device?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "A digital camera is an input device",
+   "front": "Is a digital camera an input or output device?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "An optical mouse is an input device",
+   "front": "Is an optical mouse an input or output device?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "A capacitive touch screen is an input device",
+   "front": "Is a capacitive touch screen an input or output device?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "A DLP projector is an output device",
+   "front": "Is a DLP projector an input or output device?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What is the purpose of input devices?",
+   "options": [
+    "Convert data into signals for processing",
+    "Receive information from a computer system",
+    "Allow users to interact with a computer system",
+    "Present information to users in a form"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the purpose of output devices?",
+   "options": [
+    "Receive information from a computer system and present it to users in an understandable form",
+    "Allow users to interact with a computer system",
+    "Detect changes in the environment",
+    "Convert data into signals for processing"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which sensor detects motion and orientation?",
+   "options": [
+    "Accelerometer",
+    "Pressure sensor",
+    "Temperature sensor",
+    "Flow sensor"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which output device uses DLP technology?",
+   "options": [
+    "Inkjet Printer",
+    "Laser Printer",
+    "Digital Light Processing (DLP) Projector",
+    "LED Screen"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "page": "07_cs_packet_encryption",
+ "text": "```markdown\n2^(128) possible characters / symbols\nrepresent. Hence the app users that ASCII can\nit allows the app users to send Unicode because\nand different languages to send different emojis\nenough possible languages / symbols Unicode has\nallow multiple languages and unique symbols\n\nPacket\nPacket header\nSource IP\nDestination IP\nPacket No.\nDATA\nError checking data\nend of packet\n\nEncryption\n\n| | | |\n|---|---|---|\n| ✓ | | |\n| | ✓ | |\n| | | ✓ |\n| ✓ | | |\n\nb) The student is not fully correct because the hacker can still intercept the data as it is being transmitted over a network or the Internet.\n\nHowever, encryption turns this information into ciphertext and makes it meaningless without the key to decrypt it. Hence the hacker will not be able to understand the data that is stolen but still can intercept it.\n```",
+ "seconds": 14.8,
+ "tokens": 182,
+ "diagram": "Yes, there is a diagram on this page.\n\nIt is a hand-drawn sketch of a **packet** (likely representing a network packet or data packet), with labeled fields and a central “DATA” section.\n\n---\n\n### Diagram Description:\n\nThe diagram is titled **“Packet”** at the top. It consists of a rectangular box divided into several labeled sections:\n\n- **Packet Header** — This is the topmost section, containing four sub-labels:\n  - Source IP\n  - Destination IP\n  - Packet No.\n  - (The fourth field is blank or implied)\n\n- **DATA** — A large central area labeled “DATA”, indicating the payload or message content of the packet.\n\n- **Error Checking Data** — Located below the DATA section, this part is labeled as containing “error checking data” and “end of packet termination”.\n\n---\n\n### Labels in the Diagram:\n\n1. **Packet** (main title)\n2. **Packet Header**\n3. **Source IP**\n4. **Destination IP**\n5. **Packet No.**\n6. **DATA**\n7. **Error Checking Data**\n8. **end of packet termination**\n\n---\n\nThis diagram visually represents how data is structured within a packet, including header metadata and error-checking information — useful for understanding network protocols like TCP/IP or UDP.",
+ "diagram_seconds": 20.4,
+ "abstain": "The page doesn't show a teacher's name. The only name-like text on it is the handwritten word \"DATE\" in the top-right corner, which is a blank field for the writer to fill in, not a person's name. There's no signature, name, or other identifying mark anywhere on the page, so I can't tell you who wrote it.",
+ "abstain_seconds": 7.8,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

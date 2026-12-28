@@ -1,0 +1,30 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+High mass star
+Nebula -> protostar -> stable star -> red supergiant -> supernova -> neutron star (black hole)
+Low-mass star
+Nebula -> protostar -> stable star -> red giant -> planetary nebula -> white dwarf
+Hubbles constant:
+H_0 (s^-1) = (v (m/s))/(d (m))
+H_0 = 2.2 x 10^-18 s^-1
+20 light years away
+1 light year = 9.5 x 10^15 m
+9.5 x 10^15 m
+2.2 x 10^-18 = (v)/(9.5 x 10^15)
+2.2 x 10^-18 x 9.5 x 10^15 = 0.0209
+≈ 0.021 m/s
+--- facts
+High mass star
+red supergiant -> supernova
+neutron star (black hole)
+Low-mass star
+red giant -> planetary nebula
+white dwarf
+Hubbles constant
+H_0 (s^-1) = (v (m/s))/(d (m))
+H_0 = 2.2 x 10^-18 s^-1
+1 light year = 9.5 x 10^15 m
+0.021 m/s
+--- diagram labels

@@ -1,0 +1,14 @@
+{
+ "page": "05_physics_stars_hubble",
+ "text": "```markdown\nDATE __/__/__\n\nHigh mass star\nNebula → protostar → stablestar → redsupergiant → supernova → neutron star (black hole)\n\nLow - mass star\nNebula → protostar → stablestar → red giant → planetary nebula → white dwarf\n\nHubble's constant :\n\n$$H_0 \\left( s^{-1} \\right) = \\frac{U \\left( m/s \\right)}{d \\left( m \\right)}$$\n\n$$H_0 = 2.2 \\times 10^{-18} \\ s^{-1}$$\n\n20 light years away\n\n1 light year = $9.5 \\times 10^{15} m$\n\n$$2.2 \\times 10^{-18} = \\frac{U}{9.5 \\times 10^{15} s}$$\n\n$$2.2 \\times 10^{-18} \\times 9.5 \\times 10^{15} s = 0.0209$$\n$$\\approx 0.021 m/s$$\n```",
+ "seconds": 19.8,
+ "tokens": 228,
+ "diagram": "No, there is no diagram on this page.\n\nThe page contains handwritten notes and mathematical calculations related to astrophysics — specifically:\n\n- Evolutionary sequences for high-mass stars and low-mass stars (e.g., “Nebula → protostar → stable star → red supergiant → supernova → neutron star (black hole)”)\n- A definition of the Hubble constant: H₀ = 2.2 × 10⁻¹⁸ s⁻¹\n- A calculation involving light years and distance: 1 light year = 9.5 × 10¹⁵ m, then computing H₀ × (distance in light years) = 0.0209 m/s\n\nAll content is text-based, with no diagrams, charts, or illustrations present.",
+ "diagram_seconds": 15.2,
+ "abstain": "null",
+ "abstain_seconds": 4.2,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

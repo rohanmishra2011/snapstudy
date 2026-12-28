@@ -1,0 +1,133 @@
+{
+ "page": "02_physics_radiation_equations",
+ "from": "frontend/saved/2dd6d371011acdba.json",
+ "notes": "## Radioactive Decay and Radiation Types\n\n### Alpha Particles\n- **Charge of 2+**\n- **Same as a helium nucleus** $^4_2\\text{He}$\n- **Highest ionising power** due to highest charge and highest kinetic energy (highest mass)\n\n### Beta Particles\n- **Fast-moving electrons**\n- **Charge of 1-**\n- **Neutron = proton + electron**\n\n### Gamma Radiation\n- **Electromagnetic waves**\n- **No charge**\n\n### Decay Equations\n- **Alpha radiation**: $^A_Z X \\rightarrow ^{A-4}_{Z-4} X + ^4_2 \\alpha$\n- **Beta radiation**: $^A_Z X \\rightarrow ^{A}_{Z+1} X + ^0_{-1} \\beta$\n- **Gamma radiation** {{check}}\n\n### Also in your notes\n- Beta-particles (β-)\n- $$^A_Z X \\rightarrow ^{A}_{Z} X + ^0_0 \\gamma$$",
+ "notes_report": {
+  "kept": 10,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 1,
+  "dropped": 0,
+  "added_back": 2
+ },
+ "flashcards": [
+  {
+   "back": "Charge of 2+",
+   "front": "What is the charge of an alpha particle?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Same as a helium nucleus $^4_2\\text{He}$",
+   "front": "What does an alpha particle resemble in terms of atomic structure?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Electromagnetic waves",
+   "front": "What type of waves are gamma rays?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "No charge",
+   "front": "What is the charge of gamma radiation?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Fast-moving electrons",
+   "front": "What are beta particles?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Neutron = proton + electron",
+   "front": "What equation describes the composition of a neutron?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$^A_Z X \\rightarrow ^{A-4}_{Z-4} X + ^4_2 \\alpha$",
+   "front": "What is the decay equation for alpha radiation?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$^A_Z X \\rightarrow ^{A}_{Z+1} X + ^0_{-1} \\beta$",
+   "front": "What is the decay equation for beta radiation?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What is an alpha particle equivalent to?",
+   "options": [
+    "Alpha particles are equivalent to a proton",
+    "Alpha particles are the same as a helium nucleus",
+    "Alpha particles are equivalent to a neutron",
+    "Alpha particles are equivalent to an electron"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What are beta particles?",
+   "options": [
+    "Beta particles are fast-moving protons",
+    "Beta particles are fast-moving electrons",
+    "Beta particles are slow-moving neutrons",
+    "Beta particles are fast-moving positrons"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What type of radiation is gamma radiation?",
+   "options": [
+    "Gamma radiation is sound waves",
+    "Gamma radiation is electromagnetic waves",
+    "Gamma radiation is charged particles",
+    "Gamma radiation is magnetic fields"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ }
+}

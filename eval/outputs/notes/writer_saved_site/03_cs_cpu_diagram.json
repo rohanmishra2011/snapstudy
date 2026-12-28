@@ -1,0 +1,147 @@
+{
+ "page": "03_cs_cpu_diagram",
+ "from": "frontend/saved/5b5470f689e0c261.json",
+ "notes": "## Computer System Components and Instruction Processing\n\n### Instruction Set and CPU Components\n- **Opcode**: The operation to carry out\n- **Operand**: The data to use\n- **An instruction set**: A list of all the commands that can be processed by a CPU\n\n### Input Devices\n- **Barcode Scanner**\n- **QR Code Scanner**\n- **Keyboard**\n- **Optical Mouse**\n- **Microphone**\n- **Digital Camera**\n- **Touch Screen (Resistive)**\n- **Touch Screen (Infrared)**\n- **Touch Screen (Capacitive)**\n- **2D Scanner**\n- **3D Scanner**\n\n### CPU Internal Structure {{diagram}}\n- **CPU**: Main processor unit\n- **Control Unit (CU)**: Manages control signals\n- **CIR**: Control Instruction Register (part of CU)\n- **ALU**: Performs arithmetic and logical operations\n- **ACC**: Accumulator (part of ALU)\n- **PC**: Program Counter\n- **MAR**: Memory Address Register\n- **MDR**: Memory Data Register",
+ "notes_report": {
+  "kept": 14,
+  "check": 0,
+  "diagram": 8,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "flashcards": [
+  {
+   "back": "Opcode: The operation to carry out",
+   "front": "What is the definition of opcode in a computer instruction?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Operand: The data to use",
+   "front": "What is the definition of operand in a computer instruction?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "An instruction set is a list of all the commands that can be processed by a CPU",
+   "front": "What is an instruction set in a computer system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Input devices are hardware components that allow users to interact with a computer system",
+   "front": "What is the role of input devices in a computer system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Barcode Scanner, QR Code Scanner, Keyboard, Optical Mouse, Microphone, Digital Camera, Touch Screen (Resistive), Touch Screen (Infrared), Touch Screen (Capacitive), 2D Scanner, 3D Scanner",
+   "front": "List all the input devices mentioned in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "CPU contains Control Unit (CU), ALU, PC, MAR, MDR",
+   "front": "Which components are inside the CPU as shown in the diagram?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "PC (Program Counter), MAR (Memory Address Register), MDR (Memory Data Register)",
+   "front": "What are the three registers shown within the CPU in the diagram?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Input Devices → CPU → RAM → Output Devices",
+   "front": "What is the data flow path shown in the diagram from input to output?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What do input devices allow users to do in a computer system?",
+   "options": [
+    "Input devices send commands to the ALU",
+    "Input devices display results to the user",
+    "Input devices allow users to interact with a computer system",
+    "Input devices store data permanently in RAM"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which components are inside the CPU according to the diagram?",
+   "options": [
+    "The CPU contains only the CIR and ACC",
+    "The CPU contains only the PC and MAR",
+    "The CPU contains Control Unit, ALU, PC, MAR, and MDR",
+    "The CPU contains only the ALU and ACC"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the ALU perform in a computer system?",
+   "options": [
+    "The ALU performs arithmetic and logical operations",
+    "The ALU stores data in RAM",
+    "The ALU manages control signals in the CPU",
+    "The ALU fetches instructions from memory"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How does data flow in the computer system as shown in the diagram?",
+   "options": [
+    "Data flows from Input Devices to RAM and to Output Devices",
+    "Data flows from Input Devices to CPU and from CPU to Output Devices",
+    "Data flows from Output Devices to RAM and to CPU",
+    "Data flows from RAM to Input Devices and to CPU"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ }
+}

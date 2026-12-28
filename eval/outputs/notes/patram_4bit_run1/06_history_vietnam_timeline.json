@@ -1,0 +1,14 @@
+{
+ "page": "06_history_vietnam_timeline",
+ "text": "```markdown\nDATE __/__/____\n\n1945 anti-Japanese resistance movement\n1954 → French leave again\n1954 → peace conference\n1955 → Ngo Dinh Diem\n1962 → Kennedy helping alot\n1963 November → Diem overthrown\nAugust 1964 → Tonkin Gulf Resolution\nFebruary 1965 → Operation Rolling Thunder\nMarch 8th 1965 → 3500 combat troops ashore at Da Nang\n1965 → La Drenq Valley\n1965 → 1972 → US bombing\n1967 → Draft introduced\nearly 1968 → Tet Offensive\nFirst half of 1968 → 100 protests, 40,000 students\nNovember 1969 → 700,000 protesters in DC.\nMarch 16th 1968 → The My Lai Massacre\nNovember 1968 → Richard Nixon\n1969 - 1973, Nixon + NSA working to end war\nJan 1973 → peace agreement in Paris\n```",
+ "seconds": 16.6,
+ "tokens": 208,
+ "diagram": "No, there is no diagram on this page.\n\nThe image shows a handwritten list of historical events and dates, written in blue ink on lined paper. It includes entries such as:\n\n- 1945 → Anti-Japanese resistance movement  \n- 1954 → French leave again  \n- 1954 → Peace conference  \n- 1955 → Ngo Dinh Diem  \n- 1962 → Kennedy helping alot  \n- 1963 November → Diem overthrown  \n- August 1964 → Tonkin Gulf Resolution  \n- February 1965 → Operation Rolling Thunder  \n- March 8th 1965 → 3500 combat troops ashore at Da Nang  \n- 1965 → La Dren Valley  \n- 1965–1972 → US bombing  \n- 1967 → Draft introduced  \n- Early 1968 → Tet Offensive  \n- First half of 1968 → 100 protests, 40,000 students  \n- November 1969 → 700,000 protesters in DC  \n- March 16th 1968 → The My Lai Massacre  \n- November 1968 → Richard Nixon  \n- 1969–1973, Nixon + NSA working to end war  \n- Jan 1973 → peace agreement in Paris  \n\nThere are no diagrams, charts, illustrations, or labeled figures present. The content is purely textual and chronological.\n\n✅ Final Answer: **No diagram is present on this page.**",
+ "diagram_seconds": 22.5,
+ "abstain": "null",
+ "abstain_seconds": 3.3,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

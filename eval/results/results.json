@@ -1,0 +1,347 @@
+{
+ "made": "2026-12-28 06:57 UTC",
+ "pages": 9,
+ "labels_checked": 0,
+ "prices": [
+  {
+   "name": "Google Cloud, T4 GPU alone",
+   "usd_per_hour": 0.35,
+   "seen": "28 Dec 2026",
+   "source": "https://cloud.google.com/products/compute/gpus-pricing",
+   "note": "on demand, Iowa (us-central1); the machine around the GPU costs extra"
+  },
+  {
+   "name": "AWS g4dn.xlarge, whole machine with one T4",
+   "usd_per_hour": 0.526,
+   "seen": "27 Dec 2026",
+   "source": "https://instances.vantage.sh/aws/ec2/g4dn.xlarge",
+   "note": "on demand, Linux, US East; price list kept by Vantage, not by AWS"
+  }
+ ],
+ "main_reader": "patram_4bit_run1",
+ "notes": {
+  "patram_4bit_run1": {
+   "rows": [
+    {
+     "page": "01_cs_compression_adc_unicode",
+     "label": "unchecked",
+     "seconds": 21.4,
+     "chars": 975,
+     "char_edits": 145,
+     "words": 168,
+     "word_edits": 31,
+     "words_any": 168,
+     "words_found": 162,
+     "facts": 12,
+     "facts_found": 12,
+     "abstained": true
+    },
+    {
+     "page": "02_physics_radiation_equations",
+     "label": "unchecked",
+     "seconds": 17.5,
+     "chars": 425,
+     "char_edits": 112,
+     "words": 64,
+     "word_edits": 19,
+     "words_any": 64,
+     "words_found": 55,
+     "facts": 11,
+     "facts_found": 9,
+     "diagram_labels": 6,
+     "diagram_found": 5,
+     "abstained": true
+    },
+    {
+     "page": "03_cs_cpu_diagram",
+     "label": "unchecked",
+     "seconds": 15.0,
+     "chars": 410,
+     "char_edits": 2,
+     "words": 66,
+     "word_edits": 2,
+     "words_any": 66,
+     "words_found": 65,
+     "facts": 12,
+     "facts_found": 11,
+     "diagram_labels": 11,
+     "diagram_found": 11,
+     "abstained": true
+    },
+    {
+     "page": "04_maths_factor_theorem",
+     "label": "unchecked",
+     "seconds": 29.6,
+     "chars": 459,
+     "char_edits": 65,
+     "words": 65,
+     "word_edits": 16,
+     "words_any": 65,
+     "words_found": 57,
+     "facts": 12,
+     "facts_found": 8,
+     "abstained": true
+    },
+    {
+     "page": "05_physics_stars_hubble",
+     "label": "unchecked",
+     "seconds": 19.8,
+     "chars": 401,
+     "char_edits": 24,
+     "words": 75,
+     "word_edits": 17,
+     "words_any": 75,
+     "words_found": 62,
+     "facts": 11,
+     "facts_found": 9,
+     "abstained": true
+    },
+    {
+     "page": "06_history_vietnam_timeline",
+     "label": "unchecked",
+     "seconds": 16.6,
+     "chars": 639,
+     "char_edits": 5,
+     "words": 114,
+     "word_edits": 4,
+     "words_any": 114,
+     "words_found": 110,
+     "facts": 12,
+     "facts_found": 10,
+     "abstained": true
+    },
+    {
+     "page": "07_cs_packet_encryption",
+     "label": "unchecked",
+     "seconds": 14.8,
+     "chars": 662,
+     "char_edits": 180,
+     "words": 109,
+     "word_edits": 39,
+     "words_any": 109,
+     "words_found": 98,
+     "facts": 11,
+     "facts_found": 10,
+     "diagram_labels": 7,
+     "diagram_found": 6,
+     "abstained": true
+    },
+    {
+     "page": "08_english_summary_writers_effect",
+     "label": "unchecked",
+     "seconds": 11.8,
+     "chars": 456,
+     "char_edits": 9,
+     "words": 72,
+     "word_edits": 7,
+     "words_any": 72,
+     "words_found": 66,
+     "facts": 12,
+     "facts_found": 9,
+     "abstained": true
+    },
+    {
+     "page": "09_cs_input_output_sensors",
+     "label": "unchecked",
+     "seconds": 17.6,
+     "chars": 626,
+     "char_edits": 9,
+     "words": 90,
+     "word_edits": 4,
+     "words_any": 90,
+     "words_found": 86,
+     "facts": 12,
+     "facts_found": 11,
+     "abstained": true
+    }
+   ],
+   "all": {
+    "pages": 9,
+    "cer": 0.10904413219869384,
+    "wer": 0.16889428918590524,
+    "words_found": 0.9246658566221142,
+    "facts_found": 0.8476190476190476,
+    "facts": 105,
+    "facts_ok": 89
+   }
+  },
+  "tesseract": {
+   "rows": [
+    {
+     "page": "01_cs_compression_adc_unicode",
+     "label": "unchecked",
+     "seconds": 0.95,
+     "chars": 975,
+     "char_edits": 608,
+     "words": 168,
+     "word_edits": 159,
+     "words_any": 168,
+     "words_found": 25,
+     "facts": 12,
+     "facts_found": 0
+    },
+    {
+     "page": "02_physics_radiation_equations",
+     "label": "unchecked",
+     "seconds": 0.43,
+     "chars": 425,
+     "char_edits": 309,
+     "words": 64,
+     "word_edits": 66,
+     "words_any": 64,
+     "words_found": 7,
+     "facts": 11,
+     "facts_found": 0,
+     "diagram_labels": 6,
+     "diagram_found": 0
+    },
+    {
+     "page": "03_cs_cpu_diagram",
+     "label": "unchecked",
+     "seconds": 0.62,
+     "chars": 410,
+     "char_edits": 279,
+     "words": 66,
+     "word_edits": 69,
+     "words_any": 66,
+     "words_found": 10,
+     "facts": 12,
+     "facts_found": 0,
+     "diagram_labels": 11,
+     "diagram_found": 0
+    },
+    {
+     "page": "04_maths_factor_theorem",
+     "label": "unchecked",
+     "seconds": 0.59,
+     "chars": 459,
+     "char_edits": 328,
+     "words": 65,
+     "word_edits": 85,
+     "words_any": 65,
+     "words_found": 7,
+     "facts": 12,
+     "facts_found": 0
+    },
+    {
+     "page": "05_physics_stars_hubble",
+     "label": "unchecked",
+     "seconds": 0.6,
+     "chars": 401,
+     "char_edits": 235,
+     "words": 75,
+     "word_edits": 68,
+     "words_any": 75,
+     "words_found": 8,
+     "facts": 11,
+     "facts_found": 0
+    },
+    {
+     "page": "06_history_vietnam_timeline",
+     "label": "unchecked",
+     "seconds": 0.62,
+     "chars": 639,
+     "char_edits": 388,
+     "words": 114,
+     "word_edits": 110,
+     "words_any": 114,
+     "words_found": 12,
+     "facts": 12,
+     "facts_found": 0
+    },
+    {
+     "page": "07_cs_packet_encryption",
+     "label": "unchecked",
+     "seconds": 0.56,
+     "chars": 662,
+     "char_edits": 481,
+     "words": 109,
+     "word_edits": 106,
+     "words_any": 109,
+     "words_found": 8,
+     "facts": 11,
+     "facts_found": 0,
+     "diagram_labels": 7,
+     "diagram_found": 0
+    },
+    {
+     "page": "08_english_summary_writers_effect",
+     "label": "unchecked",
+     "seconds": 0.62,
+     "chars": 456,
+     "char_edits": 280,
+     "words": 72,
+     "word_edits": 88,
+     "words_any": 72,
+     "words_found": 9,
+     "facts": 12,
+     "facts_found": 0
+    },
+    {
+     "page": "09_cs_input_output_sensors",
+     "label": "unchecked",
+     "seconds": 0.94,
+     "chars": 626,
+     "char_edits": 433,
+     "words": 90,
+     "word_edits": 113,
+     "words_any": 90,
+     "words_found": 21,
+     "facts": 12,
+     "facts_found": 2
+    }
+   ],
+   "all": {
+    "pages": 9,
+    "cer": 0.6611913714624975,
+    "wer": 1.0498177399756987,
+    "words_found": 0.13001215066828675,
+    "facts_found": 0.01904761904761905,
+    "facts": 105,
+    "facts_ok": 2
+   }
+  }
+ },
+ "speed": {
+  "gpu": [
+   "Tesla T4"
+  ],
+  "peak_gpu_gb": 0,
+  "text only": {
+   "pages": 9,
+   "mean_s": 18.233333333333334,
+   "median_s": 17.5,
+   "max_s": 29.6,
+   "pages_per_min": 3.2906764168190126,
+   "usd_per_1000": [
+    1.7726851851851853,
+    2.664092592592593
+   ]
+  },
+  "text and diagrams": null,
+  "whole study pack": null
+ },
+ "grounding": {
+  "flashcards": {
+   "pages": 9,
+   "written": 70,
+   "supported": 61,
+   "check": 7,
+   "dropped": 2,
+   "shown": 68,
+   "with_label": 68,
+   "true_to_page": 62
+  },
+  "quiz answers": {
+   "pages": 9,
+   "written": 30,
+   "supported": 28,
+   "check": 1,
+   "dropped": 1,
+   "shown": 29,
+   "with_label": 29,
+   "true_to_page": 27
+  }
+ },
+ "iam": {}
+}

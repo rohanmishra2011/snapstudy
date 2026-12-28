@@ -1,0 +1,59 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Input Devices
+- Allow users to interact with a computer system
+Output Devices
+- Recieve information from a computer system and present it to users in an understandable form
+Input Devices
+- Barcode Scanner
+- QR code scanner
+- Digital Camera
+- Microphone
+- Speaker
+- Optical Mouse
+- Keyboard
+- Resistive Touch Screen
+- Infrared Touch Screen
+- Capacitive Touch Screen
+- 2D Scanner
+- 3D Scanner
+Output Devices
+- Actuator
+- Digital Light Processing (DLP) Proj
+- Inkjet Printer
+- Laser Printer
+- LED Screen
+- LCD Screen
+- LCD Projector
+- Speaker
+- 3D Printer
+Sensors
+- Accelerometer
+- Flow
+- Level
+- Proximity
+- Infra-red
+- Light
+- Pressure
+- Gas
+- Humidity
+- Temperature
+- pH
+- Moisture
+- Magnetic Field
+--- facts
+interact with a computer system
+Recieve information from a computer system
+in an understandable form
+Optical Mouse
+Capacitive Touch Screen
+Actuator
+Digital Light Processing (DLP)
+Laser Printer
+Accelerometer
+Proximity
+Humidity
+Magnetic Field
+--- diagram labels

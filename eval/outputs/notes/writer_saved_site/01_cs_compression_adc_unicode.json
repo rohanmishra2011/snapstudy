@@ -1,0 +1,133 @@
+{
+ "page": "01_cs_compression_adc_unicode",
+ "from": "frontend/saved/76e4d2d80168a0aa.json",
+ "notes": "## Image Compression and Digital Sound Representation\n\n### Bit Depth and Colour Representation\n- **8 bits** = 256 colours\n- **8 bits** = 1 byte\n\n### Lossless Compression and Run-Length Encoding\n- **Run-length encoding (RLE)** algorithm must be used\n- RLE groups large areas of one colour as identical elements\n- RLE represents them as a single value with a count\n- RLE reduces the filesize of the image\n\n### Analogue to Digital Conversion\n- Using a fixed number of bits, known as the **sample resolution**\n- Analogue to digital converter (ADC) measures the amplitude of the sound\n- ADC measures amplitude at given time intervals\n- These measurements are known as **sound samples**\n- Sound samples can be converted into binary code\n- Sound samples are stored in secondary storage\n\n### Character Encoding and Symbol Capacity\n- Unicode uses 16 bits to represent every character or symbol\n- Unicode can represent a minimum of $2^{16}$ possible symbols or characters\n- ASCII uses only 7 bits to represent each character or symbol\n- ASCII can represent only $2^7$ possible characters {{check}}\n\n### Also in your notes\n- 2a) $640 \\times 512 \\times 1$\n- $= 327680$ bytes\n- $\\frac{327680}{1024} = 320$ KiB\n- $\\begin{cases} 8 \\text{ bits} = 256 \\text{ colours} \\\\ 8 \\text{ bits} = 1 \\text{ byte} \\end{cases}$",
+ "notes_report": {
+  "kept": 15,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 4
+ },
+ "flashcards": [
+  {
+   "back": "320 KiB",
+   "front": "What is the size in KiB of 327680 bytes when divided by 1024?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "8 bits = 1 byte",
+   "front": "What is the relationship between 8 bits and 1 byte according to the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "RLE algorithm",
+   "front": "What lossless compression algorithm is specifically mentioned for image compression?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Group large areas of one colour as identical elements",
+   "front": "How does the RLE algorithm reduce image file size?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Analog to digital converter (ADC)",
+   "front": "What device measures the amplitude of sound at given time intervals?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Sound samples",
+   "front": "What are the measurements taken by an ADC converted into binary code called?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "16 bits",
+   "front": "Why does the app use Unicode instead of ASCII in terms of bit usage?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$2^16$",
+   "front": "How many possible symbols can Unicode represent?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "How many colours can 8 bits represent?",
+   "options": [
+    "8 bits = 256 colours",
+    "8 bits = 128 colours",
+    "8 bits = 512 colours",
+    "8 bits = 256 symbols"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the RLE algorithm do to image file size?",
+   "options": [
+    "RLE replaces colours with text",
+    "RLE removes all colours",
+    "RLE increases file size",
+    "RLE algorithm reduces file size"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 0.6,
+    "status": "check"
+   }
+  },
+  {
+   "question": "How many bits does Unicode use per character?",
+   "options": [
+    "Unicode uses 8 bits per character",
+    "Unicode uses 16 bits per character",
+    "Unicode uses 32 bits per character",
+    "Unicode uses 12 bits per character"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 2,
+  "check": 1,
+  "dropped": 0
+ }
+}

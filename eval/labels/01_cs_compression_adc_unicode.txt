@@ -1,0 +1,29 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+2a)
+640 x 512 x 1
+= 327680 bytes
+(327680)/(1024) = 320
+320 KiB
+[8 bits = 256 colours
+8 bits = 1 byte]
+b) Lossless compression algorithms should be used, specifically the run-length encoding (RLE) algorithm must be used. It will group together the large areas of one colour as identical elements and represent them as a single value with a count and hence this reduces the file size of the logo.
+3a)
+An analogue to digital converter (ADC) measures the amplitude of the sound at SET time intervals and these measurements are known as samples. These samples can be converted into binary code using a fixed number of bits known as the sample resolution and stored in secondary storage in the computer.
+b) The app uses Unicode instead of ASCII because Unicode uses 16 bits to represent every charact or symbol and hence there is a minimum of 2^16 possible symbols or characters that Unicode can represent. ASCII uses only 7 bits to represent each character or symbol and hence there are only
+--- facts
+640 x 512 x 1
+320 KiB
+8 bits = 256 colours
+Lossless compression
+run-length encoding (RLE)
+single value with a count
+analogue to digital converter (ADC)
+amplitude of the sound
+sample resolution
+Unicode uses 16 bits
+2^16 possible symbols
+ASCII uses only 7 bits
+--- diagram labels

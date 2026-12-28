@@ -1,0 +1,41 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Alpha particles (α)
+- Charge of 2+
+- Same as a helium nucleus ^4_2 He
+Beta-particles (β^-)
+- Fast-moving electrons
+- Charge of -1
+- Neutron -> proton + electron
+- Gamma radiation (γ)
+- electromagnetic waves
+- no charge
+- highest energy
+Alpha particles -> highest ionising power -> highest charge, highest kinetic energy (highest mass)
+Alpha radiation
+^A_Z X -> ^A-4_Z-4 X + ^4_2 α
+Beta radiation
+^A_Z X -> ^A_Z+1 X + ^0_-1 β
+γ-radiation
+^A_Z X -> ^A_Z X + ^0_0 γ
+--- facts
+Charge of 2+
+helium nucleus ^4_2 He
+Fast-moving electrons
+Charge of -1
+Neutron -> proton + electron
+electromagnetic waves
+no charge
+highest ionising power
+^A_Z X -> ^A-4_Z-4 X + ^4_2 α
+^A_Z X -> ^A_Z+1 X + ^0_-1 β
+^A_Z X -> ^A_Z X + ^0_0 γ
+--- diagram labels
+α^2+
+paper
+β^-
+aluminium (few mm)
+thick lead
+γ

@@ -1,0 +1,31 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Summary [15]
+- No intro/ No conclusion
+- Group related points
+- Dont have to be in order
+- Fit two points into most sentences
+Writers attitude [5]
+1. Overall judgement (one sentence)
+2. Detail 1 (attitude + quote)
+3. Detail 2 (attiude + quote)
+4. Detail 3 (attitude + quote)
+Writers effect [10]
+Structure: Three paragraphs, one per evidence
+For each evidence, explain the meaning in context. Them zoom into the implicit meaning behind each word then tie it to the effect.
+--- facts
+Summary [15]
+No intro/ No conclusion
+Group related points
+Fit two points into most sentences
+Writers attitude [5]
+Overall judgement (one sentence)
+Detail 1 (attitude + quote)
+Writers effect [10]
+Three paragraphs, one per evidence
+explain the meaning in context
+implicit meaning behind each word
+tie it to the effect
+--- diagram labels

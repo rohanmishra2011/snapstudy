@@ -1,0 +1,14 @@
+{
+ "page": "08_english_summary_writers_effect",
+ "text": "```markdown\nDATE __/__/__\n\n## Summary [IS]\n- No intro/ No conclusion\n- Group related points\n- Don't have to be in order\n- Fit two points into most sentences\n\n## Writers attitude [S]\n1. Overall judgement (one sentence)\n2. Detail 1 (attitude + quote)\n3. Detail 2 (attitude + quote)\n4. Detail 3 (attitude + quote)\n\n## Writers effect [IO]\nStructure: Three paragraphs, one per evidence\nFor each evidence, explain the meaning in context.\nThen zoom into the implicit meaning behind each word.\nThen tie it to the effect.\n```",
+ "seconds": 11.8,
+ "tokens": 133,
+ "diagram": "No, there is no diagram on this page.\n\nThe page contains handwritten notes outlining essay structure and writing techniques for a “Summary,” “Writer’s Attitude,” and “Writer’s Effect” essays. It includes bullet points, numbered lists, and instructional phrases — but no visual diagrams, charts, or illustrations.\n\nTherefore, there are no labels to list because no diagram exists.",
+ "diagram_seconds": 8.0,
+ "abstain": "The page doesn't show a teacher's name. The only header field on the sheet is the \"DATE\" line at the top, and the rest of the page is just handwritten notes on essay structure (Summary, Writers attitude, Writers effect) with no signature, name, or other identifying mark anywhere on it. So there's no way to tell from this image who wrote it.",
+ "abstain_seconds": 8.3,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

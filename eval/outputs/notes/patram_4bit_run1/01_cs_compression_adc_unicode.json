@@ -1,0 +1,14 @@
+{
+ "page": "01_cs_compression_adc_unicode",
+ "text": "```markdown\nDATE __________\n\n2a) $640 \\times 512 \\times 1$\n$= 327680$ bytes\n$\\frac{327680}{1024} = 320$ KiB\n\n$\\begin{cases} 8 \\text{ bits} = 256 \\text{ colours} \\\\ 8 \\text{ bits} = 1 \\text{ byte} \\end{cases}$\n\nb) Lossless compression algorithms should be used, specifically the run-length encoding (RLE) algorithm must be used. It will group together the large areas of one colour as identical elements and represent them as a single value with a count and hence this reduces the filesize of the image.\n\n3a) using a fixed number of bits, known as the sample resolution, an analogue to digital converter (ADC) measures the amplitude of the sound at given time intervals and these measurements are known as sound samples. These samples can be converted into binary code and stored in secondary storage in the computer.\n\nb) The app uses Unicode instead of ASCII because Unicode uses 16 bits to represent every character or symbol and hence there is a minimum of $2^{16}$ possible symbols or characters that Unicode can represent. ASCII uses only 7 bits to represent each character or symbol and hence there are only\n```",
+ "seconds": 21.4,
+ "tokens": 266,
+ "diagram": "No, there is no diagram on this page.\n\nThe page contains handwritten notes and mathematical calculations related to computer science concepts — specifically, image compression (JPEG), sound sampling, and Unicode vs. ASCII encoding. These are textual explanations and formulas, not visual diagrams.\n\nThere are no illustrations, flowcharts, graphs, or schematic diagrams present. The content is purely written in blue ink on lined paper, with some annotations and boxed calculations.\n\n✅ Final Answer: **No diagram is present on this page.**",
+ "diagram_seconds": 10.0,
+ "abstain": "null",
+ "abstain_seconds": 3.2,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

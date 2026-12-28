@@ -1,0 +1,132 @@
+{
+ "page": "06_history_vietnam_timeline",
+ "from": "frontend/saved/04a77455b333274b.json",
+ "notes": "## Timeline\n\n| Date | Event |\n|---|---|\n| 1945 | Anti-Japanese resistance movement |\n| 1954 | French leave again |\n| 1954 | Peace conference |\n| 1955 | Ngo Dinh Diem |\n| 1962 | Kennedy helping alot |\n| 1963 November | Diem overthrown |\n| August 1964 | Tonkin Gulf Resolution |\n| February 1965 | Operation Rolling Thunder |\n| March 8th 1965 | 3500 combat troops ashore at Da Nang |\n| 1965 | La Drenq Valley |\n| 1965 to 1972 | US bombing |\n| 1967 | Draft introduced |\n| early 1968 | Tet Offensive |\n| First half of 1968 | 100 protests, 40,000 students |\n| November 1969 | 700,000 protesters in DC. |\n| March 16th 1968 | The My Lai Massacre |\n| November 1968 | Richard Nixon |\n| 1969 - 1973 | Nixon + NSA working to end war |\n| Jan 1973 | Peace agreement in Paris |",
+ "notes_report": {
+  "kept": 20,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0
+ },
+ "flashcards": [
+  {
+   "back": "1954 → French leave again",
+   "front": "What happened in 1954 that led to France leaving Indochina?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1954 → peace conference",
+   "front": "What event in 1954 led to a peace conference in Indochina?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1955 → Ngo Dinh Diem",
+   "front": "Who became leader of South Vietnam in 1955?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1962 → Kennedy helping alot",
+   "front": "What did Kennedy do in 1962 to support the Vietnam War?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1963 November → Diem overthrown",
+   "front": "When was Ngo Dinh Diem overthrown in South Vietnam?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "August 1964 → Tonkin Gulf Resolution",
+   "front": "What U.S. legislative action followed the Tonkin Gulf incident in 1964?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "March 8th 1965 → 3500 combat troops ashore at Da Nang",
+   "front": "How many combat troops landed at Da Nang on March 8th, 1965?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Jan 1973 → peace agreement in Paris",
+   "front": "When was the peace agreement in Vietnam signed in Paris?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "When did 3500 combat troops arrive at Da Nang?",
+   "options": [
+    "1965 → La Drenq Valley",
+    "March 8th 1965 → 3500 combat troops ashore at Da Nang",
+    "August 1964 → Tonkin Gulf Resolution",
+    "February 1965 → Operation Rolling Thunder"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How many protesters were in DC in November 1969?",
+   "options": [
+    "November 1969 → 700,000 protesters in DC",
+    "1968 → Tet Offensive",
+    "March 16th 1968 → The My Lai Massacre",
+    "1963 November → Diem overthrown"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "When was the peace agreement in Paris signed?",
+   "options": [
+    "1967 → Draft introduced",
+    "November 1968 → Richard Nixon",
+    "Jan 1973 → peace agreement in Paris",
+    "1965 → 1972 → US bombing"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ }
+}

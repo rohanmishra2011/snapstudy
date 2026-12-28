@@ -1,0 +1,44 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+Opcode: The operation to carry out
+Operand: The data to use.
+An instruction set is a list of all the commands that can be processed by a CPU
+Input devices are hardware components that allow users to interact with a computer system.
+Barcode Scanner
+QR Code Scanner
+Keyboard
+Optical Mouse
+Microphone
+Digital Camera
+Touch Screen (Resistive)
+Touch Screen (Infra-red)
+Touch Screen (Capacitive)
+2D Scanner
+3D Scanner
+--- facts
+Opcode: The operation to carry out
+Operand: The data to use
+instruction set
+list of all the commands
+Input devices are hardware components
+interact with a computer system
+QR Code Scanner
+Optical Mouse
+Touch Screen (Resistive)
+Touch Screen (Infra-red)
+Touch Screen (Capacitive)
+3D Scanner
+--- diagram labels
+CPU
+Control Unit (CU)
+CIR
+ALU
+ACC
+PC
+MAR
+MDR
+RAM
+Input Devices
+Output Devices

@@ -1,0 +1,139 @@
+{
+ "page": "05_physics_stars_hubble",
+ "from": "frontend/saved/784a8b049f725e98.json",
+ "notes": "## Stellar Life Cycles and Hubble's Constant\n\n### Star Evolution Paths\n- **High mass star**: Nebula → protostar → stable star → red supergiant → supernova → neutron star (black hole)\n- **Low mass star**: Nebula → protostar → stable star → red giant → planetary nebula → white dwarf\n\n### Hubble's Constant Calculations\n- $H_0 \\left( s^{-1} \\right) = \\frac{U \\left( m/s \\right)}{d \\left( m \\right)}$\n- $H_0 = 2.2 \\times 10^{-18} \\ s^{-1}$\n- 1 light year = $9.5 \\times 10^{15} \\text{ m}$\n- $2.2 \\times 10^{-18} = \\frac{U}{9.5 \\times 10^{15} \\text{ s}}$\n- $2.2 \\times 10^{-18} \\times 9.5 \\times 10^{15} \\text{ s} = 0.0209$\n- $\\approx 0.021 \\text{ m/s}$\n\n### Distance and Velocity\n- 20 light years away\n- Velocity $U \\approx 0.021 \\text{ m/s}$ {{check}}",
+ "notes_report": {
+  "kept": 9,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "flashcards": [
+  {
+   "back": "$H_0 = 2.2 \\times 10^{-18} \\ s^{-1}$",
+   "front": "What is the value of Hubble's constant in s⁻¹?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$1 \\text{ light year} = 9.5 \\times 10^{15} \\text{ m}$",
+   "front": "What is the length of 1 light year in meters?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$U \\approx 0.021 \\text{ m/s}$",
+   "front": "What is the velocity of a galaxy 20 light years away in m/s?",
+   "grounding": {
+    "score": 1.0,
+    "status": "check"
+   }
+  },
+  {
+   "back": "High mass star: Nebula → protostar → stable star → red supergiant → supernova → neutron star (black hole)",
+   "front": "What is the life cycle of a high mass star?",
+   "grounding": {
+    "score": 0.93,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Low mass star: Nebula → protostar → stable star → red giant → planetary nebula → white dwarf",
+   "front": "What is the life cycle of a low mass star?",
+   "grounding": {
+    "score": 0.92,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "20 light years away",
+   "front": "How far is the galaxy from Earth in light years?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$2.2 \\times 10^{-18} \\times 9.5 \\times 10^{ 15 } = 0.0209$",
+   "front": "What is the result of multiplying $2.2 \\times 10^{-18}$ by $9.5 \\times 10^{15}$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 2,
+  "dropped": 1
+ },
+ "quiz": [
+  {
+   "question": "What is Hubble's constant in s^{-1} ?",
+   "options": [
+    "Hubble's constant is 1.0 × 10^{-18} s^{-1}",
+    "Hubble's constant is 2.2 × 10^{-18} s^{-1}",
+    "Hubble's constant is 3.0 × 10^{-18} s^{-1}",
+    "Hubble's constant is 2.2 × 10^{-17} s^{-1}"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is 1 light year in meters?",
+   "options": [
+    "1 light year equals 9.5 × 10^{17} m",
+    "1 light year equals 9.5 × 10^{15} m",
+    "1 light year equals 9.5 × 10^{16} m",
+    "1 light year equals 9.5 × 10^{14} m"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 0.83,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does a high mass star become after a supernova?",
+   "options": [
+    "A high mass star becomes a neutron star",
+    "A high mass star becomes a white dwarf",
+    "A high mass star becomes a red giant",
+    "A high mass star becomes a planetary nebula"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.83,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does a low mass star become after a planetary nebula?",
+   "options": [
+    "A low mass star becomes a neutron star",
+    "A low mass star becomes a red giant",
+    "A low mass star becomes a supernova",
+    "A low mass star becomes a white dwarf"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 0.83,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ }
+}

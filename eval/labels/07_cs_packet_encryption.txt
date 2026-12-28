@@ -1,0 +1,33 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+2^7 (128) possible characters/symbols that ASCII can represent. Hence the app uses Unicode because it allows the users to send different emojis and different languages because Unicode has enough possible characters/symbols that it can allow multiple languages and unque symbols
+Packet
+Encryption
+a)
+✓ |  | 
+ | ✓ | 
+ |  | ✓
+ | ✓ | 
+b) The student is not fully correct because the hacker can still intercept the data as it is being transmitted over a network or the Internet. However, encryption turns this information into ciphertext and makes it meaningles without the key to decrypt it Hence the hacker will not be able to understand the data that is stolen but still can intercept it.
+--- facts
+2^7 (128) possible characters/symbols
+send different emojis
+multiple languages
+Packet
+Encryption
+not fully correct
+hacker can still intercept the data
+transmitted over a network
+into ciphertext
+key to decrypt it
+not be able to understand
+--- diagram labels
+Packet Header
+Source IP
+Destination IP
+Packet No.
+DATA
+error checking data
+end of packet notification

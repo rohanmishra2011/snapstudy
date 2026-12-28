@@ -1,0 +1,14 @@
+{
+ "page": "02_physics_radiation_equations",
+ "text": "```markdown\nDATE __/__/__\n\nAlpha particles (α)\n- Charge of 2+\n- Same as a helium nucleus $^4_2\\text{He}$\n- Gamma radiation (γ)\n- electromagnetic waves\n- no charge\n\nBeta-particles (β-)\n- Fast-moving electrons\n- Charge of 1-\n- Neutron = proton + electron\n\n[Figure: Diagram showing alpha particles (α) passing through paper, then aluminum (few mm), and finally thick lead, with beta particles (β-) and gamma radiation (γ) emitted at different points.]\n\nAlpha particles → highest ionising power → highest charge, highest kinetic energy (highest mass)\n\nAlpha radiation\n$$^A_Z X \\rightarrow ^{A-4}_{Z-4} X + ^4_2 \\alpha$$\n\nbeta radiation\n$$^A_Z X \\rightarrow ^{A}_{Z+1} X + ^0_{-1} \\beta$$\n\nγ-radiation\n$$^A_Z X \\rightarrow ^{A}_{Z} X + ^0_0 \\gamma$$\n```",
+ "seconds": 17.5,
+ "tokens": 226,
+ "diagram": "Yes, there is a diagram on this page. It is a hand-drawn sketch illustrating the interaction of alpha particles with different materials to produce radiation.\n\nThe diagram shows a horizontal line representing a material, with three distinct sections labeled above it:\n- \"paper\" (on the left)\n- \"aluminium (few mm)\" (in the middle)\n- \"thick lead\" (on the right)\n\nThe diagram depicts the following process:\n- An alpha particle (α) is shown entering from the left.\n- It passes through the \"paper\" section.\n- It then passes through the \"aluminium (few mm)\" section.\n- After passing through the aluminium, it is shown as a beta particle (β⁻) exiting to the right.\n- A dashed arrow indicates that the beta particle continues to the right, where it is labeled as \"γ\" (gamma radiation).\n\nThe labels in the diagram are:\n- α (alpha particle)\n- β⁻ (beta particle)\n- paper\n- aluminium (few mm)\n- thick lead\n- γ (gamma radiation)",
+ "diagram_seconds": 17.3,
+ "abstain": "null",
+ "abstain_seconds": 3.3,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "when": "2026-12-21",
+ "from": "2026-12-21_colab_t4_4bit_raw.csv"
+}

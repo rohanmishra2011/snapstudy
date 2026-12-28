@@ -1,0 +1,139 @@
+{
+ "page": "07_cs_packet_encryption",
+ "from": "frontend/saved/ac4f8dc229baeb64.json",
+ "notes": "## Unicode and Packet Structure\n\n### Unicode Characteristics\n- **2^(128)** possible characters / symbols\n- Unicode allows multiple languages and unique symbols\n- Unicode has enough possible languages / symbols to represent different emojis\n\n### Packet Structure\n- **Packet header**\n- **DATA**\n- **Error checking data**\n- End of packet marks the conclusion of the packet {{check}}\n\n### Encryption Process\n- Encryption turns data into **ciphertext**\n- Ciphertext is meaningless without the key to decrypt it\n- Hacker can intercept data but cannot understand it without the key\n\n### Security Limitation\n- The student is not fully correct because the hacker can still intercept the data as it is being transmitted over a network or the Internet\n\n### Also in your notes\n- represent. Hence the app users that ASCII can\n- Source IP\n- Destination IP",
+ "notes_report": {
+  "kept": 10,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 3,
+  "dropped": 0,
+  "added_back": 3
+ },
+ "flashcards": [
+  {
+   "back": "2^(128) possible characters/symbols",
+   "front": "How many possible characters/symbols does Unicode have?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "ASCII can represent only 128 characters",
+   "front": "What is the limitation of ASCII in terms of characters it can represent?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Unicode allows multiple languages and unique symbols",
+   "front": "What does Unicode enable in terms of language and symbol support?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Packet header includes source IP, destination IP, packet number",
+   "front": "What information is included in a packet header?",
+   "grounding": {
+    "score": 0.78,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Error checking data ensures packet integrity",
+   "front": "What feature in a packet ensures data integrity?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Encryption turns data into ciphertext",
+   "front": "What happens to data during encryption?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Hacker cannot understand intercepted encrypted data",
+   "front": "What prevents a hacker from reading intercepted encrypted data?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 2,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "How many possible characters does Unicode have?",
+   "options": [
+    "2^(96) possible characters",
+    "2^(192) possible characters",
+    "2^(64) possible characters",
+    "2^(128) possible characters"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the packet header contain?",
+   "options": [
+    "Packet header contains error checking",
+    "Packet header contains destination IP",
+    "Packet header contains data",
+    "Packet header contains source IP"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does encryption do to data?",
+   "options": [
+    "Encryption makes data larger",
+    "Encryption sends data faster",
+    "Encryption removes data",
+    "Encryption turns data into ciphertext"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Can a hacker intercept data during transmission?",
+   "options": [
+    "Hacker only sees encrypted data",
+    "Hacker cannot intercept data",
+    "Hacker sees decrypted data",
+    "Hacker can still intercept data"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ }
+}

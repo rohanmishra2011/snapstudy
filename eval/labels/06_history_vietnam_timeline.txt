@@ -1,0 +1,37 @@
+status: unchecked
+drafted by: Claude, from the photo only
+--- text
+DATE
+1945 -> anti-Japanese resistance movement
+1954 -> French leave again
+1954 -> peace conference
+1955 -> Ngo Dinh Diem
+1962 -> Kennedy helping alot
+1963 November -> Diem overthrown
+August 1964 -> Tonkin Gulf Resolution
+February 1965 -> Operation Rolling Thunder
+March 8th 1965 -> 3500 combat roops ashore at Da Nang
+1965 -> La Dreng Valley
+1965 -> 1972 -> US bombing
+1967 -> Draft introduced
+early 1968 -> Tet Offensive
+First half of 1968 -> 100 protests, 40,000 students
+November 1969 -> 700,000 protestors in DC.
+March 16th 1968 -> The My Lai Massacre
+November 1968 -> Richard Nixon
+1969 - 1973, Nixon + NSA working to end war
+Jan 1973 -> peace agreement in Paris
+--- facts
+1954 -> French leave again
+1955 -> Ngo Dinh Diem
+1963 November -> Diem overthrown
+August 1964 -> Tonkin Gulf Resolution
+February 1965 -> Operation Rolling Thunder
+1965 -> 3500 combat roops
+1965 -> 1972 -> US bombing
+early 1968 -> Tet Offensive
+100 protests, 40,000 students
+700,000 protestors in DC
+1968 -> The My Lai Massacre
+Jan 1973 -> peace agreement
+--- diagram labels

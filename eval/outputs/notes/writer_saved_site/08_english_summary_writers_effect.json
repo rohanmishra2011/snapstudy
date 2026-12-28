@@ -1,0 +1,147 @@
+{
+ "page": "08_english_summary_writers_effect",
+ "from": "frontend/saved/e772bdd9f2414f48.json",
+ "notes": "## Writers Attitude [S]\n\n- **Overall judgement**\n- **Detail 1**\n- **Detail 2**\n- **Detail 3**\n\n## Writers Effect [IO]\n\n- Structure: Three paragraphs, one per evidence\n- For each evidence: Explain the meaning in context\n- Then zoom into the implicit meaning behind each word\n- Then tie it to the effect\n\n### Also in your notes\n- No intro/ No conclusion\n- Group related points\n- Don't have to be in order\n- Fit two points into most sentences",
+ "notes_report": {
+  "kept": 8,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 4,
+  "dropped": 0,
+  "added_back": 4
+ },
+ "flashcards": [
+  {
+   "back": "No intro or conclusion in the summary [IS].",
+   "front": "What is missing in the summary [IS] according to the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Group related points in the summary [IS].",
+   "front": "How should points be organized in the summary [IS]?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Don't have to be in order in the summary [IS].",
+   "front": "Is sequence required in the summary [IS]?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Fit two points into most sentences in the summary [IS].",
+   "front": "How many points should most sentences contain in the summary [IS]?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Overall judgement is one sentence in writers attitude [S].",
+   "front": "How many sentences make up the overall judgement in writers attitude [S]?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Each detail in writers attitude [S] includes attitude and a quote.",
+   "front": "What does each detail in writers attitude [S] contain?",
+   "grounding": {
+    "score": 0.83,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Three paragraphs, one per evidence, in writers effect [IO].",
+   "front": "What structure is used in writers effect [IO]?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Explain meaning in context, then implicit meaning, then effect in writers effect [IO].",
+   "front": "What three steps are taken in writers effect [IO] for each evidence?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What should be done with points in the summary?",
+   "options": [
+    "Don't mention points",
+    "List all points separately",
+    "Group related points",
+    "Skip points entirely"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the overall writers attitude described as?",
+   "options": [
+    "A paragraph",
+    "One sentence",
+    "Two sentences",
+    "Three sentences"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the first step in analyzing writer's effect?",
+   "options": [
+    "Zoom into the effect",
+    "Tie to the structure",
+    "Identify the theme",
+    "Explain the meaning in context"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How many paragraphs are in the writers effect structure?",
+   "options": [
+    "One paragraph",
+    "Three paragraphs",
+    "Two paragraphs",
+    "Four paragraphs"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ }
+}
