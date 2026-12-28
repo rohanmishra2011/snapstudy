@@ -107,10 +107,4 @@
   }
 
   // the first screen's own motion lives in js/hero-particles.js
-
-  // ---------- Continue with Google ----------
-  // Placeholder: opens the app directly until Google sign-in is connected. Before launch this must start
-  // the real sign-in, and the server must refuse /app and /api to anyone who is not signed in.
-  const google = document.getElementById('google-signin');
-  if (google) google.addEventListener('click', () => { location.href = '/app'; });
 })();

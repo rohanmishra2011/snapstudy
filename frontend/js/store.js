@@ -1,5 +1,4 @@
-// SnapStudy: where the student's pages are kept. For now that is this browser (IndexedDB).
-// Once Google sign-in exists, swap these three functions for calls to the signed-in student's account.
+// SnapStudy: where the student's pages are kept: in this browser only (IndexedDB). There are no accounts.
 window.Store = (() => {
   let failed = false;
   const db = new Promise((resolve) => {

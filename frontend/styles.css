@@ -122,16 +122,15 @@ sup, sub { font-size: 0.65em; line-height: 0; }
 .hero h1 { font-size: clamp(3.25rem, 1rem + 5.1vw, 5.75rem); white-space: nowrap; color: #f4f7ff; }
 .hero .lead { margin-top: 2rem; max-width: 31ch; font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.5rem); line-height: 1.4; color: #d9e2f7; }
 .hero-actions { margin-top: 2.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; }
-.google { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.5rem 0 1.25rem; border-radius: var(--pill); background: #fff; color: #1f1f1f; font-weight: 500; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
-.google:active { transform: scale(0.96); }
+.open-app { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.5rem; border-radius: var(--pill); background: #fff; color: #1f1f1f; font-weight: 500; text-decoration: none; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
+.open-app:active { transform: scale(0.96); }
 .ghost { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3.25rem; color: #f4f7ff; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(244, 247, 255, 0.35); text-underline-offset: 0.3em; text-decoration-thickness: 2px; transition: text-decoration-color var(--t-hover) ease; }
 .ghost span { display: inline-block; transition: transform var(--t-ui) var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .google:hover { background: #e8eefc; }
+  .open-app:hover { background: #e8eefc; }
   .ghost:hover { text-decoration-color: currentColor; }
   .ghost:hover span { transform: translateX(4px); }
 }
-.signin-status { margin-top: 1rem; min-height: 1.4em; color: var(--g-light); max-width: 40ch; }
 .hero-note { position: absolute; z-index: 2; right: max(var(--margin), 4vw); bottom: 2rem; color: var(--g-light); max-width: 24ch; text-align: right; }
 .hero ::selection { background: var(--g-accent); color: var(--g-dark); }
 .hero :focus-visible { outline-color: var(--g-accent); }

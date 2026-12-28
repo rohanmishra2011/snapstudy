@@ -1,4 +1,4 @@
-// SnapStudy: the app behind sign-in. Five screens, chosen by the address after the #:
+// SnapStudy: the app. Five screens, chosen by the address after the #:
 //   #/                      your notes            #/page/<id>/<notes|cards|quiz|read>[/<c|q><n>], or /notes/edit
 //   #/learn/<id>            a lesson on one note
 //   #/cards[/<scope>]       flashcards            #/quiz[/<scope>]        scope: s:<subject> or p:<page id>
