@@ -14,4 +14,4 @@ def test_every_photo_to_try_has_a_saved_result():
     for f in photos:
         key = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
         page = json.loads((SAVED / f"{copies.get(key, key)}.json").read_text())
-        assert page["name"] == f.name and page["flashcards"]
+        assert page["name"] == f.name and page["notes"] and (page["flashcards"] or page["quiz"])

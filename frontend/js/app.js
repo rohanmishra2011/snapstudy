@@ -12,7 +12,7 @@
   const MAX_MB = 25, UNSORTED = 'Unsorted';
   const PHOTOS = 'https://github.com/rohanmishra2011/snapstudy/tree/main/photos-to-try';
   const SAMPLES = [['03_cs_cpu_diagram', 'Inside the CPU', 'Computer Science'], ['06_history_vietnam_timeline', 'Vietnam War timeline', 'History'],
-    ['02_physics_radiation_equations', 'Alpha, beta and gamma', 'Physics']];
+    ['26_geography_antarctica_climate', 'Antarctica’s climate', 'Geography']];
   const STEPS = { uploading: 'Uploading', queued: 'Waiting its turn', straightening: 'Straightening the page', reading: 'Patram is reading',
     'reading diagram': 'Reading the diagram', 'writing revision notes': 'Writing revision notes', 'drawing diagrams': 'Drawing diagrams', 'making flashcards': 'Making flashcards', 'writing quiz': 'Writing the quiz' };
 
