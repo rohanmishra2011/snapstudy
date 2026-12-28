@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import io
+import os
 import time
 from typing import Callable
 
@@ -75,6 +76,10 @@ class StudyPipeline:
             return page
         text, diagram = page["transcription"], page["diagram"]
         if hasattr(self.gen, "write_notes"):  # a separate open LLM writes the pack (writer.py)
+            swap = os.environ.get("SNAPSTUDY_SWAP") == "1"  # one model on the GPU at a time
+            t1 = time.time()
+            if hasattr(self.reader, "make_room"):
+                self.reader.make_room(park=swap)
             try:
                 step("writing revision notes")
                 page["notes"], page["notes_report"] = self.gen.write_notes(text, diagram)
@@ -87,6 +92,12 @@ class StudyPipeline:
             except OSError as e:  # the writer is down: the reading is still worth keeping
                 page["writer_error"] = f"{type(e).__name__}: {e}"
                 page["notes"] = page.get("notes") or text
+            page["timing"]["write_s"] = round(time.time() - t1, 1)
+            if swap and hasattr(self.gen, "unload"):
+                try:
+                    self.gen.unload()
+                except OSError:
+                    pass
             page["timing"]["total_s"] = round(time.time() - t0, 1)
             return page
         source = text + ("\n\n" + diagram if diagram else "")

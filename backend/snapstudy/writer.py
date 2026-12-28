@@ -6,6 +6,7 @@ leaves the machine and only open-weight models are used.
 
     SNAPSTUDY_WRITER=qwen3:8b            the Ollama model to write with
     SNAPSTUDY_WRITER_URL=http://...      where Ollama runs, if not on this machine
+    SNAPSTUDY_WRITER_KEEP_ALIVE=10m      how long Ollama keeps the writer loaded after an answer
 """
 from __future__ import annotations
 
@@ -129,7 +130,7 @@ class OllamaWriter:
 
     # ---- talking to the model ----
     def chat(self, prompt: str, schema: dict | None = None, max_new_tokens: int = 2048) -> Answer:
-        body = {"model": self.model, "stream": False, "think": False, "keep_alive": "10m",
+        body = {"model": self.model, "stream": False, "think": False, "keep_alive": os.environ.get("SNAPSTUDY_WRITER_KEEP_ALIVE", "10m"),
                 "messages": [{"role": "user", "content": prompt}],
                 "options": {"temperature": 0, "seed": 7, "num_ctx": 8192, "num_predict": max_new_tokens}}
         if schema:
@@ -161,6 +162,13 @@ class OllamaWriter:
     def _fill(prompt: str, text: str, diagram: str, **kw) -> str:
         extra = f"\nWHAT THE VISION MODEL SAID ABOUT THE STUDENT'S DIAGRAM (may contain mistakes):\n{diagram}" if diagram else ""
         return prompt.format(rules=RULES, text=text, diagram=extra, **kw)
+
+    def unload(self):
+        """Ask Ollama to free the writer's memory now, so Patram can have the GPU back."""
+        req = urllib.request.Request(f"{self.url}/api/generate", json.dumps({"model": self.model, "keep_alive": 0}).encode(),
+                                     {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            r.read()
 
     # ---- the study material ----
     def write_notes(self, text: str, diagram: str = "") -> tuple[str, dict]:

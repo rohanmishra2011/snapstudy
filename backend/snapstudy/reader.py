@@ -28,9 +28,9 @@ class Answer:
 
 
 def load_patram(model_dir: str = MODEL_ID, quant: str = "auto", token: str | None = None):
-    """Load Patram. quant: 'auto' (4-bit only if total GPU memory < 22 GB), 'none' or '4bit'.
+    """Load Patram. quant: 'auto' (4-bit only if total GPU memory < 22 GB), 'none', '4bit' or '8bit'.
 
-    4-bit quantises only the OLMo decoder's attention/MLP layers. The SigLIP vision encoder and the projector
+    4-bit and 8-bit quantise only the OLMo decoder's attention/MLP layers. The SigLIP vision encoder and the projector
     stay 16-bit: quantising them crashes with "LayerNormKernelImpl not implemented for 'Byte'" (found in run 1).
     """
     import torch
@@ -43,7 +43,7 @@ def load_patram(model_dir: str = MODEL_ID, quant: str = "auto", token: str | Non
         quant = "none" if total_gb >= 22 else "4bit"
 
     extra = {}
-    if quant == "4bit":
+    if quant in ("4bit", "8bit"):
         import torch.nn as nn
         from accelerate import init_empty_weights
         from transformers import AutoConfig
@@ -56,8 +56,10 @@ def load_patram(model_dir: str = MODEL_ID, quant: str = "auto", token: str | Non
                                 and not re.search(r"vision|visual|siglip|encoder|projector", n))
         skip = [n for n in linears if not is_decoder(n)]
         del skel
-        extra["quantization_config"] = BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype, llm_int8_skip_modules=skip)
+        extra["quantization_config"] = (
+            BitsAndBytesConfig(load_in_8bit=True, llm_int8_skip_modules=skip) if quant == "8bit" else
+            BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype,
+                               llm_int8_skip_modules=skip))
 
     processor = AutoProcessor.from_pretrained(model_dir, trust_remote_code=True, token=token)
     model = AutoModelForImageTextToText.from_pretrained(
@@ -70,11 +72,27 @@ def load_patram(model_dir: str = MODEL_ID, quant: str = "auto", token: str | Non
 class PatramReader:
     def __init__(self, model, processor, info: dict | None = None):
         self.model, self.processor, self.info = model, processor, info or {}
+        self.parked = False
+
+    def make_room(self, park: bool = False):
+        """Give GPU memory back before the writer runs. With park=True, Patram itself waits in ordinary memory,
+        so the two models are never on the GPU at the same time (slower; for when both don't fit)."""
+        import gc
+        import torch
+
+        if park and not self.parked:
+            self.model.to("cpu")
+            self.parked = True
+        gc.collect()
+        torch.cuda.empty_cache()
 
     def ask(self, prompt: str, image: Image.Image | None = None, max_new_tokens: int = 2048,
             repetition_penalty: float = 1.0) -> Answer:
         import torch
 
+        if self.parked:  # bring Patram back from ordinary memory
+            self.model.to("cuda")
+            self.parked = False
         content = ([{"type": "image"}] if image is not None else []) + [{"type": "text", "text": prompt}]
         messages = [{"role": "user", "content": content}]
         text = self.processor.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)

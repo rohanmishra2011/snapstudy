@@ -3,6 +3,8 @@
     SNAPSTUDY_DEMO=1 uvicorn snapstudy.server:app --port 8000     # laptop, no GPU (run-1 transcriptions)
     uvicorn snapstudy.server:app --port 8000                      # GPU: loads Patram 1.5
 
+Settings: SNAPSTUDY_QUANT=auto|none|4bit|8bit, SNAPSTUDY_SWAP=1 (keep only one model on the GPU at a time).
+
 POST /api/jobs (multipart "files", optional stage="read") -> {"id"}; GET /api/jobs/{id} -> status, per-page progress and results.
 POST /api/remake (JSON {"notes"}) -> {"id"}: new flashcards, quiz and drawings from notes the student has corrected.
 Pages are processed one at a time on a single worker thread, because there is one GPU.

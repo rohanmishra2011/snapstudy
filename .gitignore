@@ -6,3 +6,6 @@ __pycache__/
 Patram1.5-7B/
 .cache/
 .taste-skill/
+.env
+*.env
+*.part
