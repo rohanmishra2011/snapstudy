@@ -1,7 +1,7 @@
 # SnapStudy: handwritten class notes in, flashcards and quizzes out
 
 Patram Innovision Hackathon by BharatGen, Track 4: Built for Bharat. Rohan Mishra, December 2026.
-Code: https://github.com/rohanmishra2011/snapstudy
+Website: https://snapstudy-self.vercel.app (saved results, with nine photos to try). Code: https://github.com/rohanmishra2011/snapstudy
 
 ## The problem
 
@@ -9,12 +9,20 @@ I am a school student in India, and I write my class notes by hand, as many stud
 
 SnapStudy is for students who study from their own notebooks. You take a photo of a page, as it is: tilted, with crossed-out words, sent over WhatsApp. You get tidy revision notes, flashcards, a quiz and short lessons, made from what you wrote. Everything runs on open models, so a school could run it on its own machine and no page has to go to an outside company.
 
+![A photo of notes, the start of what Patram read, and a flashcard and quiz made from it](images/photo-to-flashcards.png)
+
+*A real page of mine with Patram's real output. Only the start of its reading is shown.*
+
 ## How it works
 
 1. **Straighten.** The photo is turned so that its lines are level. This runs on an ordinary processor.
 2. **Patram 1.5 reads the page** into Markdown, using BharatGen's own prompt. If the page has a drawing, Patram is asked a second question about the drawing alone, because one reading of the whole page squashes it into a single line.
 3. **Qwen3 4B writes** the notes, cards and quiz from Patram's text. It never sees the photo.
 4. **Code checks everything.** An answer that isn't in the text Patram read is dropped. A weak match, or a number or formula that differs, is shown with "check this". Pages with a lot of maths get a warning too.
+
+## How Patram is used
+
+Patram is the only model that sees the photo, so without it there is no app. I tested it on my real notes before building anything. Reading the page as text scored 14 of 18 points. Asking for key terms straight from the photo scored 10 of 18, with broken and repeated answers. So Patram does the reading, and a separate model writes. On a CPU drawing that a normal reading squashed into one line, Patram's second look found all 11 labels. (Claude gave these scores. I have not confirmed them yet.)
 
 Patram is about 16 GB, which is too big for a free 16 GB GPU. We load its text decoder in 4-bit and keep its vision encoder in 16-bit. Shrinking the vision encoder as well makes it crash.
 

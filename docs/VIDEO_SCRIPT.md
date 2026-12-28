@@ -6,7 +6,7 @@ final run. Leave out any line that still has a gap.**
 
 | Time | On screen | What you say |
 |---|---|---|
-| 0:00 to 0:20 | Your real notebook. Take a photo of a page with your phone. | "This is my notebook. Before every exam I have to turn pages like this into something I can revise from, and that's slow. Many students in India do the same. SnapStudy does it from one photo." |
+| 0:00 to 0:20 | Your real notebook. Take a photo of a page with your phone. | "SnapStudy turns one photo of my class notes into flashcards and a quiz. This is my notebook. Before every exam I have to turn pages like this into something I can revise from, and that's slow. Many students in India do the same." |
 | 0:20 to 0:35 | The home page. Click **Open the app**. | "It's built on Patram 1.5, the open document model from BharatGen. Patram does all the reading." |
 | 0:35 to 1:10 | Add the photo. The loading screen shows "Patram is reading". Cut the wait, and say that you cut it. | "First the photo is straightened. Then Patram reads my handwriting. This page has a diagram, so Patram looks at it a second time, just for the labels. I've cut the wait here. Reading takes about 18 seconds a page on a free GPU." |
 | 1:10 to 1:45 | Revision notes, then two flashcards, then one quiz question. | "Then a small open model, Qwen3, writes the notes, the flashcards and a quiz. It never sees the photo. It only gets what Patram read." |
