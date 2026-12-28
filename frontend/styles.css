@@ -562,3 +562,7 @@ sup, sub { font-size: 0.65em; line-height: 0; }
 .js .has-water .say-word.in { opacity: 1; transform: none; }
 .echo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) { .js .has-water .say-word { transition: none; } }
+
+/* small phones: one link beside the name; "See how it works" is just below */
+.bar nav .link { white-space: nowrap; }
+@media (max-width: 30rem) { .bar nav .link:first-child { display: none; } }
