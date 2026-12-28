@@ -12,19 +12,54 @@ def strip_fences(text: str) -> str:
     return FENCE.sub("", text.strip()).strip()
 
 
+# The same short piece 12 or more times in a row on one line, such as "\\quad \\quad \\quad ..." (page 2 in 8-bit, 28 Dec)
+SAME_LINE = re.compile(r"((?=\S*[^\s_.\-=*])\S{1,20}[ \t]+)\1{11,}(?:\S{0,20})")
+
+
+def cut_blocks(lines: list[str], min_repeats: int, longest: int = 8) -> tuple[list[str], bool]:
+    """Cut a group of 2 to `longest` lines that comes back `min_repeats` or more times in a row (page 33 in 8-bit, 28 Dec:
+    the same binary sum, over and over). The last copy may be unfinished, because the model was stopped there."""
+    out, looped, i, n = [], False, 0, len(lines)
+    key = [x.strip() for x in lines]
+    while i < n:
+        for size in range(2, longest + 1):
+            block = key[i : i + size]
+            if len(set(block) - {""}) < 2:   # equal lines are handled line by line
+                continue
+            j = i + size
+            while key[j : j + size] == block:
+                j += size
+            if (j - i) // size >= min_repeats:
+                while j < n and j - i < n and key[j] == block[(j - i) % size]:
+                    j += 1
+                if j == n - 1 and block[(j - i) % size].startswith(key[j]):
+                    j = n
+                out += lines[i : i + size]
+                looped, i = True, j
+                break
+        else:
+            out.append(lines[i])
+            i += 1
+    return out, looped
+
+
 def detect_loop(text: str, min_repeats: int = 4) -> tuple[str, bool]:
     """Cut a repetition loop out of `text`.
 
     Run 1, page 7: the model repeated {"term": "Unicode", ...} until it hit the token cap (147 s).
     The text is split into chunks (lines, or JSON objects when it is one long line). If the same chunk
-    appears `min_repeats` or more times in a row, the run is kept once and the rest dropped.
+    appears `min_repeats` or more times in a row, the run is kept once and the rest dropped. Groups of lines and
+    short pieces inside one line are cut too.
     Returns (clean_text, looped).
     """
+    text, inline = SAME_LINE.subn(lambda m: m[1].rstrip(), text)
+    blocks = False
     if "\n" in text.strip():
         chunks, joiner = text.split("\n"), "\n"
+        chunks, blocks = cut_blocks(chunks, min_repeats)
     else:
         chunks, joiner = re.split(r"(?<=\})\s*,\s*(?=\{)", text), ", "
-    out, looped, i = [], False, 0
+    out, looped, i = [], bool(inline) or blocks, 0
     while i < len(chunks):
         j = i
         while j + 1 < len(chunks) and chunks[j + 1].strip() == chunks[i].strip() and chunks[i].strip():
