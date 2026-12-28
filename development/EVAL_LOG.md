@@ -204,6 +204,54 @@ $2.66 for an AWS g4dn.xlarge at $0.526 an hour. Prices were read on 28 and 27 De
 
 ---
 
+## 2026-12-28, afternoon: all 35 pages on a Colab T4
+
+**What ran.** The notebook on a free Colab T4: Patram in 4-bit and in 8-bit, Tesseract, Qwen3 4B as the writer, and 100 lines of IAM. The first try used an old
+copy with only 9 pages, so the other 26 were added in a second run. Finished pages were kept. In the first try, page 02 ran out of GPU memory in 8-bit, because
+the writer was still loaded. It was read again after the writer was stopped, and the notebook now does that by itself. Raw answers are in `eval/outputs/`.
+
+| 35 pages, labels unchecked | CER | WER | Words found, any order | Key facts exact | Diagram labels | Read time |
+|---|---|---|---|---|---|---|
+| Patram, 4-bit | 13.4% | 18.4% | 94.2% | 340 of 398 | 21 of 24 | 19.1 s |
+| Patram, 8-bit | 19.9% | 42.0% | 93.9% | 338 of 398 | 23 of 24 | 41.2 s |
+| Tesseract | 64.7% | 105.6% | 10.9% | 3 of 398 | 0 of 24 | |
+
+IAM, 100 lines: Patram in 4-bit 2.9% CER and 7.6% WER, Tesseract 46.2% and 86.6%.
+
+**4-bit against 8-bit: no clear difference in accuracy**
+- The middle page has a CER of 7.4% in both. 4-bit was better on 11 pages, 8-bit on 8, and 16 were equal.
+- One page moves the 8-bit average. On page 33, 8-bit repeated a binary sum up to the 2,048-token limit and scored 276% on its own. Without pages 02 and 33, where
+  a model got stuck, it is 12.8% for 4-bit and 13.2% for 8-bit.
+- 8-bit took about twice as long and used 11.7 GB of GPU memory against 8.9 GB.
+
+**What went wrong**
+- **Getting stuck.** Page 33 (binary sums) in both, and page 02 in 8-bit (`\quad` over and over). In 4-bit the check caught it, but the page took 150 s, and the
+  last part, on overflow errors, was never read. In 8-bit the check missed both, because it only looked for one line repeated. It now also cuts
+  repeated groups of lines and repeated pieces inside a line. **The scores above are from before this fix.**
+- **Order, not words.** Page 23 has a CER of 50.7% with 12 of 12 key facts and every word found. It has four lists in two columns. The label goes down each side in
+  turn, and Patram took the top two lists first. A student could read it either way, so this is as much a limit of our score as a mistake. Page 29 (37.7%) is the same.
+- **Crossed-out words.** On page 19, Patram wrote out two lines that the student had crossed out. The label leaves them out.
+- **The next page.** On page 22, Patram also read the edge of the facing page, which is in the photo. The label leaves it out, so it counts as a mistake.
+- **Spelling.** Several of the 58 missed facts are the student's spelling put right, such as "eliptical", "aquifiers" and "repetive".
+- **A made-up answer.** Asked for the teacher's name, Patram gave "Namami" on page 29. That is a river project. The other 34 pages were right.
+- **A wrong sum got past the check.** Page 25 says 170,000 / 5,000,000 x 1000. Patram read "170,000 x 1000" and "$1,000,000" on two lines. The writer joined them
+  into a card, and the check passed it, because every number is in Patram's text.
+
+**Flashcards and quiz answers**
+- 199 of 243 flashcards and 93 of 109 quiz answers were supported by what Patram read. 29 and 12 were shown with "check this", and 15 and 4 were dropped.
+- Against the label instead, 183 of the 228 cards shown and 85 of the 105 answers shown hold up.
+- The new pages are harder than the first nine: 63 of 70 cards were supported on pages 1 to 9, and 136 of 173 on pages 10 to 35.
+- Four maths pages have no quiz questions, and page 21 has no flashcards.
+
+**Speed and cost.** 19.1 s to read a page and 36.9 s for a whole pack, timed one after the other on the same T4. That is $1.86 and $3.59 for 1,000 pages at Google Cloud's price for
+the GPU alone, or $2.80 and $5.39 on AWS.
+
+**Straightening.** The first 9 pages scored 11.2% straightened and 10.9% without. It made no clear difference on these pages.
+
+**Not run:** full 16-bit Patram, which needs a bigger GPU, and feedback from other students.
+
+---
+
 ## Open questions / things to measure later
 - Feedback from real students (adds weight in judging).
 - Handwriting in Indian languages. Patram's model card lists English and mixed English pages.

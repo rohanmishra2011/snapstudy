@@ -52,7 +52,7 @@ The other checks, all in [`writer.py`](../backend/snapstudy/writer.py), [`checks
 78%. So Patram does the part it is good at, and a separate model does the writing.
 
 **Why 4-bit?** Patram is too big for a free 16 GB GPU at full size. We shrink its text decoder to 4-bit and keep its vision encoder in 16-bit,
-because shrinking the vision encoder makes it crash. What this does to accuracy is one of the tests still to run.
+because shrinking the vision encoder makes it crash. On 35 pages, 4-bit and 8-bit were about equally accurate, and 4-bit was twice as fast.
 
 **Why Qwen3 4B?** It is open, it is small enough to run on a laptop, and it works in Ollama. We have not compared it with other writers.
 

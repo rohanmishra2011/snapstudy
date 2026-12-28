@@ -16,21 +16,23 @@ which has 16 GB.
 ## Reading the page
 
 **4. Shrink only half of Patram.** At full size Patram doesn't fit in 16 GB. Shrinking all of it to 4-bit crashes in the vision encoder. Only the text
-decoder is in 4-bit, and the vision encoder and projector stay in 16-bit. What this costs in accuracy: *not run yet*.
+decoder is in 4-bit, and the vision encoder and projector stay in 16-bit. We tested 4-bit against 8-bit on 35 pages and found no clear difference
+in accuracy. 4-bit took 19 seconds a page and 8-bit took 41, so we use 4-bit. Full 16-bit doesn't fit, so we haven't compared with it.
 
 **5. Use BharatGen's own prompt.** "Parse this document to Markdown." is one of the phrases Patram was trained on. Patram always picks its most likely
 next word (greedy decoding), so the same photo gives the same answer.
 
 **6. Straighten the photo first.** On the most tilted page, the top paragraph came back with its lines in the wrong order. The code tries every half degree up
 to 15 degrees each way and keeps the angle where the lines are clearest. It leaves the page alone unless the new angle is at least 5% better, and it
-ignores turns under 1 degree, which would only blur the photo. How much this helps Patram: *not run yet*, because the first run didn't
-straighten.
+ignores turns under 1 degree, which would only blur the photo. We read the first 9 pages with and without it: 11.2% and 10.9% of characters
+wrong. So it made no clear difference there. We keep it because it is quick and makes the photo easier to read beside the notes.
 
 **7. Ask about drawings separately.** The normal reading turned a CPU drawing into one line and lost three labels. A second question about the drawing
 found all 11. It costs a second reading, so it is only asked when the first answer mentions a figure.
 
 **8. Cut out repeats.** One answer repeated the same item until it hit the length limit, after 147 seconds. Four or more of the same line in a row are
-now cut to one.
+now cut to one. On 28 Dec Patram got stuck on a page of binary sums, and in 8-bit it repeated a group of lines and a piece inside one line, which
+the check missed. It now cuts both.
 
 **9. Warn about risky pages.** Maths signs and numbers in brackets were Patram's weak spots. Those pages carry a warning that says what to check.
 
@@ -77,7 +79,7 @@ read Google's answer in the browser and don't check it on a server, because noth
 
 **23. No framework.** The site is plain HTML, CSS and JavaScript with no build step, so it can be served by the same small server or by any web host.
 
-**24. An honest hosted site.** There is no GPU behind the public website. It recognises nine photos by their exact file and shows the packs that
+**24. An honest hosted site.** There is no GPU behind the public website. It recognises our 35 test photos by their exact file and shows the packs that
 were really made for them. It refuses anything else, and it says why. We looked at running it from free Colab, but Google's rules don't allow a website
 to be hosted there.
 

@@ -1,7 +1,7 @@
 # SnapStudy: handwritten class notes in, flashcards and quizzes out
 
 Patram Innovision Hackathon by BharatGen, Track 4: Built for Bharat. Rohan Mishra, December 2026.
-Website: https://snapstudy-self.vercel.app (saved results, with nine photos to try). Code: https://github.com/rohanmishra2011/snapstudy
+Website: https://snapstudy-self.vercel.app (saved results, with 35 photos to try). Code: https://github.com/rohanmishra2011/snapstudy
 
 ## The problem
 
@@ -30,31 +30,33 @@ Patram is about 16 GB, which is too big for a free 16 GB GPU. We load its text d
 
 The test pages are my own handwritten notes, photographed on a phone and not cleaned up. Each page has a correct text to compare with, and a list of about 12 key facts that must be read exactly. The baseline is Tesseract, a free text reader, on the same photos with the same comparison rules. One script runs everything, and it can recalculate the results from the saved outputs without a GPU.
 
-**These results are provisional.** The test set has 35 pages, and Patram has read 9 of them so far. Claude, an AI model, drafted the correct text from the photos, and I have not checked it yet.
+**These results are provisional.** Claude, an AI model, drafted the correct text from the photos, and I have not checked it yet.
 
-## Results so far
+## Results
 
-| 9 pages, Tesla T4 | Patram 1.5 (4-bit) | Tesseract |
+| 35 pages, Tesla T4 | Patram 1.5 (4-bit) | Tesseract |
 |---|---|---|
-| Characters wrong | **10.9%** | 66.1% |
-| Words wrong | **16.9%** | 105.0% |
-| Key facts read exactly | **89 of 105** | 2 of 105 |
-| Diagram labels found | **22 of 24** | 0 of 24 |
+| Characters wrong | **13.4%** | 64.7% |
+| Words wrong | **18.4%** | 105.6% |
+| Key facts read exactly | **340 of 398** | 3 of 398 |
+| Diagram labels found | **21 of 24** | 0 of 24 |
+| Public benchmark: characters wrong, 100 lines of IAM | **2.9%** | 46.2% |
 
-- **Speed:** 18.2 seconds a page, or 3.3 pages a minute, to read the text. A whole study pack, live on one GPU: *not run yet*.
-- **Cost of reading 1,000 pages:** $1.77 for a T4 at Google Cloud's price of $0.35 an hour, or $2.66 for a whole AWS machine at $0.526 an hour. That is about a quarter of a US cent for each page.
-- **Flashcards:** 61 of 70 were supported by what Patram read. The app marked 7 with "check this" and dropped 2.
-- **Honesty:** asked for a teacher's name that isn't on the page, Patram said it wasn't there on all 9 pages.
-- **4-bit against 8-bit:** *not run yet*. **Public benchmark (100 lines of IAM handwriting):** *not run yet*.
+- **Speed:** 19.1 seconds to read a page, and 36.9 seconds for a whole study pack. That is 3.1 pages or 1.6 packs a minute.
+- **Cost of 1,000 study packs:** $3.59 for a T4 at Google Cloud's price of $0.35 an hour, or $5.39 for a whole AWS machine at $0.526 an hour.
+- **4-bit against 8-bit:** no clear difference in accuracy. The middle page had 7.4% of characters wrong in both. The 8-bit average was worse, 19.9%, mostly because of one page where Patram got stuck. 4-bit was twice as fast (19 against 41 seconds) and used 8.9 GB instead of 11.7.
+- **Flashcards:** 199 of 243 were supported by what Patram read. The app marked 29 with "check this" and dropped 15. Compared with the correct text instead, 80% of the cards shown hold up.
+- **Honesty:** asked for a teacher's name that isn't on the page, Patram said so on 34 of 35 pages. On one it gave the name of a river project.
 
 ## Where it fails
 
+- **Getting stuck.** On a page of binary sums, Patram repeated itself up to the length limit. It took 150 seconds and lost the end of the page.
+- **Lines out of order.** On a two-column page and a badly tilted page, the lines came out mixed up. One Geography page has every word right but scores 50.7% wrong, because Patram took its four lists in another order than my correct text. If order is ignored, Patram found 94% of the words.
 - **Small signs in maths.** `x^3 - 3x - 2` was read as `x^3 - 3x^2 - 2`, which changes the answer.
 - **Numbers read as letters.** Mark allocations [15] and [10] became [IS] and [IO].
-- **Reading order.** On a two-column page and on a badly tilted page, the words were mostly right but the lines were out of order. Those two pages have about one character in four wrong.
-- **Our own check has a gap.** Patram sometimes adds what it knows. It spelled out the names of three computer registers that I had only written as initials. The check found those names in Patram's text, so a card using them passed.
-- **Repeating.** One answer looped until it hit the length limit and took 147 seconds. The app now cuts loops out.
+- **Our check trusts Patram.** If Patram misreads a sum, a card built on it still passes. One card says 170,000 x 1000 is $1,000,000.
+- **One student, in English.** All 35 pages are my own notes, so other handwriting may do better or worse.
 
 ## What comes next
 
-Check every label by hand. Compare facts with the page text alone, so that names Patram adds are caught. Read two-column pages one column at a time. Try it with classmates and write down what they say. Later, try notes in Hindi and Kannada.
+Check every label by hand. Read columns one at a time. Host Patram on a GPU so the website can read any photo. Try it with classmates and write down what they say. Later, try notes in Hindi and Kannada.
