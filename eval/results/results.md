@@ -1,6 +1,6 @@
 # SnapStudy evaluation results
 
-Made by `python eval/run_eval.py --rescore` from the saved outputs. Last run: 2026-12-28 06:57 UTC.
+Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest output: 2026-12-28 06:57 UTC.
 
 - **Pages with a photo and a label:** 9 (the hackathon asks for at least 30, so this is not finished)
 - **Labels checked by a person:** 0 of 9. The rest were drafted by Claude from the photos and nobody has checked them yet, so treat these results as provisional.

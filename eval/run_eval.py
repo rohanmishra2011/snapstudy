@@ -337,8 +337,9 @@ def report(out: Path, results: Path) -> str:
     writer = {n: w for n, w in load_all(out / "notes" / "writer").items() if n in photos}
     main = best_patram(notes)
     checked = sum(truth[n]["checked"] for n in names)
+    newest = max((o.get("when", "") for s in [*SYSTEMS, "writer"] for o in load_all(out / "notes" / s).values()), default="none yet")
     md = ["# SnapStudy evaluation results", "",
-          f"Made by `python eval/run_eval.py --rescore` from the saved outputs. Last run: {stamp()}.", "",
+          f"Made by `python eval/run_eval.py --rescore` from the saved outputs. Newest output: {newest}.", "",
           f"- **Pages with a photo and a label:** {len(names)}" + ("" if len(names) >= TARGET else f" (the hackathon asks for at least {TARGET}, so this is not finished)"),
           f"- **Labels checked by a person:** {checked} of {len(names)}." + ("" if checked == len(names) else " The rest were drafted by Claude from the photos and nobody has checked them yet, so treat these results as provisional."), ""]
     if missing := sorted(set(photos) - set(truth)):
@@ -439,7 +440,7 @@ def report(out: Path, results: Path) -> str:
     results.mkdir(parents=True, exist_ok=True)
     (results / "results.md").write_text(text, encoding="utf-8")
     strip = lambda v: {k: x for k, x in v.items() if k != "outputs"}
-    (results / "results.json").write_text(json.dumps({"made": stamp(), "pages": len(names), "labels_checked": checked, "prices": PRICES, "main_reader": main,
+    (results / "results.json").write_text(json.dumps({"newest_output": newest, "pages": len(names), "labels_checked": checked, "prices": PRICES, "main_reader": main,
         "notes": {s: strip(v) for s, v in notes.items()}, "speed": sp, "grounding": gr, "iam": iam}, indent=1, ensure_ascii=False), encoding="utf-8")
     with (results / "per_page.csv").open("w", newline="", encoding="utf-8") as f:
         cols = ["system", "page", "label", "seconds", "chars", "char_edits", "words", "word_edits", "words_any", "words_found", "facts", "facts_found", "diagram_labels", "diagram_found", "abstained"]
