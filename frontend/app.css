@@ -1,5 +1,3 @@
-/* SnapStudy: the app. Paper ground, navy ink, ballpoint blue on actions, and the notebook's own
-   pink, yellow and teal page edges as the subject colours. */
 :root {
   --paper: #f1f4f7; --paper-2: #e3e8ee; --card: #fff; --rule: #d7dee7;
   --ink: #13203f; --soft: #4a5575; --blue: #1d4fb8; --blue-deep: #173f94; --blue-wash: #e4ebfa;
@@ -34,7 +32,6 @@ h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
 .skip { position: fixed; left: 1rem; top: -4rem; z-index: 9; padding: 0.6rem 1rem; border-radius: var(--r); background: var(--ink); color: #fff; }
 .skip:focus { top: 1rem; }
 
-/* shell */
 .shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100dvh; }
 .side { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: 1.75rem 1rem 1.25rem; }
 .wordmark { display: inline-flex; align-items: center; gap: 0.5rem; padding-inline: 0.75rem; text-decoration: none; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.04em; }
@@ -53,7 +50,6 @@ h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
 .signin .btn { margin-top: 1rem; }
 main { width: 100%; max-width: 78rem; padding: 2rem clamp(1.25rem, 3.5vw, 3rem) 5rem; }
 
-/* title row and controls */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem var(--gap); margin-bottom: 1.75rem; }
 .sub { margin-top: 0.4rem; color: var(--soft); max-width: 58ch; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, transform 140ms var(--ease); }
@@ -73,7 +69,6 @@ kbd { font: inherit; font-size: 0.8125rem; opacity: 0.75; }
 .meter { display: block; height: 0.5rem; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
 
-/* first run */
 .drop { display: grid; place-items: center; align-content: center; gap: 0.35rem; width: 100%; min-height: min(24rem, 52vh); padding: 2rem; border: 2px dashed #8ca2cf; border-radius: 1.5rem; background: var(--card); text-align: center; color: var(--soft); transition: border-color 150ms ease, transform 200ms var(--ease); }
 .drop strong { font-size: 1.25rem; font-weight: 500; color: var(--ink); }
 .plus { position: relative; width: 4rem; height: 4rem; margin-bottom: 0.75rem; border-radius: 50%; background: var(--blue); }
@@ -81,7 +76,6 @@ kbd { font: inherit; font-size: 0.8125rem; opacity: 0.75; }
 .plus::after { transform: rotate(90deg); }
 .after-drop { margin: 1rem 0 var(--gap); }
 
-/* library */
 .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gap); }
 .go { display: grid; gap: 0.6rem; padding: 1.25rem 1.5rem; border-radius: var(--r); background: var(--card); text-decoration: none; }
 .big { font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
@@ -101,7 +95,6 @@ kbd { font: inherit; font-size: 0.8125rem; opacity: 0.75; }
 .row-note .shot img, .blank { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; }
 .row-note[data-status="working"] img { opacity: 0.45; }
 .sheet { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
-/* the whole row opens the note; the controls sit above that */
 .sheet::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
 .sheet:focus-visible { outline: none; }
 .sheet:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
@@ -129,7 +122,6 @@ kbd { font: inherit; font-size: 0.8125rem; opacity: 0.75; }
 .top > h1 { flex: 1 1 16rem; min-width: 0; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* one page */
 .split { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .photo { display: grid; gap: 1rem; }
 .field { display: grid; gap: 0.3rem; font-size: 0.875rem; color: var(--soft); }
@@ -160,7 +152,6 @@ kbd { font: inherit; font-size: 0.8125rem; opacity: 0.75; }
 .line { display: block; height: 0.8rem; margin-top: 0.9rem; border-radius: 0.4rem; background: var(--paper-2); }
 .line.short { width: 60%; }
 
-/* what Patram wrote */
 .text { max-width: 72ch; overflow-wrap: anywhere; }
 .text > :first-child { margin-top: 0; }
 .text > :last-child { margin-bottom: 0; }
@@ -175,7 +166,6 @@ kbd { font: inherit; font-size: 0.8125rem; opacity: 0.75; }
 .figure { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 0.4rem; background: var(--blue-wash); color: var(--blue-deep); font-size: 0.9375rem; }
 mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); color: inherit; }
 
-/* flags the writer's checks leave on a line, and the diagrams */
 .flag { display: inline-block; padding: 0 0.5rem; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
 .drawing { margin: 1.25rem 0 0; padding: 1.25rem; border-radius: var(--r); background: var(--paper); }
 .drawing figcaption { margin-bottom: 1rem; font-weight: 600; }
@@ -186,7 +176,6 @@ mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); c
 .graph svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .graph ul { list-style: disc; padding-left: 1.25rem; }
 
-/* flashcards */
 .meter.wide { margin-bottom: 1.5rem; }
 .stage { max-width: 46rem; margin-inline: auto; }
 .card { display: grid; grid-template-rows: 1fr auto; gap: 1rem; width: 100%; min-height: clamp(17rem, 44vh, 24rem); padding: 1.75rem; border: 0; border-radius: 1.5rem; background: var(--tint); text-align: center; transition: transform 140ms var(--ease); }
@@ -199,7 +188,6 @@ mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); c
 .answers .btn { flex: 1; min-height: 3.25rem; }
 .left { margin-top: 1rem; text-align: center; }
 
-/* quiz */
 .ask { max-width: 46rem; margin-inline: auto; }
 .ask h2 { margin: 0.4rem 0 1.25rem; font-size: 1.5rem; }
 .options { display: grid; gap: 0.75rem; }
@@ -214,7 +202,6 @@ mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); c
 .finish .pairs { margin-top: 1rem; }
 .finish .row { margin-top: 1.5rem; }
 
-/* editing a note */
 .stale { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; padding: 0.9rem 1.1rem; border-radius: var(--r); background: var(--blue-wash); }
 .stale p { flex: 1 1 14rem; }
 .stale.busy { display: block; }
@@ -233,7 +220,6 @@ mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); c
 .ed-tex { display: inline-block; max-width: 100%; padding: 0 0.3rem; border-radius: 0.35rem; background: var(--blue-wash); cursor: pointer; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 .ed-page .flag { cursor: pointer; }
 
-/* effects (js/fx.js, js/app-fx.js) */
 .mark { position: relative; flex: none; width: 2.25rem; height: 2.25rem; }
 .mark img { width: 100%; height: 100%; }
 .mark .pin-canvas { position: absolute; inset: -12%; width: 124%; height: 124%; touch-action: pan-y; cursor: grab; }
@@ -242,19 +228,16 @@ mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); c
 [data-screen="library"] .land { opacity: 1; }
 .pile { height: 13rem; margin: 0 0 1.25rem; border-radius: var(--r); background: var(--paper); overflow: hidden; }
 .pile canvas { display: block; width: 100%; height: 100%; }
-/* the soap bubble: a clear blue film whose colours slide round towards the pointer */
 .btn.bubble { position: relative; isolation: isolate; overflow: hidden; background: #1a49ad; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28), inset 0 -8px 14px -6px rgb(143 216 207 / 0.55), inset 0 8px 12px -7px rgb(255 255 255 / 0.75); }
-.btn.bubble::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 5px; background: conic-gradient(from var(--film, 200deg), #f4a9c4, #f7d84a, #8fd8cf, #b3c8f2, #1d4fb8 60%, #f4a9c4); filter: blur(3px); opacity: 0.75; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; } /* taste-skill-ignore: the soap film was asked for */
+.btn.bubble::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 5px; background: conic-gradient(from var(--film, 200deg), #f4a9c4, #f7d84a, #8fd8cf, #b3c8f2, #1d4fb8 60%, #f4a9c4); filter: blur(3px); opacity: 0.75; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; }
 .btn.bubble::after { content: ""; position: absolute; left: 14%; right: 52%; top: 12%; height: 22%; border-radius: 999px; background: rgb(255 255 255 / 0.4); filter: blur(2px); pointer-events: none; }
 @property --film { syntax: "<angle>"; inherits: false; initial-value: 200deg; }
 .btn.bubble { transition: transform 420ms cubic-bezier(0.34, 1.7, 0.5, 1); }
 .btn.bubble::before { transition: --film 700ms var(--ease); }
 .btn.bubble:active { transform: scale(0.95, 0.9); }
-/* a screen the student has just opened: its rows settle in once */
 .arrive .go, .arrive .row-note { animation: settle 420ms var(--ease) both; animation-delay: calc(min(var(--n, 0), 8) * 40ms); }
 @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
 
-/* a lesson */
 .lesson { max-width: 46rem; margin-inline: auto; }
 .lesson > .btn { margin-top: 1.5rem; }
 .lesson .pane { border-top: 0.6rem solid var(--tint); }
@@ -267,7 +250,6 @@ mark { padding: 0.1em 0.2em; border-radius: 0.25em; background: var(--yellow); c
 .look .text { padding: 1rem 1.25rem; border-radius: var(--r); background: var(--card); }
 
 .dropping { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 2rem; font-weight: 600; pointer-events: none; }
-/* the loading screen: the notes blur away behind it while the red highlighter writes the grade */
 .loading { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(1.5rem, 5vh, 3.5rem) 1.25rem; border: 0; overflow: auto; color: #fff; text-align: center; background: rgb(17 18 20 / 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transition: opacity 350ms ease; }
 .loading[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
 .loading.on { opacity: 1; }

@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Get new page photos ready for the evaluation. Put the photos in eval/pages/, then run:
-
-    python eval/prepare_photos.py
-
-For each photo it: turns HEIC into JPG, turns the picture the right way up, removes hidden data (location, phone model,
-time), limits the long side to 2,560 pixels, gives it a numbered name such as 10_physics_waves.jpg, and makes an empty label file.
-Start a file name with its subject (physics_waves.heic). HEIC needs `pip install pillow-heif`, or a Mac.
-"""
 from __future__ import annotations
 
 import re
@@ -53,7 +45,7 @@ def main():
         else:
             name = re.sub(r"[^a-z0-9]+", "_", f.stem.lower()).strip("_") or "page"
             dest, n = PAGES / f"{n:02d}_{name}.jpg", n + 1
-        clean = Image.new("RGB", im.size)  # a new picture holds the pixels and nothing else
+        clean = Image.new("RGB", im.size)
         clean.paste(im)
         if dest != f or f.stat().st_size > 1_500_000 or Image.open(f).getexif():
             clean.save(dest, "JPEG", quality=90)

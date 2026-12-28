@@ -1,5 +1,3 @@
-// SnapStudy: where the student's pages are kept: in this browser only (IndexedDB). Signing in
-// (js/account.js) only decides whose notes are shown; it never moves them off the device.
 window.Store = (() => {
   let failed = false;
   const db = new Promise((resolve) => {

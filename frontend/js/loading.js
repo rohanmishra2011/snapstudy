@@ -1,14 +1,11 @@
-// SnapStudy: the loading screen. A red highlighter writes "A+" as Patram gets through the pages.
-// The percentage follows the server's real steps; inside a long step it creeps towards that step's end, never past it.
 window.Loading = (() => {
   const $ = (id) => document.getElementById(id);
   const box = $('loading'), num = $('loading-n'), bar = $('loading-bar'), stepText = $('loading-step');
   const strokes = [...box.querySelectorAll('.grade path')];
-  const SHARE = [0, 0.52, 0.7, 0.85, 1];   // how much of the writing is done after each stroke
-  // step: [starts at, ends at, seconds it usually takes]
+  const SHARE = [0, 0.52, 0.7, 0.85, 1];
   const STEP = { uploading: [0, 0.04, 2], queued: [0.04, 0.06, 5], straightening: [0.06, 0.1, 1], reading: [0.1, 0.5, 18], 'reading diagram': [0.5, 0.65, 18],
     'writing revision notes': [0.65, 0.75, 15], 'drawing diagrams': [0.75, 0.8, 15], 'making flashcards': [0.8, 0.9, 12], 'writing quiz': [0.9, 1, 12] };
-  const FASTEST = 0.42;                    // of the whole per second, so the writing can always be seen
+  const FASTEST = 0.42;
   let run = null;
 
   function paint(v) {
@@ -59,13 +56,12 @@ window.Loading = (() => {
   box.addEventListener('cancel', (e) => { e.preventDefault(); end(); });
 
   return {
-    // pages(): the pages being read now; label(page): its step in words; done(): called once, however it closes
     start({ pages, label, done }) {
       if (run) { cancelAnimationFrame(run.frame); clearTimeout(run.timer); }
       run = { pages, label, done, shown: 0, seen: new Map(), last: performance.now() };
       paint(0); stepText.textContent = '';
       if (!box.open) box.showModal();
-      box.focus();   // the screen itself, so the button is not ringed before anyone reaches for it
+      box.focus();
       requestAnimationFrame(() => { if (run) box.classList.add('on'); });
       run.frame = requestAnimationFrame(tick);
     },

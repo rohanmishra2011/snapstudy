@@ -1,8 +1,3 @@
-"""Save the nine test pages' finished packs for the hosted website, which has no GPU to make them.
-
-Start the server first (see README), then: python development/save_hosted_pages.py [http://127.0.0.1:8765]
-Writes frontend/saved/<sha256 of the picture, first 16 characters>.json, which js/app.js looks up when it runs hosted.
-"""
 import hashlib
 import json
 import sys

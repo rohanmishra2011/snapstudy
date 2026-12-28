@@ -1,9 +1,7 @@
-// SnapStudy homepage: the logo pin, the ripple section that says what SnapStudy does, and the echo behind the questions.
 import { shader, ticker, seen, pin, still } from './fx.js';
 
-for (const el of document.querySelectorAll('[data-pin]')) pin(el).catch(() => {});   // the flat logo stays if this fails
+for (const el of document.querySelectorAll('[data-pin]')) pin(el).catch(() => {});
 
-// ---- each word lands on the water like a drop ----
 const say = document.querySelector('.say');
 if (say) {
   const canvas = say.querySelector('canvas'), words = [...say.querySelectorAll('.say-word')], MAX = 10, LIFE = 4.5;
@@ -41,7 +39,6 @@ if (say) {
   }
 }
 
-// ---- echoes behind the questions: they widen as the page scrolls, and opening an answer sends one out ----
 const faq = document.querySelector('.faq');
 if (faq) {
   const canvas = Object.assign(document.createElement('canvas'), { className: 'echo' });

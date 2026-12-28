@@ -1,4 +1,3 @@
-"""Checks on the writer's output. No model needed: run `pytest` from the project root."""
 import sys
 from pathlib import Path
 

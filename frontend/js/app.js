@@ -1,9 +1,3 @@
-// SnapStudy: the app. Five screens, chosen by the address after the #:
-//   #/                      your notes            #/page/<id>/<notes|cards|quiz|read>[/<c|q><n>], or /notes/edit
-//   #/learn/<id>            a lesson on one note
-//   #/review[/<scope>]      flashcards due today (js/review.js decides the days)
-//   #/cards[/<scope>]       flashcards            #/quiz[/<scope>]        scope: s:<subject> or p:<page id>
-// The server (backend/snapstudy/server.py) reads pages one at a time: POST /api/jobs, then poll GET /api/jobs/<id>.
 (() => {
   const { esc, block, inline, trace, quote, markLine } = window.Render;
   const $ = (s, el = document) => el.querySelector(s);
@@ -16,23 +10,22 @@
   const STEPS = { uploading: 'Uploading', queued: 'Waiting its turn', straightening: 'Straightening the page', reading: 'Patram is reading',
     'reading diagram': 'Reading the diagram', 'writing revision notes': 'Writing revision notes', 'drawing diagrams': 'Drawing diagrams', 'making flashcards': 'Making flashcards', 'writing quiz': 'Writing the quiz' };
 
-  const me = window.Account?.id || '';   // whose notes these are: '' for anyone who hasn't signed in
+  const me = window.Account?.id || '';
   const stepOf = (p) => (hosted ? 'Loading' : STEPS[p.step] || 'Reading');
-  let pages = [];        // every page the student has, newest first
-  let guests = [];       // notes added on this browser before signing in, until the student says they are theirs
-  let notice = null;     // { text, bad, link } about the reading server
-  let session = null;    // the flashcard or quiz run in progress
-  let show = '';         // which notes the list shows: '' for all, 'b' for bookmarked, or s:<subject>
-  let find = '';         // what is typed in the search box
-  let menu = null;       // id of the note whose menu is open
-  let writing = null;    // { id, before, editor, dirty } while a note's text is being changed
-  let editing = null;    // { id, what: 'title' | 'subject', value } while a name is being changed
+  let pages = [];
+  let guests = [];
+  let notice = null;
+  let session = null;
+  let show = '';
+  let find = '';
+  let menu = null;
+  let writing = null;
+  let editing = null;
   const SORTS = { oldest: 'In the order added', newest: 'Newest first', title: 'Title, A to Z', mine: 'My own order' };
   let order = 'oldest';
-  try { if (SORTS[localStorage.getItem('snapstudy-order')]) order = localStorage.getItem('snapstudy-order'); } catch { /* private window */ }
-  const thumbs = {};     // object URLs for pages still being read
+  try { if (SORTS[localStorage.getItem('snapstudy-order')]) order = localStorage.getItem('snapstudy-order'); } catch { }
+  const thumbs = {};
 
-  // ---- small helpers ----
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const page = (id) => pages.find((p) => p.id === id);
@@ -45,8 +38,7 @@
   let toastTimer;
   function tell(text) { toast.textContent = text; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 3000); }
 
-  // ---- reading server ----
-  let hosted = false;    // the website without a GPU behind it: only the test pages, from their saved results
+  let hosted = false;
   async function health() {
     let again = 0;
     try {
@@ -65,7 +57,6 @@
   const guestsHTML = () => (guests.length ? `<div class="stale"><p>${plural(guests.length, 'note')} ${guests.length === 1 ? 'was' : 'were'} added on this browser before you signed in.</p><button class="btn" type="button" data-act="claim">${guests.length === 1 ? 'It’s mine' : 'They’re mine'}</button></div>` : '');
   const noticeHTML = () => `<p id="notice" class="notice${notice?.bad ? ' bad' : ''}" role="status"${notice ? '' : ' hidden'}>${esc(notice?.text)}${notice?.link ? ` <a href="${notice.link[0]}" target="_blank" rel="noopener">${esc(notice.link[1])}</a>` : ''}</p>`;
 
-  // ---- adding pages ----
   let addTo = UNSORTED;
   input.addEventListener('change', () => { add([...input.files], addTo); input.value = ''; });
   const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
@@ -84,8 +75,8 @@
       else ok.push({ file: f, subject });
     }
     if (!ok.length) { if (refused.length) tell(refused.join(' ')); return; }
-    held = refused;   // the loading screen would cover this message, so it is shown when that closes
-    show = subject === UNSORTED ? '' : `s:${subject}`; find = '';   // so the new pages are in view
+    held = refused;
+    show = subject === UNSORTED ? '' : `s:${subject}`; find = '';
     location.hash = '#/'; send(ok);
   }
 
@@ -100,9 +91,8 @@
     } catch { tell('Couldn’t load the sample pages.'); btn.disabled = false; }
   }
 
-  // one job per file, so a PDF's pages never get mixed up with another file's
   let held = [];
-  let batch = null;      // the pages the loading screen is following
+  let batch = null;
   function send(items) {
     const t = Date.now(), fresh = !batch;
     batch = batch || crypto.randomUUID();
@@ -151,7 +141,7 @@
   async function fromSaved(p, file) {
     const sum = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
     const id = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
-    const copies = await fetch('saved/copies.json').then((x) => x.json()).catch(() => ({}));   // the same photos, saved by another program
+    const copies = await fetch('saved/copies.json').then((x) => x.json()).catch(() => ({}));
     const r = await fetch(`saved/${copies[id] || id}.json`);
     if (!r.ok) return fail(p, 'This website can only open the photos in our “photos-to-try” folder, and only as the exact files you download from it. Patram needs a GPU to read a new photo, and this free website doesn’t have one.');
     const got = await r.json();
@@ -190,13 +180,11 @@
   const plain = (md) => String(md || '').replace(/ ?\{\{(check|diagram)\}\}/g, '');
   const heading = (md) => (/^#{1,3}\s+(.{3,70})$/m.exec(plain(md))?.[1] || '').replace(/[*_$#]|\[[^\]]*\]/g, '').replace(/[\s:\-]+$/, '').trim();
 
-  // redraw only when the screen on show depends on what changed: never under a study session
   function changed(id) {
     const [name, arg] = route();
     if (name === 'library' || (name === 'page' && arg === id && !writing)) draw(false);
   }
 
-  // ---- routes ----
   function route() {
     const [name = '', ...rest] = location.hash.replace(/^#\/?/, '').split('/').map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
     return [name || 'library', ...rest];
@@ -209,7 +197,7 @@
     const at = document.activeElement, focus = !moved && at?.dataset?.key;
     const caret = focus && at.matches('input[type="text"], input[type="search"]') ? [at.selectionStart, at.selectionEnd] : null;
     const typed = $('[data-editor] input', view);
-    if (editing && typed) editing.value = typed.value;   // a page finishing must not wipe a half-typed name
+    if (editing && typed) editing.value = typed.value;
     const screens = { library, page: pageView, cards: cardsView, review: reviewView, quiz: quizView, learn: learnView };
     document.body.dataset.screen = screens[name] ? name : 'library';
     (screens[name] || library)(...args);
@@ -230,7 +218,6 @@
   }
   addEventListener('hashchange', () => { session = menu = editing = null; draw(); view.focus({ preventScroll: true }); });
 
-  // ---- your notes ----
   const picture = (p, alt = '') => (p.preview || thumbs[p.id] ? `<img src="${esc(p.preview || thumbs[p.id])}" alt="${esc(alt)}">` : '<span class="blank" aria-hidden="true"></span>');
 
   function library() {
@@ -267,9 +254,8 @@
       <div id="list">${listHTML()}</div>`;
   }
 
-  // ---- the numbered list ----
   const sent = (p) => p.sent ?? Math.ceil(p.added);
-  const byAge = (a, b) => sent(a) - sent(b) || b.added - a.added;   // pages of one upload keep their page order
+  const byAge = (a, b) => sent(a) - sent(b) || b.added - a.added;
   const BY = {
     oldest: byAge,
     newest: (a, b) => sent(b) - sent(a) || b.added - a.added,
@@ -330,11 +316,9 @@
     </li>`;
   }
 
-  // ---- one page ----
   const TABS = { notes: 'Notes', cards: 'Flashcards', quiz: 'Quiz', read: 'What Patram read' };
   const source = (p, claim, ref) => {
     const t = trace(p, claim);
-    // a diagram line is Patram's wording, not the student's, and run 1 caught it expanding a label wrongly: say so
     const drawn = t?.part === 'diagram';
     return t ? `<a class="source${drawn ? ' drawn' : ''}" href="#/page/${p.id}/${t.part === 'notes' ? 'notes' : 'read'}/${ref}"><span class="quiet">${drawn ? 'How Patram described your diagram, so check it:' : t.part === 'notes' ? 'From your notes' : 'From your page'}</span> <q>${inline(quote(t.line))}</q></a>`
       : '<p class="source none">No single line of your page matches this. Check it before you learn it.</p>';
@@ -372,9 +356,7 @@
   const drawn = (p) => { if (p?.drawings?.length) Drawings.fill(view, p.drawings); };
   const empty = (title, text) => `<div class="empty"><h2>${title}</h2><p>${text}</p></div>`;
   const dropped = (r, what) => (r?.dropped ? `<p class="quiet dropped">${plural(r.dropped, what)} left out because ${r.dropped === 1 ? 'it wasn’t' : 'they weren’t'} usable or backed by your notes.</p>` : '');
-  // the page's own title is already at the top of the screen
   const untitled = (p, md = p.notes) => (heading(md) === p.title ? md.replace(/^\s*#{1,3}\s+.*\n/, '') : md);
-  // new until answered once, then learning until "Got it"
   function stages(cards) {
     const n = [cards.filter((c) => c.known === undefined).length, cards.filter((c) => c.known === false).length, cards.filter((c) => c.known).length];
     if (n[2] === cards.length) return 'You’ve learnt all of these';
@@ -408,11 +390,10 @@
     },
   };
 
-  // ---- changing a note's text ----
   function startWriting(p) {
     if (writing?.id !== p.id) writing = { id: p.id, before: { notes: p.notes, basis: p.basis, first: p.first, lesson: p.lesson } };
     const shown = untitled(p);
-    writing.top = p.notes.slice(0, p.notes.length - shown.length);   // the title line, which is changed with Rename instead
+    writing.top = p.notes.slice(0, p.notes.length - shown.length);
     writing.dirty = false;
     let timer;
     writing.editor = Editor.open($('#editor', view), shown, () => { writing.dirty = true; clearTimeout(timer); timer = setTimeout(keep, 500); });
@@ -425,16 +406,15 @@
   }
   function setNotes(p, md) {
     if (md === p.notes) return;
-    p.first ??= p.notes;    // what SnapStudy made
-    p.basis ??= p.notes;    // what the cards and quiz were made from
+    p.first ??= p.notes;
+    p.basis ??= p.notes;
     p.notes = md;
-    if (p.lesson) p.lesson = { ...p.lesson, at: 0 };   // its steps have moved
+    if (p.lesson) p.lesson = { ...p.lesson, at: 0 };
     save(p);
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
   addEventListener('pagehide', keep);
 
-  // ---- new cards and quiz from changed notes ----
   function stale(p) {
     if (route()[3] === 'edit') return '';
     if (p.remake) return `<p class="stale busy" role="status">Making new flashcards and a new quiz. You can carry on using SnapStudy.</p>`;
@@ -468,12 +448,10 @@
   }
   function remade(p, got, error) {
     if (got) {
-      // a card or question that came out the same keeps what the student had learnt
       for (const c of got.flashcards) { const old = p.flashcards?.find((o) => o.front === c.front && o.back === c.back); if (old?.known !== undefined) for (const k of ['known', 'step', 'due', 'on']) if (old[k] !== undefined) c[k] = old[k]; }
       for (const q of got.quiz) { const old = p.quiz?.find((o) => o.question === q.question && o.options[o.answer] === q.options[q.answer]); if (old?.last !== undefined) q.last = old.last; }
       const { flashcards, flashcard_report, quiz, quiz_report } = got;
       Object.assign(p, { flashcards, flashcard_report, quiz, quiz_report, basis: p.remake_from });
-      // a drawing of the student's own diagram can't be redrawn from the notes alone, so it stays
       if (got.drawings && (got.drawings.length || !p.diagram)) p.drawings = got.drawings;
       if (p.lesson) p.lesson = { ...p.lesson, at: 0 };
       tell('Your new flashcards and quiz are ready');
@@ -482,7 +460,6 @@
     if (page(p.id)) { save(p); changed(p.id); }
   }
 
-  // ---- studying: which pages a run covers ----
   function scoped(scope = '') {
     if (scope.startsWith('p:')) { const p = page(scope.slice(2)); return p?.status === 'done' ? [p] : []; }
     if (scope === 'b') return done().filter((p) => p.bookmarked);
@@ -502,7 +479,6 @@
   };
   const progress = (n, total) => `<div class="meter wide" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}"><i style="width:${(n / total) * 100}%"></i></div>`;
 
-  // ---- flashcards ----
   const reviewView = (scope = '') => cardsView(scope, true);
   function cardsView(scope = '', daily = false) {
     const title = daily ? 'Today’s review' : 'Flashcards';
@@ -543,7 +519,6 @@
   }
   function redraw() { draw(false); $('[data-key="main"]', view)?.focus({ preventScroll: true }); }
 
-  // ---- quiz ----
   function quizView(scope = '') {
     const all = scoped(scope).flatMap((p) => (p.quiz || []).map((q, i) => ({ p, q, i })));
     if (!all.length) return nothing('Quiz', 'quiz questions');
@@ -577,7 +552,6 @@
     redraw();
   }
 
-  // ---- a lesson on one note: the steps come from js/lesson.js ----
   function learnView(id) {
     const p = page(id);
     if (p?.status !== 'done') { pageView(id); return; }
@@ -621,7 +595,7 @@
     if (x.type === 'draw') drawn(p);
   }
   const gotIt = (x, picked) => picked.length === x.answers.length && picked.every((k) => x.answers.includes(k));
-  function answered(x, good) {   // the first try is what counts; a miss comes round once more at the end
+  function answered(x, good) {
     const s = session;
     if (!x.again) { s.asked++; if (good) s.right++; else { s.missed.push(x); s.steps.push({ ...x, again: true }); } }
     if (x.item) { if (x.type === 'recall') Review.mark(x.item, good); else x.item.last = good; save(s.p); }
@@ -641,8 +615,7 @@
     if (!$('[data-key="main"]', view)) $('.option', view)?.focus({ preventScroll: true });
   }
 
-  // ---- controls ----
-  function setOrder(v) { order = v; try { localStorage.setItem('snapstudy-order', v); } catch { /* private window */ } }
+  function setOrder(v) { order = v; try { localStorage.setItem('snapstudy-order', v); } catch { } }
   function mark(b, field, on, off) {
     const p = page(b.dataset.id);
     p[field] = !p[field]; save(p); draw(false); tell(p[field] ? on : off);
@@ -729,7 +702,6 @@
       const { id, by } = b.dataset, near = groups().find((g) => g.some((p) => p.id === id)), i = near.findIndex((p) => p.id === id);
       const other = near[i + (by === 'up' ? -1 : 1)];
       if (!other) return;
-      // every note gets a place, then this one goes to the other side of its neighbour
       const all = [...pages].sort(BY[order]).filter((p) => p.id !== id);
       all.splice(all.indexOf(other) + (by === 'up' ? 0 : 1), 0, page(id));
       all.forEach((p, k) => { if (p.order !== k) { p.order = k; save(p); } });
@@ -749,7 +721,6 @@
     const v = el.value.trim();
     p.subject = v || UNSORTED;
     save(p);
-    // let a click or tab that ended the edit land before the screen is redrawn
     setTimeout(() => { if (route()[0] === 'page' && route()[1] === p.id) draw(false); }, 150);
   });
   addEventListener('keydown', (e) => {
@@ -763,7 +734,6 @@
     } else if (session.kind === 'quiz' && n >= 1 && n <= 4) pick(n - 1);
   });
 
-  // ---- start ----
   const checked = health();
   (async () => {
     const all = await Store.all();

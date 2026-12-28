@@ -1,14 +1,3 @@
-"""SnapStudy web server: the website plus a small job API.
-
-    SNAPSTUDY_DEMO=1 uvicorn snapstudy.server:app --port 8000     # laptop, no GPU (run-1 transcriptions)
-    uvicorn snapstudy.server:app --port 8000                      # GPU: loads Patram 1.5
-
-Settings: SNAPSTUDY_QUANT=auto|none|4bit|8bit, SNAPSTUDY_SWAP=1 (keep only one model on the GPU at a time).
-
-POST /api/jobs (multipart "files", optional stage="read") -> {"id"}; GET /api/jobs/{id} -> status, per-page progress and results.
-POST /api/remake (JSON {"notes"}) -> {"id"}: new flashcards, quiz and drawings from notes the student has corrected.
-Pages are processed one at a time on a single worker thread, because there is one GPU.
-"""
 from __future__ import annotations
 
 import os
@@ -38,7 +27,6 @@ state = {"pipeline": None, "info": {}, "error": None}
 
 
 def _generator(default):
-    """The open LLM named in SNAPSTUDY_WRITER writes the notes, cards, quiz and diagrams; without one, `default` does."""
     model = os.environ.get("SNAPSTUDY_WRITER")
     if not model:
         return default
@@ -64,7 +52,7 @@ def _build_pipeline():
 def _worker():
     try:
         state["pipeline"], state["info"] = _build_pipeline()
-    except Exception as e:  # noqa: BLE001 - surface load errors to /api/health
+    except Exception as e:  # noqa: BLE001
         state["error"] = f"{type(e).__name__}: {e}"
         traceback.print_exc()
         return
@@ -79,7 +67,7 @@ def _worker():
 
             try:
                 page.update(run(state["pipeline"], step), status="done", step="done")
-            except Exception as e:  # noqa: BLE001 - one bad page must not kill the job
+            except Exception as e:  # noqa: BLE001
                 traceback.print_exc()
                 page.update(status="error", step="error", error=f"{type(e).__name__}: {e}")
         job["status"] = "done"

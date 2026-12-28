@@ -1,13 +1,3 @@
-"""The writer: an open LLM that turns what Patram read into clean revision notes, cards, a quiz and diagrams.
-
-Patram does all the document reading. The writer never sees the photo, only Patram's text, and everything it
-writes is checked back against that text. It runs locally through Ollama (http://localhost:11434), so no page
-leaves the machine and only open-weight models are used.
-
-    SNAPSTUDY_WRITER=qwen3:8b            the Ollama model to write with
-    SNAPSTUDY_WRITER_URL=http://...      where Ollama runs, if not on this machine
-    SNAPSTUDY_WRITER_KEEP_ALIVE=10m      how long Ollama keeps the writer loaded after an answer
-"""
 from __future__ import annotations
 
 import hashlib
@@ -104,7 +94,6 @@ DRAW = {"type": "object", "required": ["items"], "properties": {"items": _list_o
     {"title": _s, "arrows": _list_of({"from": _s, "to": _s, "label": _s}),
      "groups": _list_of({"name": _s, "boxes": {"type": "array", "items": _s}})})}}
 
-# "\frac" inside JSON is a legal escape for a form feed, so LaTeX written with one backslash arrives damaged
 _ESC = {"\f": r"\f", "\t": r"\t", "\b": r"\b", "\r": r"\r"}
 
 
@@ -112,7 +101,7 @@ def fix_latex(v):
     if isinstance(v, str):
         v = re.sub(r"[\f\t\x08\r](?=[a-zA-Z])", lambda m: _ESC[m.group(0)], v).strip()
         bare = "$" not in v and re.search(r"\\[a-z]+|[\^_]\{?\w", v) and len(v.split()) <= 3
-        return f"${v}$" if bare else v   # a formula written without its dollar signs
+        return f"${v}$" if bare else v
     if isinstance(v, list):
         return [fix_latex(x) for x in v]
     if isinstance(v, dict):
@@ -128,7 +117,6 @@ class OllamaWriter:
         self.model, self.url = model, url.rstrip("/")
         self.info = {"writer": model}
 
-    # ---- talking to the model ----
     def chat(self, prompt: str, schema: dict | None = None, max_new_tokens: int = 2048) -> Answer:
         body = {"model": self.model, "stream": False, "think": False, "keep_alive": os.environ.get("SNAPSTUDY_WRITER_KEEP_ALIVE", "10m"),
                 "messages": [{"role": "user", "content": prompt}],
@@ -136,7 +124,6 @@ class OllamaWriter:
         if schema:
             body["format"] = schema
             body["messages"][0]["content"] += "\n\nReply as compact JSON on a single line, with no spaces or line breaks between items."
-        # the same page always gives the same answer (temperature 0), so it is only worked out once
         saved = CACHE / f"{hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:24]}.json"
         if saved.exists():
             return Answer(**json.loads(saved.read_text()))
@@ -154,7 +141,7 @@ class OllamaWriter:
     def _items(self, prompt: str, schema: dict) -> list[dict]:
         try:
             got = json.loads(self.chat(prompt, schema).text)
-        except json.JSONDecodeError:  # cut off at the length limit
+        except json.JSONDecodeError:
             return []
         return fix_latex(got.get("items", []))
 
@@ -164,17 +151,15 @@ class OllamaWriter:
         return prompt.format(rules=RULES, text=text, diagram=extra, **kw)
 
     def unload(self):
-        """Ask Ollama to free the writer's memory now, so Patram can have the GPU back."""
         req = urllib.request.Request(f"{self.url}/api/generate", json.dumps({"model": self.model, "keep_alive": 0}).encode(),
                                      {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=60) as r:
             r.read()
 
-    # ---- the study material ----
     def write_notes(self, text: str, diagram: str = "") -> tuple[str, dict]:
         ans = self.chat(self._fill(PROMPT_NOTES, text, diagram))
         dated = timeline(text)
-        if dated:  # a page of dated events is set out by code, so no date can be changed; the writer only names it
+        if dated:
             title = ans.text.splitlines()[0] if ans.text.startswith("## ") and support(ans.text.splitlines()[0], text) >= 0.3 else "## Timeline"
             return f"{title}\n\n{dated}", {"kept": dated.count("\n"), "check": 0, "diagram": 0, "trimmed": 0, "dropped": 0}
         notes, report = check_notes(ans.text, text, diagram)
@@ -191,11 +176,10 @@ class OllamaWriter:
         qs = []
         for q in self._items(self._fill(PROMPT_QUIZ, text, diagram, n=n), QUIZ)[:n]:
             options = [q["correct"], *q["wrong"]]
-            if not q["question"] or not all(options) or len({frozenset(tokens(o)) or o for o in options}) < 4:  # same words, same answer
+            if not q["question"] or not all(options) or len({frozenset(tokens(o)) or o for o in options}) < 4:
                 continue
-            if any(also_right(q["question"], w, text) for w in q["wrong"]):  # two right answers: not a fair question
+            if any(also_right(q["question"], w, text) for w in q["wrong"]):
                 continue
-            # the model only says which answer is right; the order is shuffled here (it mislabels positions)
             random.Random(q["question"]).shuffle(options)
             qs.append({"question": q["question"], "options": options, "answer": options.index(q["correct"])})
         return self._checked(qs, lambda q: q["options"][q["answer"]], text, diagram)
@@ -205,7 +189,7 @@ class OllamaWriter:
         source = f"{text}\n{diagram}"
         known, formulas = numbers(source), _maths(source)
         items, stats = _ground(items, claim_of, source)
-        for it in items:  # the words can match while a figure or a formula has changed
+        for it in items:
             claim = claim_of(it)
             if it["grounding"]["status"] == "verified" and (numbers(claim) - known or _formula_ok(claim, formulas) is False):
                 it["grounding"]["status"] = "check"
@@ -214,7 +198,7 @@ class OllamaWriter:
         return items, stats
 
     def draw(self, text: str, diagram: str = "") -> list[dict]:
-        found = written_sequences(text)  # what the student wrote with arrows needs no model
+        found = written_sequences(text)
         if not found:
             items = self._items(self._fill(PROMPT_DRAW, text, diagram), DRAW)
             for i in items[:2]:
@@ -230,30 +214,24 @@ TERM = re.compile(r"^(\*\*.+?\*\*)\s*[:\-\u2013\u2014]?\s*(.*)$")
 
 
 def _maths(s: str) -> str:
-    """A formula with the spacing and dressing removed, so only what it says is compared."""
     return re.sub(r"\\(?:left|right|text|mathrm|,|;|!| )|[\s{}$*]", "", s)
 
 
 def _formula_ok(body: str, source: str) -> bool | None:
-    """True/False: are all formulas in the line exactly the student's? None when the line has none."""
     found = re.findall(r"\$+([^$]+)\$+", body)
     return all(_maths(f) in source for f in found) if found else None
 
 
 def _near(claim: str, lines: list[str]) -> float:
-    """Best support from one line of the notes (or two in a row): words scattered over a page prove nothing."""
     return max((support(claim, " ".join(lines[i:i + 2])) for i in range(len(lines))), default=0.0)
 
 
 def also_right(question: str, wrong: str, text: str) -> bool:
-    """Is this "wrong" answer on a line of the notes that has the very figures asked about? "What happened in 1954?"
-    has two right answers when the student wrote two events for 1954."""
     asked = numbers(question)
     return bool(asked) and any(asked <= numbers(line) and support(wrong, line) >= 0.95 for line in text.split("\n"))
 
 
 def _supported_part(rest: str, lines: list[str]) -> str:
-    """The longest opening part of an explanation that the notes back up; "" when none of it is there."""
     cuts = [m.start() for m in re.finditer(r"\s+[\u2013\u2014-]\s+|[:;,(]\s*", rest)] + [len(rest)]
     for end in sorted(cuts, reverse=True):
         part = rest[:end].strip()
@@ -263,7 +241,6 @@ def _supported_part(rest: str, lines: list[str]) -> str:
 
 
 def left_out(notes: str, text: str) -> list[str]:
-    """The student's lines that did not make it into the notes, in their own words, so nothing is lost quietly."""
     lost, formulas = [], _maths(notes)
     for line in text.splitlines():
         line = re.sub(r"^\s*(?:[-*]\s+|\d+[.)]\s+)", "", line).strip()
@@ -277,11 +254,6 @@ def left_out(notes: str, text: str) -> list[str]:
 
 
 def check_notes(md: str, text: str, diagram: str = "") -> tuple[str, dict]:
-    """Check every line of the notes against what Patram read.
-
-    Unsupported lines go. An explanation the writer added to a real term is cut back to the term. Doubtful lines end
-    in {{check}}; lines that rest only on Patram's description of a drawing end in {{diagram}}. The app shows both.
-    """
     source = f"{text}\n{diagram}"
     known, formulas = numbers(source), _maths(source)
     report = {"kept": 0, "check": 0, "diagram": 0, "trimmed": 0, "dropped": 0}
@@ -293,9 +265,9 @@ def check_notes(md: str, text: str, diagram: str = "") -> tuple[str, dict]:
         if not body or body.startswith("#") or re.fullmatch(r"[|\s:\-]+", body):
             kept.append(line.rstrip())
             continue
-        if re.search(r"\bvia (?:an? )?(?:[\w-]+ ){0,2}arrow\b|\barrow (?:points|from|to)\b", body):  # the drawing is redrawn
+        if re.search(r"\bvia (?:an? )?(?:[\w-]+ ){0,2}arrow\b|\barrow (?:points|from|to)\b", body):
             continue
-        if table and re.match(r"\|\s*[-\u2013\u2014]?\s*\|", body):  # a row with nothing in its first column
+        if table and re.match(r"\|\s*[-\u2013\u2014]?\s*\|", body):
             report["dropped"] += 1
             continue
         exact = _formula_ok(body, formulas)
@@ -309,7 +281,7 @@ def check_notes(md: str, text: str, diagram: str = "") -> tuple[str, dict]:
         if score < 0.4 and exact is None:
             report["dropped"] += 1
             continue
-        if table and numbers(body) - known:  # a table has no room for a warning, so a wrong figure means no row
+        if table and numbers(body) - known:
             report["dropped"] += 1
             continue
         flag = ""
@@ -319,7 +291,6 @@ def check_notes(md: str, text: str, diagram: str = "") -> tuple[str, dict]:
             flag = "diagram"
         report[flag or "kept"] += 1
         kept.append(lead + body + (f" {{{{{flag}}}}}" if flag and not table else ""))
-    # section by section: drop a heading left with nothing under it; if every line rests on the drawing, say it once
     out: list[str] = []
     for part in re.split(r"(?m)^(?=#)", "\n".join(kept)):
         head, _, rest = part.partition("\n")
@@ -340,7 +311,6 @@ DATED = re.compile(rf"^[-*\s]*({_WHEN}(?:1\d|20)\d\d(?:\s*(?:\u2192|->|-|\u2013|
 
 
 def timeline(text: str) -> str:
-    """A Date | Event table when most of the page is dated events, in the student's own words; otherwise ""."""
     lines = [l.strip() for l in text.splitlines() if l.strip() and not re.fullmatch(r"DATE[ _/]*", l.strip())]
     found = [(l, DATED.match(l)) for l in lines]
     rows = [(re.sub(r"\s*(?:\u2192|->)\s*", " to ", m[1]), m[2].replace("|", "/")) for _, m in found if m]
@@ -356,14 +326,13 @@ LINK = re.compile(r"\u2192|->|\bto\b|\binto\b|\bleads?\b|\bbecomes?\b|\bcauses?\
 
 
 def written_sequences(text: str) -> list[dict]:
-    """Lines the student wrote as "a \u2192 b \u2192 c \u2192 d", drawn exactly as written."""
     found, before = [], ""
     for line in text.splitlines():
         line = line.strip().strip("$*- ").strip()
         steps = [s.strip(" $*") for s in ARROW.split(line)]
         if len(steps) >= 4 and all(0 < len(s) <= 40 for s in steps):
             label, colon, first = steps[0].partition(": ")
-            if colon and first:  # "High mass star: nebula -> ..." names itself
+            if colon and first:
                 steps[0], before = first.strip(), label
             title = before if 0 < len(before) <= 50 and not ARROW.search(before) else f"{steps[0]} to {steps[-1]}"
             found.append({"title": title.strip("#*: "), "groups": [],
@@ -378,8 +347,6 @@ def _squeeze(s: str) -> str:
 
 
 def check_drawing(d: dict, source: str) -> dict | None:
-    """Keep an arrow only when a line of the notes says its start leads to its end, and a group only when a line
-    puts the box in it. Fewer than 3 boxes or 2 arrows is not worth a diagram."""
     lines = [re.sub(r"\*\*", "", l) for l in source.splitlines() if l.strip()]
 
     def leads(a: str, b: str) -> bool:
@@ -390,7 +357,6 @@ def check_drawing(d: dict, source: str) -> dict | None:
                     return True
         return False
 
-    # arrows Patram saw in the student's drawing, which the writer may have skipped
     stated = [{"from": m[1], "to": m[2], "label": ""} for l in lines if "arrow" in l.lower()
               for m in [re.search(r"\bfrom (?:the )?([\w ()/-]{1,40}?) to (?:the )?([\w ()/-]{1,40}?)\s*(?:[.,;]|$)", l)] if m]
     names = {n.lower() for a in d["arrows"] for n in (a["from"], a["to"])}
@@ -401,7 +367,6 @@ def check_drawing(d: dict, source: str) -> dict | None:
         if all(pair) and pair[0] != pair[1] and pair not in seen and leads(*pair):
             seen.add(pair)
             arrows.append({"from": pair[0], "to": pair[1], "label": a["label"] if support(a["label"], source) >= 0.7 else ""})
-    # what Patram says sits inside a box ("inside the CPU box: **ALU** ...") is taken from its words, not the writer's
     inner: dict[str, list[str]] = {}
     for l in source.splitlines():
         m = re.search(r"\b(?:inside|within) the ([\w ]{1,30}?) box\b(.*)", l)

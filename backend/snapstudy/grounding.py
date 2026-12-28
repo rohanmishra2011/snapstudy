@@ -1,9 +1,3 @@
-"""Grounding check: is a flashcard or quiz answer actually supported by the student's own notes?
-
-Run 1 showed Patram sometimes adds outside "knowledge" that is wrong (it expanded CIR as "Control
-Instruction Register"; it is the Current Instruction Register). A study app must not teach a student
-something that isn't in their notes, so every generated fact is matched back to the transcription.
-"""
 from __future__ import annotations
 
 import difflib
@@ -18,18 +12,15 @@ LATEX_CMD = re.compile(r"\\[a-zA-Z]+")
 
 def tokens(text: str) -> list[str]:
     text = LATEX_CMD.sub(" ", text.lower())
-    # \w misses the vowel signs of Indian scripts, so their Unicode blocks (Devanagari to Malayalam) are kept whole
     text = re.sub(r"[^\w\u0900-\u0d7f.+\-]+|_", " ", text)
     return [t.strip(".-+") for t in text.split() if len(t.strip(".-+")) >= 2 and t not in STOP]
 
 
 def numbers(text: str) -> set[str]:
-    """The numbers in a text, so a changed date or figure is noticed even when the words match."""
     return set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", text)))
 
 
 def support(claim: str, source: str) -> float:
-    """Fraction (0-1) of the claim's content words that appear in `source` (fuzzy for longer words)."""
     claim_toks = tokens(claim)
     if not claim_toks:
         return 0.0
@@ -47,7 +38,6 @@ VERIFIED, CHECK, DROP = 0.7, 0.4, 0.4
 
 
 def verdict(score: float) -> str:
-    """'verified' (shown normally), 'check' (shown with a warning badge) or 'drop' (not shown)."""
     if score >= VERIFIED:
         return "verified"
     if score >= CHECK:

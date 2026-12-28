@@ -1,4 +1,3 @@
-"""Repeats that Patram really made on a T4 on 28 December 2026, and ordinary notes that must be left alone."""
 from snapstudy.guards import detect_loop
 
 

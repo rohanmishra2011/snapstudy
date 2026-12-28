@@ -1,11 +1,6 @@
-// SnapStudy landing page: the live demo, the results table and the upload dialog.
-// "What Patram read" is Patram 1.5's real output from our reading test (21 Dec 2026).
-// Revision notes, flashcards and quizzes are written from that output, the way the pipeline will.
-
 const CHECK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const WARN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.8l6.6 11.6H1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6.2v3.4M8 11.6v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-// y ranges (as fractions of the photo's height) for where each part sits on the page
 const PAGES = {
   cs: {
     img: 'assets/notes/03_cs_cpu_diagram.jpg',
@@ -52,7 +47,6 @@ const PAGES = {
 
 };
 
-// ---------- the live demo ----------
 (() => {
   const sheet = document.getElementById('sheet');
   if (!sheet) return;
@@ -89,7 +83,6 @@ const PAGES = {
     }
     sheet.innerHTML = html;
     sheet.setAttribute('aria-labelledby', 'tab-' + out);
-    // the new sheet's parts settle in one after another
     [...sheet.querySelectorAll('.sh-head, .flag, h4, p, ul, .diag, .fc, .q')].forEach((el, i) => el.style.setProperty('--k', Math.min(i, 14)));
     sheet.classList.remove('fresh'); void sheet.offsetWidth; sheet.classList.add('fresh');
   }
@@ -122,12 +115,10 @@ const PAGES = {
     n.focus(); selectOut(n);
   });
 
-  // trace: point at anything with a source and the marker shows its line on the photo
   sheet.addEventListener('pointerover', (e) => { const t = e.target.closest('[data-src]'); if (t) showMarker(t.dataset.src); });
   sheet.addEventListener('pointerleave', hideMarker);
   sheet.addEventListener('focusin', (e) => { const t = e.target.closest('[data-src]'); if (t) showMarker(t.dataset.src); });
 
-  // flashcards flip, quiz answers
   sheet.addEventListener('click', (e) => {
     const card = e.target.closest('.fc');
     if (card) {
@@ -156,7 +147,6 @@ const PAGES = {
   render();
 })();
 
-// ---------- results: real scores from development/01_reading_test ----------
 (() => {
   const bands = document.getElementById('bands');
   if (!bands) return;
@@ -171,7 +161,6 @@ const PAGES = {
     ['08_english_summary_writers_effect', 'English', 'Summary, writer’s effect'],
     ['09_cs_input_output_sensors', 'Computer Science', 'Input, output, sensors']
   ];
-  // [score 0-2, seconds, note]
   const T = {
     transcribe: { total: '14/18', label: 'Transcription, scored against each photo', rows: [
       [2, 21.4, 'A margin note worked into the right sentence'],
@@ -250,7 +239,6 @@ const PAGES = {
   render('transcribe');
 })();
 
-// ---------- the first screen, already open ----------
 (() => {
   const form = document.getElementById('new-pack');
   if (!form) return;

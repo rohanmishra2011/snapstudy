@@ -1,4 +1,3 @@
-"""The photos we give the judges must open on the hosted website, which looks a photo up by its exact file."""
 import hashlib
 import json
 from pathlib import Path

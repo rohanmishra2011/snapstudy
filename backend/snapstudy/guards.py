@@ -1,4 +1,3 @@
-"""Guards against the failure modes found in run 1: repetition loops, broken JSON, code fences."""
 from __future__ import annotations
 
 import json
@@ -8,23 +7,19 @@ FENCE = re.compile(r"^\s*```[a-zA-Z]*\s*\n?|\n?\s*```\s*$")
 
 
 def strip_fences(text: str) -> str:
-    """Remove a ```markdown ... ``` wrapper (seen on pages 7-9 of run 1)."""
     return FENCE.sub("", text.strip()).strip()
 
 
-# The same short piece 12 or more times in a row on one line, such as "\\quad \\quad \\quad ..." (page 2 in 8-bit, 28 Dec)
 SAME_LINE = re.compile(r"((?=\S*[^\s_.\-=*])\S{1,20}[ \t]+)\1{11,}(?:\S{0,20})")
 
 
 def cut_blocks(lines: list[str], min_repeats: int, longest: int = 8) -> tuple[list[str], bool]:
-    """Cut a group of 2 to `longest` lines that comes back `min_repeats` or more times in a row (page 33 in 8-bit, 28 Dec:
-    the same binary sum, over and over). The last copy may be unfinished, because the model was stopped there."""
     out, looped, i, n = [], False, 0, len(lines)
     key = [x.strip() for x in lines]
     while i < n:
         for size in range(2, longest + 1):
             block = key[i : i + size]
-            if len(set(block) - {""}) < 2:   # equal lines are handled line by line
+            if len(set(block) - {""}) < 2:
                 continue
             j = i + size
             while key[j : j + size] == block:
@@ -44,14 +39,6 @@ def cut_blocks(lines: list[str], min_repeats: int, longest: int = 8) -> tuple[li
 
 
 def detect_loop(text: str, min_repeats: int = 4) -> tuple[str, bool]:
-    """Cut a repetition loop out of `text`.
-
-    Run 1, page 7: the model repeated {"term": "Unicode", ...} until it hit the token cap (147 s).
-    The text is split into chunks (lines, or JSON objects when it is one long line). If the same chunk
-    appears `min_repeats` or more times in a row, the run is kept once and the rest dropped. Groups of lines and
-    short pieces inside one line are cut too.
-    Returns (clean_text, looped).
-    """
     text, inline = SAME_LINE.subn(lambda m: m[1].rstrip(), text)
     blocks = False
     if "\n" in text.strip():
@@ -78,11 +65,6 @@ def detect_loop(text: str, min_repeats: int = 4) -> tuple[str, bool]:
 
 
 def parse_json_list(text: str, required: tuple[str, ...]) -> tuple[list[dict], dict]:
-    """Parse a JSON array of objects from model output, repairing what can be repaired.
-
-    Returns (items, report). Items missing any `required` key are dropped (run 1, page 4 had an item
-    with no "definition"). Duplicates (same first required field) are dropped.
-    """
     report = {"parsed": False, "repaired": False, "dropped": 0, "looped": False}
     text, report["looped"] = detect_loop(strip_fences(text))
     start = text.find("[")
@@ -96,7 +78,7 @@ def parse_json_list(text: str, required: tuple[str, ...]) -> tuple[list[dict], d
             data = json.loads(body[: end + 1])
         except json.JSONDecodeError:
             data = None
-    if data is None:  # truncated output: cut back to the last complete object and close the list
+    if data is None:
         cut = body.rfind("}")
         while cut > 0 and data is None:
             try:

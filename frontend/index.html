@@ -31,13 +31,11 @@
   </header>
   <script src="config.js"></script>
   <script>
-    // sign-in is optional, and shown only on the addresses Google allows
     if (window.SNAPSTUDY?.googleClientId && SNAPSTUDY.signInSites.includes(location.origin)) document.getElementById('home-signin').hidden = false;
   </script>
 
   <main id="main">
 
-    <!-- HERO: the student's own handwriting as 20,000 points of light, turning into a brain and back -->
     <section class="hero" aria-labelledby="hero-title" data-ink="#f1f4f7">
       <div class="hero-field" id="hero-field" aria-hidden="true">
         <canvas id="hero-canvas"></canvas>
@@ -59,7 +57,6 @@
       <p class="hero-note small">The handwriting is a real student’s ink.</p>
     </section>
 
-    <!-- WHAT IT DOES: each word lands on the water like a drop; press anywhere for another -->
     <section class="say" aria-labelledby="say-title">
       <canvas aria-hidden="true"></canvas>
       <h2 class="unseen" id="say-title">What SnapStudy does</h2>
@@ -67,7 +64,6 @@
       <p class="say-text wrap" aria-hidden="true"><span class="say-word">You</span> <span class="say-word">wrote</span> <span class="say-word">it</span> <span class="say-word">in</span> <span class="say-word" data-drop>class.</span> <span class="say-word" data-drop>SnapStudy</span> <span class="say-word">turns</span> <span class="say-word">it</span> <span class="say-word">into</span> <span class="say-word">revision</span> <span class="say-word" data-drop>notes,</span> <span class="say-word" data-drop>flashcards,</span> <span class="say-word" data-drop>quizzes</span> <span class="say-word">and</span> <span class="say-word" data-drop>lessons.</span></p>
     </section>
 
-    <!-- HOW IT WORKS: a flowchart of dust, driven by scroll -->
     <section class="flow" id="how" aria-labelledby="flow-title">
       <div class="flow-stage">
         <canvas id="flow-canvas" aria-hidden="true"></canvas>
@@ -92,7 +88,6 @@
       </div>
     </section>
 
-    <!-- QUESTIONS: the few things to know before starting -->
     <section class="faq" id="questions" aria-labelledby="faq-title">
       <div class="faq-grid">
         <h2 id="faq-title" data-words>Before you start</h2>

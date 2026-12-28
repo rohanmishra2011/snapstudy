@@ -1,13 +1,3 @@
-// SnapStudy "How it works": a flowchart drawn in ballpoint-blue dust on paper, with a galaxy stream flowing through it.
-//
-// Scroll drives the story (the section is tall; its stage sticks to the screen):
-//   1. a page of notes and a document gather out of the dust,
-//   2. a twisting stream carries them into the Patram vision model, which spins up,
-//   3. one stream carries what it read into the student's knowledge base,
-//   4. three streams flow out of the knowledge base into revision notes, flashcards and a quiz.
-// The streams never stop flowing; the cursor gently pulls the dust toward it and tilts the chart.
-// Without WebGL the steps show as a plain list; reduced motion gets the finished chart, still.
-
 import * as THREE from 'three';
 
 const section = document.getElementById('how');
@@ -23,8 +13,6 @@ async function start() {
   const small = matchMedia('(max-width: 760px)').matches;
   let s = 977; const rand = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-  // ---------- the six nodes, drawn on a small canvas and turned into points ----------
-  // white = a pen stroke, grey = faint detail
   const N_NOTES = 0, N_DOC = 1, N_PATRAM = 2, N_REV = 3, N_CARDS = 4, N_QUIZ = 5, N_KB = 6;
   const inkBuf = await (await fetch('assets/notes/03_cs_ink.bin')).arrayBuffer();
   const ink = new Uint16Array(inkBuf);
@@ -69,7 +57,6 @@ async function start() {
       layers.slice(1).forEach((y) => { g.beginPath(); g.ellipse(cx, y, rx, ry, 0, 0, Math.PI); g.stroke(); });
       g.beginPath(); g.ellipse(cx, 172, rx, ry, 0, 0, Math.PI); g.stroke();
       g.beginPath(); g.moveTo(cx - rx, top); g.lineTo(cx - rx, 172); g.moveTo(cx + rx, top); g.lineTo(cx + rx, 172); g.stroke();
-      // a little web of linked facts on the top face
       const dots = [[78, 30], [100, 38], [124, 30], [92, 24], [112, 26]];
       g.strokeStyle = DIM; g.lineWidth = 2; g.beginPath();
       [[0, 1], [1, 2], [0, 3], [3, 4], [4, 2], [1, 4]].forEach(([a, b]) => { g.moveTo(...dots[a]); g.lineTo(...dots[b]); }); g.stroke();
@@ -98,7 +85,7 @@ async function start() {
     }
     return out;
   }
-  function patramPoints(count) { // a tilted ring around a small orb, with a faint halo
+  function patramPoints(count) {
     const out = [];
     for (let k = 0; k < count; k++) {
       const r = rand(), a = rand() * Math.PI * 2;
@@ -123,19 +110,16 @@ async function start() {
     nRand.set([rand(), rand(), rand(), rand()], i * 4);
   }
 
-  // ---------- the streams: two curves in, three out (a sixth, unused, is kept at zero) ----------
-  const C_IN = [0, 1], C_OUT = [2, 3, 4], C_MID = 5; // two in, three out, and Patram → knowledge base
+  const C_IN = [0, 1], C_OUT = [2, 3, 4], C_MID = 5;
   const PER_STREAM = small ? 1300 : 2600;
   const streamCounts = [PER_STREAM, PER_STREAM, PER_STREAM, PER_STREAM, PER_STREAM, PER_STREAM];
   const sTotal = streamCounts.reduce((a, b) => a + b, 0);
   const sCurve = new Float32Array(sTotal), sRand = new Float32Array(sTotal * 4);
   for (let c = 0, i = 0; c < 6; c++) for (let k = 0; k < streamCounts[c]; k++, i++) { sCurve[i] = c; sRand.set([rand(), rand(), rand(), rand()], i * 4); }
 
-  // ---------- shaders ----------
-  const common = /* glsl */`
+  const common = `
     uniform float uTime, uRatio, uSize, uAspect, uLight;
     uniform vec2 uMouse;
-    // the cursor pulls the dust a little toward it and brightens it
     float pullToCursor(inout vec4 clip) {
       vec2 ndc = clip.xy / clip.w;
       vec2 d = (uMouse - ndc) * vec2(uAspect, 1.0);
@@ -144,7 +128,7 @@ async function start() {
       return near;
     }
   `;
-  const nodeVertex = common + /* glsl */`
+  const nodeVertex = common + `
     uniform vec3 uNodePos[7];
     uniform float uAppear[7];
     uniform float uNodeSize, uHit;
@@ -158,7 +142,7 @@ async function start() {
       float t = clamp(uAppear[n] * 1.7 - aRand.x * 0.7, 0.0, 1.0);
       float e = t * t * (3.0 - 2.0 * t);
       vec3 local = aLocal * uNodeSize;
-      if (n == 2) { // Patram spins, ring tilted toward the viewer
+      if (n == 2) {
         float a = uTime * 0.6;
         local.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * local.xz;
         float b = 1.1;
@@ -173,7 +157,6 @@ async function start() {
       float near = pullToCursor(clip);
       gl_Position = clip;
 
-      // on paper: ballpoint blue strokes, faint blue-grey detail, a navy core for Patram
       vec3 faint = vec3(0.549, 0.635, 0.812), pen = vec3(0.114, 0.31, 0.722), navy = vec3(0.075, 0.125, 0.247);
       vec3 col = mix(faint, pen, step(0.9, aTone));
       if (n == 2) col = mix(col, navy, 0.55);
@@ -184,11 +167,11 @@ async function start() {
       gl_PointSize = uSize * (aTone > 0.9 ? 0.74 : 0.52) * (0.8 + 0.4 * aRand.y) * (1.0 + hit * 0.3) * uRatio / -mv.z;
     }
   `;
-  const streamVertex = common + /* glsl */`
+  const streamVertex = common + `
     uniform vec3 uCurve[24];
     uniform float uFront[6], uFlow[6];
     attribute float aCurve;
-    attribute vec4 aRand; // start, spread, strand, tone
+    attribute vec4 aRand;
     varying vec3 vColor; varying float vAlpha;
     vec3 bez(vec3 a, vec3 b, vec3 c, vec3 d, float u) { float v = 1.0 - u; return v*v*v*a + 3.0*v*v*u*b + 3.0*v*u*u*c + u*u*u*d; }
     vec3 bezd(vec3 a, vec3 b, vec3 c, vec3 d, float u) { float v = 1.0 - u; return 3.0*v*v*(b-a) + 6.0*v*u*(c-b) + 3.0*u*u*(d-c); }
@@ -202,7 +185,6 @@ async function start() {
       vec3 tan = normalize(bezd(p0, p1, p2, p3, u) + 1e-5);
       vec3 nrm = normalize(vec3(-tan.y, tan.x, 0.0));
       vec3 bin = vec3(0.0, 0.0, 1.0);
-      // a twisting ribbon, wide in the middle and pinched at the nodes, like an arm of a galaxy
       float env = pow(sin(u * 3.14159), 0.7);
       float strand = aRand.z < 0.5 ? 0.0 : 3.14159;
       float a = strand + u * 14.0 - uTime * 1.1 + aRand.y * 1.2;
@@ -223,7 +205,7 @@ async function start() {
       gl_PointSize = uSize * (trace ? 0.55 : mix(0.4, 0.58, hot)) * (0.7 + 0.6 * aRand.y) * uRatio / -mv.z;
     }
   `;
-  const fragment = /* glsl */`
+  const fragment = `
     varying vec3 vColor; varying float vAlpha;
     void main() {
       float d = length(gl_PointCoord - 0.5);
@@ -233,7 +215,6 @@ async function start() {
     }
   `;
 
-  // ---------- scene ----------
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
   const ratio = Math.min(devicePixelRatio || 1, 1.75);
   renderer.setPixelRatio(ratio);
@@ -271,7 +252,6 @@ async function start() {
   group.add(new THREE.Points(sGeo, mk(streamVertex, streamU)));
   group.add(new THREE.Points(nGeo, mk(nodeVertex, nodeU)));
 
-  // ---------- layout: left to right on wide screens, top to bottom on phones ----------
   const labels = [...section.querySelectorAll('[data-node]')];
   let vertical = false;
   function setCurve(c, a, b, bend) {
@@ -288,7 +268,6 @@ async function start() {
     vertical = w / h < 0.9;
     const P = nodePos;
     if (vertical) {
-      // top to bottom: inputs, Patram, the knowledge base, the three outputs
       const sx = Math.min(1, (w / h) / 0.46);
       nodeU.uNodeSize.value = 0.44 * sx;
       const half = nodeU.uNodeSize.value * 0.5;
@@ -301,7 +280,6 @@ async function start() {
       setCurve(C_MID, new THREE.Vector3(0, P[2].y - 0.42, 0), new THREE.Vector3(0, P[N_KB].y + half + 0.02, 0), 0.1);
       [N_REV, N_CARDS, N_QUIZ].forEach((n, k) => setCurve(2 + k, new THREE.Vector3(P[N_KB].x, P[N_KB].y - half - 0.02, 0), new THREE.Vector3(P[n].x, P[n].y + half + 0.02, 0), 0.2));
     } else {
-      // left to right: inputs, Patram, the knowledge base, the outputs fanned down the right
       const k = Math.min(1, (w / h) / 1.6), span = 2.45 * k;
       nodeU.uNodeSize.value = 0.9 * Math.max(0.8, k);
       const half = nodeU.uNodeSize.value * 0.5, ring = 0.4 * nodeU.uNodeSize.value;
@@ -317,7 +295,6 @@ async function start() {
     group.position.set(0, vertical ? 0.0 : 0.02, 0);
   }
 
-  // ---------- scroll story ----------
   const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
   const steps = [...section.querySelectorAll('.flow-steps li')];
   let stepNow = -1;
@@ -340,7 +317,6 @@ async function start() {
     const r = canvas.getBoundingClientRect(), half = nodeU.uNodeSize.value * 0.5;
     labels.forEach((el) => {
       const n = +el.dataset.node;
-      // on phones the knowledge base is labelled at its side, so the streams below it run clear
       const side = vertical && n === N_KB;
       v.copy(nodePos[n]);
       if (side) v.x += half * 0.85; else v.y -= n === N_PATRAM ? half * 0.75 : half + 0.08;
@@ -353,7 +329,6 @@ async function start() {
     return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
   }
 
-  // ---------- cursor ----------
   const target = { x: 0, y: 0 }, look = { x: 0, y: 0 };
   let lightTarget = 0;
   if (!reduce) {
@@ -375,7 +350,6 @@ async function start() {
     return;
   }
 
-  // ?flow-p=<0..1> scrolls straight to a moment of the story (for screenshots)
   const jump = parseFloat(new URLSearchParams(location.search).get('flow-p'));
   if (!Number.isNaN(jump)) scrollTo(0, section.offsetTop + jump * (section.offsetHeight - innerHeight));
 

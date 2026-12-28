@@ -1,9 +1,7 @@
-// SnapStudy app: the logo pin, the contour lines behind the notes list, and the shapes a student earns for right answers.
 import { shader, ticker, pin, still } from './fx.js';
 
 for (const el of document.querySelectorAll('[data-pin]')) pin(el).catch(() => {});
 
-// ---- contour lines: they drift with the scroll and rest when it rests ----
 const land = document.getElementById('land'), lines = land && shader(land, `uniform float t,top;
   vec2 k(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453)*2.-1.;}
   float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(dot(k(i),f),dot(k(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(k(i+vec2(0,1)),f-vec2(0,1)),dot(k(i+1.),f-1.),u.x),u.y);}
@@ -25,7 +23,6 @@ if (lines) {
   new MutationObserver(wake).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
 }
 
-// ---- one shape falls for every right answer; they can be picked up and thrown ----
 let stop = null;
 async function pile(host, count) {
   stop?.(); stop = null;
@@ -76,7 +73,6 @@ async function pile(host, count) {
   canvas.addEventListener('pointermove', (e) => { const p = at(e); if (grab) grab.pointA = p; else canvas.style.cursor = M.Query.point(shapes.map((s) => s.b), p).length ? 'grab' : ''; });
   const drop = () => { if (grab) { M.Composite.remove(engine.world, grab); grab = null; } };
   canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
-  // a finger that lands on a shape moves the shape; anywhere else it scrolls the page
   canvas.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (M.Query.point(shapes.map((s) => s.b), at(t)).length) e.preventDefault(); }, { passive: false });
   stop = () => { live = false; M.Engine.clear(engine); };
   wake();

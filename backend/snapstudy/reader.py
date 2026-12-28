@@ -1,8 +1,3 @@
-"""Patram 1.5: loading (full precision or mixed 4-bit) and the calls SnapStudy makes.
-
-Message format and decoding follow BharatGen's examples/hf_examples.py exactly. Prompts for reading use
-the phrasings Patram was trained on (TEMPLATES in hf_examples.py).
-"""
 from __future__ import annotations
 
 import re
@@ -14,7 +9,7 @@ from PIL import Image
 from .guards import detect_loop, strip_fences
 
 MODEL_ID = "bharatgenai/Patram1.5-7B"
-PROMPT_TRANSCRIBE = "Parse this document to Markdown."           # TEMPLATES["markdown"][0]
+PROMPT_TRANSCRIBE = "Parse this document to Markdown."
 PROMPT_DIAGRAM = "Is there a diagram on this page? If so, describe it and list all of its labels."
 
 
@@ -24,15 +19,10 @@ class Answer:
     seconds: float
     tokens: int
     looped: bool = False
-    unread: bool = False   # demo mode: no reading exists for this page
+    unread: bool = False
 
 
 def load_patram(model_dir: str = MODEL_ID, quant: str = "auto", token: str | None = None):
-    """Load Patram. quant: 'auto' (4-bit only if total GPU memory < 22 GB), 'none', '4bit' or '8bit'.
-
-    4-bit and 8-bit quantise only the OLMo decoder's attention/MLP layers. The SigLIP vision encoder and the projector
-    stay 16-bit: quantising them crashes with "LayerNormKernelImpl not implemented for 'Byte'" (found in run 1).
-    """
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
 
@@ -75,12 +65,10 @@ class PatramReader:
         self.parked = False
 
     def make_room(self, park: bool = False):
-        """Give GPU memory back before the writer runs. With park=True, Patram itself waits in ordinary memory,
-        so the two models are never on the GPU at the same time (slower; for when both don't fit)."""
         import gc
         import torch
 
-        if park and not self.parked and self.info.get("quant") != "8bit":  # an 8-bit model can't be moved off the GPU
+        if park and not self.parked and self.info.get("quant") != "8bit":
             self.model.to("cpu")
             self.parked = True
         gc.collect()
@@ -90,7 +78,7 @@ class PatramReader:
             repetition_penalty: float = 1.0) -> Answer:
         import torch
 
-        if self.parked:  # bring Patram back from ordinary memory
+        if self.parked:
             self.model.to("cuda")
             self.parked = False
         content = ([{"type": "image"}] if image is not None else []) + [{"type": "text", "text": prompt}]
@@ -114,5 +102,4 @@ class PatramReader:
         return self.ask(PROMPT_DIAGRAM, image, max_new_tokens=1024)
 
     def chat(self, prompt: str, max_new_tokens: int = 1536) -> Answer:
-        """Text-only call (no image). Used to write notes/flashcards/quizzes from a transcription."""
         return self.ask(prompt, None, max_new_tokens=max_new_tokens, repetition_penalty=1.05)

@@ -1,4 +1,3 @@
-"""The evaluation: text clean-up, scores, resuming a stopped run, and results without a GPU. No models are needed."""
 import json
 import sys
 from pathlib import Path
@@ -34,7 +33,7 @@ def test_real_mistakes_still_count():
     assert plain("$x^3 - 3x^2 - 2$") != plain("x^3 - 3x - 2")
     assert plain("[IS]") != plain("[15]")
     assert plain("Charge of -1") != plain("Charge of 1-")
-    assert plain("-1 + 3") == "-1+3"  # a minus sign is not a bullet
+    assert plain("-1 + 3") == "-1+3"
 
 
 def test_edits_and_rates():
@@ -42,7 +41,7 @@ def test_edits_and_rates():
     a = score_page("one two three", "one too three", ["two", "three"])
     assert (a["char_edits"], a["word_edits"], a["words_found"], a["facts_found"]) == (1, 1, 2, 1)
     b = score_page("ab", "", [])
-    assert totals([a, b])["cer"] == pytest.approx(3 / 15)  # all mistakes over all characters, not a mean of means
+    assert totals([a, b])["cer"] == pytest.approx(3 / 15)
 
 
 def test_facts_must_match_exactly():
@@ -108,9 +107,9 @@ def test_a_stopped_run_carries_on_and_scores_without_a_gpu(tmp_path, capsys):
     out = tmp_path / "out"
     FakeReader.calls = 0
     p = FakePatram("4bit", "x")
-    run_eval.run_read(todo, out, p)          # the second page fails
+    run_eval.run_read(todo, out, p)
     assert len(run_eval.load_all(out / "notes" / "patram_4bit")) == 1
-    run_eval.run_read(todo, out, p)          # only the failed page is read again
+    run_eval.run_read(todo, out, p)
     assert FakeReader.calls == 3
     assert not list(out.rglob("*.part"))
     md = run_eval.report(out, tmp_path / "res")
@@ -118,7 +117,7 @@ def test_a_stopped_run_carries_on_and_scores_without_a_gpu(tmp_path, capsys):
     r = json.loads((tmp_path / "res" / "results.json").read_text())
     assert r["speed"]["text only"]["mean_s"] == 2.0
     assert r["speed"]["text only"]["usd_per_1000"][0] == pytest.approx(0.35 * 2 / 3600 * 1000)
-    assert r["speed"]["whole study pack"] is None  # nothing was written, so nothing is claimed
+    assert r["speed"]["whole study pack"] is None
 
 
 def test_saved_first_run_gives_the_same_timing_as_the_log(tmp_path):
@@ -134,8 +133,8 @@ def test_photos_lose_location_and_turn_upright(tmp_path, monkeypatch):
 
     (tmp_path / "pages").mkdir(), (tmp_path / "labels").mkdir()
     im, ex = Image.new("RGB", (400, 300), "white"), Image.Exif()
-    ex[274] = 6                       # the phone was held on its side
-    ex.get_ifd(0x8825)[1] = "N"       # a GPS entry
+    ex[274] = 6
+    ex.get_ifd(0x8825)[1] = "N"
     im.save(tmp_path / "pages" / "Physics Waves.JPG", exif=ex)
     monkeypatch.setattr(pp, "PAGES", tmp_path / "pages")
     monkeypatch.setattr(pp, "LABELS", tmp_path / "labels")
@@ -144,7 +143,7 @@ def test_photos_lose_location_and_turn_upright(tmp_path, monkeypatch):
     with Image.open(out) as done:
         assert done.size == (300, 400) and not dict(done.getexif())
     assert (tmp_path / "labels" / "10_physics_waves.txt").exists() and len(list((tmp_path / "pages").iterdir())) == 1
-    pp.main()                         # running it twice changes nothing
+    pp.main()
     assert [f.name for f in (tmp_path / "pages").iterdir()] == ["10_physics_waves.jpg"]
 
 

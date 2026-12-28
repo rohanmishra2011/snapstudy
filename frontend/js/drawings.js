@@ -1,6 +1,3 @@
-// SnapStudy: clean diagrams from the boxes and arrows the writer found in the notes.
-// A straight sequence is laid out as plain HTML that wraps on a phone; anything that branches is laid out by Mermaid,
-// which is only downloaded when a page needs it.
 window.Drawings = (() => {
   const { esc, inline } = window.Render;
   const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
@@ -21,7 +18,6 @@ window.Drawings = (() => {
     }).join('');
   }
 
-  // the definition is built here from checked names, never taken from the model as code
   function definition(d) {
     const ids = new Map(), text = (s) => `"${String(s).replace(/["`<>&#;\\$]/g, ' ').trim()}"`;
     const id = (n) => { if (!ids.has(n)) ids.set(n, `n${ids.size}`); return ids.get(n); };
@@ -53,7 +49,7 @@ window.Drawings = (() => {
     for (const el of root.querySelectorAll('.graph:empty')) {
       const d = list[+el.dataset.drawing];
       try { await load(); el.innerHTML = (await mermaid.render(`drawing-${++n}`, definition(d))).svg; }
-      catch { el.innerHTML = `<ul>${d.arrows.map((a) => `<li>${esc(a.from)} → ${esc(a.to)}</li>`).join('')}</ul>`; } // offline: the same links as words
+      catch { el.innerHTML = `<ul>${d.arrows.map((a) => `<li>${esc(a.from)} → ${esc(a.to)}</li>`).join('')}</ul>`; }
     }
   }
   return { html, fill };

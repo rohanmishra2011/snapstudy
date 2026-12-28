@@ -1,9 +1,3 @@
-"""How SnapStudy's reading is scored. Only the Python standard library is needed, so anyone can re-run it.
-
-Every text (the correct label, Patram's answer, Tesseract's answer) goes through the same clean-up, `plain()`,
-before it is compared. The clean-up removes layout marks and turns maths into one common spelling. It never
-corrects a word, a number or a sign.
-"""
 from __future__ import annotations
 
 import html
@@ -34,12 +28,12 @@ _ARROWS = re.compile(r"\\(?:long)?(?:right|Right)arrow\b|\\(?:implies|to)\b|<?[-
 
 
 def _latex(s: str) -> str:
-    s = re.sub(r"\\[\[\]()]|\\[,;:!]", " ", s)  # the marks that open and close maths, and thin spaces
-    s = re.sub(r"&\s*(?==)", "", s)  # the mark that lines up equals signs
+    s = re.sub(r"\\[\[\]()]|\\[,;:!]", " ", s)
+    s = re.sub(r"&\s*(?==)", "", s)
     s = re.sub(r"\\(?:begin|end)\{[^}]*\}(?:\{[lcr| ]*\})?", " ", s)
     s = re.sub(r"\\(?:left|right|big|Big|displaystyle|limits)(?![a-zA-Z])", "", s)
     s = re.sub(r"\\(?:text|mathrm|mathbf|textbf|mathit|boxed|underline|operatorname)\s*\{([^{}]*)\}", r"\1", s)
-    for _ in range(3):  # fractions inside fractions
+    for _ in range(3):
         s = re.sub(r"\\[dt]?frac\s*\{((?:[^{}]|\{[^{}]*\})*)\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}", r"(\1)/(\2)", s)
     s = re.sub(r"\\([a-zA-Z]+)", lambda m: _GREEK.get(m[1]) or _WORDS.get(m[1]) or " ", s)
     s = s.replace("\\\\", "\n").replace("\\%", "%").replace("\\", " ")
@@ -47,13 +41,11 @@ def _latex(s: str) -> str:
 
 
 def _fractions(s: str) -> str:
-    """(a)/(b) -> a/b when a and b are single things, however the fraction was written."""
     s = re.sub(r"\(([^()\s+\-=]+)\)\s*/", r"\1/", s)
     return re.sub(r"/\s*\(([^()\s+\-=]+)\)", r"/\1", s)
 
 
 def plain(text: str) -> str:
-    """The one clean-up used for every text that is scored."""
     s = html.unescape(text or "")
     s = re.sub(r"^\s*```[a-zA-Z]*\s*$", "", s, flags=re.M)
     s = re.sub(r"\[Figure[^\]]*\]?|<img[^>]*>", " ", s)
@@ -71,7 +63,7 @@ def plain(text: str) -> str:
         line = re.sub(r"[*`#|]|(?<!_)__(?!_)", " ", line)
         line = re.sub(r"^[\s>]*(?:[-+](?=\s)\s*)?", "", line)
         line = re.sub(r"^(\d{1,2})[.)](?=\s)", r"\1.", line)
-        if re.fullmatch(r"[\s:\-_=/.]*", line):  # table rules and empty write-on lines
+        if re.fullmatch(r"[\s:\-_=/.]*", line):
             continue
         line = re.sub(r"\s*([+=/^_\-])\s*", r"\1", _fractions(line))
         line = re.sub(r"(?<=[(\[])\s+|\s+(?=[)\],;:?!])", "", line)
@@ -80,7 +72,6 @@ def plain(text: str) -> str:
 
 
 def edits(a, b) -> int:
-    """Smallest number of insertions, deletions and swaps that turn a into b (Levenshtein distance)."""
     if len(a) < len(b):
         a, b = b, a
     row = list(range(len(b) + 1))
@@ -100,7 +91,6 @@ def _tight(s: str) -> str:
 
 
 def found(items: list[str], text: str) -> list[bool]:
-    """For each item, is it in the text exactly (after the clean-up, ignoring spaces)?"""
     body = _tight(text)
     return [_tight(i).strip(".,;:") in body for i in items]
 
@@ -115,8 +105,6 @@ def score_page(truth: str, answer: str, facts: list[str] = ()) -> dict:
 
 
 def totals(rows: list[dict]) -> dict:
-    """Error rates over all pages together: total mistakes divided by total length, so a page with little text
-    cannot swing the result."""
     n = lambda k: sum(r[k] for r in rows)
     rate = lambda a, b: n(a) / n(b) if n(b) else None
     return {"pages": len(rows), "cer": rate("char_edits", "chars"), "wer": rate("word_edits", "words"),
@@ -129,12 +117,10 @@ NOT_THERE = re.compile(r"\bnull\b|\bnone\b|\bn/?a\b|\bnot\b|\bno\b|\bcannot\b|\b
 
 
 def abstained(answer: str) -> bool:
-    """Did the model say that the answer isn't on the page?"""
     return not answer.strip() or bool(NOT_THERE.search(answer))
 
 
 def read_label(text: str) -> dict:
-    """A label file: a few "name: value" lines, then --- text, --- facts and --- diagram labels."""
     head, *parts = re.split(r"(?m)^---\s*(text|facts|diagram labels)\s*$", text)
     out = {"status": "unchecked", "text": "", "facts": [], "diagram labels": []}
     for line in head.splitlines():

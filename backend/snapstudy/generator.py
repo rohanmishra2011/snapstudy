@@ -1,11 +1,3 @@
-"""Turn a page transcription into revision notes, flashcards and a quiz.
-
-Run 1 showed that asking Patram for key terms straight from the photo scores only 56% (junk pairs, broken
-JSON, a repetition loop). So SnapStudy works in two steps: Patram reads the page into Markdown (78%), then a
-text model writes the study material *from that Markdown*. By default the text model is Patram's own
-decoder in text-only mode, so no second model has to fit on the GPU. Every flashcard and quiz answer is then
-grounded against the transcription (grounding.py).
-"""
 from __future__ import annotations
 
 import random
@@ -66,8 +58,6 @@ def _ground(items: list[dict], claim_of, source: str) -> tuple[list[dict], dict]
 
 
 class StudyGenerator:
-    """Writes study material with any `chat(prompt) -> Answer` text model (default: Patram text-only)."""
-
     def __init__(self, chat):
         self.chat = chat
 
@@ -97,9 +87,6 @@ class StudyGenerator:
 
 
 class HeuristicGenerator:
-    """No-model fallback used by demo mode and as a baseline: builds cards from 'term: definition',
-    'term -> definition' and 'date -> event' lines in the transcription."""
-
     LINE = re.compile(r"^\s*(?:[-*]\s+|\d{1,2}[.)]\s+)?(.{2,60}?)\s*(?::|→|->|—|\u2192)\s*(.{3,200})$")
 
     def _pairs(self, transcription: str) -> list[tuple[str, str]]:
@@ -111,12 +98,12 @@ class HeuristicGenerator:
             m = self.LINE.match(line)
             if m:
                 term, defn = m.group(1).strip(" :-*#"), m.group(2).strip().removeprefix("** ").strip()
-                if term and defn:  # the same term twice (two events in 1954) is one card with both answers
+                if term and defn:
                     pairs[term] = f"{pairs[term]}; {defn}" if term in pairs else defn
         return list(pairs.items())
 
     def notes(self, transcription: str) -> str:
-        return re.sub(r"^DATE[ _/]*\n+", "", transcription)  # the notebook's printed date box
+        return re.sub(r"^DATE[ _/]*\n+", "", transcription)
 
     def flashcards(self, transcription: str, n: int = 8):
         cards = [{"front": f"{a}?", "back": b} for a, b in self._pairs(transcription)][:n]

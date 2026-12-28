@@ -1,4 +1,3 @@
-"""photo -> straighten -> Patram reads -> checks -> notes / flashcards / quiz (grounded)."""
 from __future__ import annotations
 
 import base64
@@ -14,9 +13,8 @@ from .preprocess import preprocess
 
 
 def load_images(name: str, data: bytes) -> list[tuple[str, Image.Image]]:
-    """One upload -> list of (page name, image). PDFs become one image per page."""
     if name.lower().endswith(".pdf"):
-        import fitz  # pymupdf
+        import fitz
 
         pages = []
         for i, pg in enumerate(fitz.open(stream=data, filetype="pdf")):
@@ -27,7 +25,6 @@ def load_images(name: str, data: bytes) -> list[tuple[str, Image.Image]]:
 
 
 def _preview(img: Image.Image, width: int = 480) -> str:
-    """The straightened page as a small JPEG data URL, so the student sees what was read."""
     small = img.copy()
     small.thumbnail((width, width * 2))
     buf = io.BytesIO()
@@ -41,8 +38,6 @@ class StudyPipeline:
         self.n_cards, self.n_quiz = n_cards, n_quiz
 
     def read_page(self, name: str, image: Image.Image, step: Callable[[str], None] = lambda s: None) -> dict:
-        """The read stage only: straighten, Patram reads the page (and its diagram), flag what to check.
-        Its output is the page's entry in the student's knowledge base."""
         t0 = time.time()
         if hasattr(self.reader, "current"):
             self.reader.current = name
@@ -69,14 +64,13 @@ class StudyPipeline:
         return page
 
     def process_page(self, name: str, image: Image.Image, step: Callable[[str], None] = lambda s: None) -> dict:
-        """The whole pack: the read stage, then notes, flashcards and a quiz written from what was read."""
         t0 = time.time()
         page = self.read_page(name, image, step)
-        if not page["read"]:  # nothing was read, so there is nothing to build from
+        if not page["read"]:
             return page
         text, diagram = page["transcription"], page["diagram"]
-        if hasattr(self.gen, "write_notes"):  # a separate open LLM writes the pack (writer.py)
-            swap = os.environ.get("SNAPSTUDY_SWAP") == "1"  # one model on the GPU at a time
+        if hasattr(self.gen, "write_notes"):
+            swap = os.environ.get("SNAPSTUDY_SWAP") == "1"
             t1 = time.time()
             if hasattr(self.reader, "make_room"):
                 self.reader.make_room(park=swap)
@@ -89,7 +83,7 @@ class StudyPipeline:
                 page["flashcards"], page["flashcard_report"] = self.gen.write_cards(text, diagram, self.n_cards)
                 step("writing quiz")
                 page["quiz"], page["quiz_report"] = self.gen.write_quiz(text, diagram, self.n_quiz)
-            except OSError as e:  # the writer is down: the reading is still worth keeping
+            except OSError as e:
                 page["writer_error"] = f"{type(e).__name__}: {e}"
                 page["notes"] = page.get("notes") or text
             page["timing"]["write_s"] = round(time.time() - t1, 1)
@@ -111,10 +105,8 @@ class StudyPipeline:
         return page
 
     def remake(self, notes: str, step: Callable[[str], None] = lambda s: None) -> dict:
-        """The student has corrected their notes: new flashcards, quiz and drawings from the corrected text.
-        Patram isn't needed, and the notes themselves are left exactly as the student wrote them."""
         page, writer = {}, hasattr(self.gen, "write_notes")
-        notes = notes.replace("**", "")  # bold is only for reading
+        notes = notes.replace("**", "")
         if writer:
             step("drawing diagrams")
             page["drawings"] = self.gen.draw(notes)

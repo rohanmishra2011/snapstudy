@@ -1,9 +1,3 @@
-"""Make the website's saved packs for pages 10 to 35 from what the models really wrote on Colab on 28 December 2026.
-
-Nothing is written or corrected here. Each pack is put together from the raw outputs of the evaluation:
-eval/outputs/notes/patram_4bit (what Patram read) and eval/outputs/notes/writer (what Qwen3 4B wrote from it).
-Run: python development/save_colab_pages.py
-"""
 import hashlib
 import json
 import shutil

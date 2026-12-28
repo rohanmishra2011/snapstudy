@@ -1,6 +1,3 @@
-// SnapStudy: turns one note into a short lesson: read a part, answer a quick check, carry on.
-// No model is asked for anything here. Every check is cut from a line already in the notes, so its answer is what the
-// student wrote. Lines flagged "check this" or taken from a drawing are shown to read but never asked about.
 window.Lesson = (() => {
   const { words, trace } = window.Render;
   const FLAG = /\{\{(check|diagram)\}\}/, EXTRA = 'Also in your notes';
@@ -10,7 +7,6 @@ window.Lesson = (() => {
   const maths = (s) => /[$\\=^]/.test(s);
   const unique = (list) => { const seen = new Set(); return list.filter((x) => { const k = same(x); return k && !seen.has(k) && seen.add(k); }); };
 
-  // ---- the parts of a note ----
   function sections(p) {
     const out = [];
     let now = { title: '', lines: [] };
@@ -24,7 +20,7 @@ window.Lesson = (() => {
       const table = s.lines.filter((l) => /^\s*\|/.test(l));
       const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
       const rows = table.slice(2).map(cells);
-      if (table.length > 9 && table.length === s.lines.filter((l) => l.trim()).length) {   // a long table is read a few rows at a time
+      if (table.length > 9 && table.length === s.lines.filter((l) => l.trim()).length) {
         const parts = Math.ceil(rows.length / 5), size = Math.ceil(rows.length / parts);
         return Array.from({ length: parts }, (_, i) => ({ title: `${title}, part ${i + 1} of ${parts}`, flagged, bullets: [],
           rows: rows.slice(i * size, (i + 1) * size), md: [...table.slice(0, 2), ...table.slice(2 + i * size, 2 + (i + 1) * size)].join('\n') }));
@@ -41,8 +37,6 @@ window.Lesson = (() => {
     return { type: 'pick', ask, stem, options, answers: right.map((r) => options.indexOf(r)), line };
   };
 
-  // ---- checks cut from the notes ----
-  // years a date covers, so "1965" is never offered as a wrong answer to "February 1965"
   const years = (d) => { const y = (d.match(/\b\d{4}\b/g) || []).map(Number); return y.length ? [Math.min(...y), Math.max(...y)] : null; };
   function dates(s, all) {
     const rows = all.flatMap((x) => x.rows).filter((r) => r.length === 2 && years(r[0]));
@@ -60,7 +54,6 @@ window.Lesson = (() => {
       const steps = chainOf(b);
       if (!steps) return null;
       const mine = steps.map(same), rest = every.flat().filter((x) => !mine.includes(same(x)));
-      // ask for a step only this chain has, when there is one
       const own = steps.map((x, i) => i).filter((i) => i > 0 && every.filter((c) => c.map(same).includes(mine[i])).length === 1);
       const at = own.length ? own[Math.floor(Math.random() * own.length)] : steps.length - 1;
       const name = /^([^:→]*):/.exec(bare(b))?.[1];
@@ -98,14 +91,12 @@ window.Lesson = (() => {
     }).filter(Boolean);
   }
 
-  // ---- questions and cards already made for this page ----
   function made(p, list, claim, turn) {
     return (list || []).map((item, i) => ({ item, i, claim: claim(item) }))
       .filter((x) => x.item.grounding?.status !== 'check' && ['transcription', 'notes'].includes(trace(p, x.claim)?.part)).map((x) => ({ claim: x.claim, step: turn(x.item, x.i) }));
   }
   const fits = (s, claim) => { const have = new Set(words(s.md)), want = [...new Set(words(claim))]; return want.filter((w) => have.has(w)).length / (want.length || 1); };
 
-  // two checks on the same fact back to back teach nothing the second time
   const fact = (x) => new Set(words(x.type === 'recall' ? `${x.item.front} ${x.item.back}` : `${x.ref ? x.ask : x.stem} ${x.answers.map((k) => x.options[k]).join(' ')}`));
   const alike = (a, b) => { const [m, n] = [fact(a), fact(b)].sort((x, y) => x.size - y.size); return [...m].filter((w) => n.has(w)).length / (m.size || 1) >= 0.6; };
 

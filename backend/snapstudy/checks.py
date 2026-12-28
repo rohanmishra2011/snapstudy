@@ -1,9 +1,8 @@
-"""Per-page warnings shown to the student, based on the error types found in run 1."""
 from __future__ import annotations
 
 import re
 
-MISREAD_MARKS = re.compile(r"\[(?:[IlOoSsZz]{1,3})\]")  # [15] -> [IS], [10] -> [IO], [5] -> [S]
+MISREAD_MARKS = re.compile(r"\[(?:[IlOoSsZz]{1,3})\]")
 
 
 def page_flags(markdown: str, looped: bool = False) -> list[dict]:

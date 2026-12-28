@@ -1,24 +1,19 @@
-// SnapStudy: editing the notes on the page itself. The notes are kept as Markdown; here they are shown as they will look,
-// changed in place, and read back into Markdown. Formulas and "check this" flags are single pieces inside the text:
-// press a formula to change it, press a flag once the line has been checked.
 window.Editor = (() => {
   const { esc, editable, formula } = window.Render;
   const TOOLS = [['bold', 'Bold'], ['heading', 'Heading'], ['list', 'List'], ['formula', 'Formula'], ['undo', 'Undo']];
   const PARTS = [['x²', '^{', '}', 'Power'], ['x₂', '_{', '}', 'Small number below'], ['a/b', '\\frac{', '}{}', 'Fraction'], ['√', '\\sqrt{', '}', 'Square root'], ['×', '\\times ', '', 'Times'], ['→', '\\rightarrow ', '', 'Arrow'], ['≈', '\\approx ', '', 'About equal']];
 
-  // ---- the page back into Markdown ----
   const BLOCK = /^(P|DIV|UL|OL|LI|TABLE|H[1-6]|BLOCKQUOTE|PRE|HR|SECTION|FIGURE)$/;
   const isBlock = (n) => n.nodeType === 1 && BLOCK.test(n.tagName);
   function text(s) {
     s = s.replace(/[\u200b\ufeff]/g, '').replace(/\u00a0/g, ' ').replace(/\s*\n\s*/g, ' ');
     if (!s.trim()) return s;
-    // escape only when Markdown would otherwise read what was typed as formatting
     const probe = document.createElement('template');
     probe.innerHTML = marked.parseInline(s, { gfm: true });
     if (probe.content.textContent !== s || /~|`/.test(s)) s = s.replace(/&/g, '&amp;').replace(/[\\`*_[\]<>~]/g, '\\$&');
     return (s.match(/\$/g) || []).length > 1 ? s.replace(/\$/g, '&#36;') : s;
   }
-  function wrap(inner, sign) {   // the signs must touch the words, or Markdown shows them as they are
+  function wrap(inner, sign) {
     const [, a, mid, z] = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner);
     return mid ? `${a}${sign}${mid}${sign}${z}` : inner;
   }
@@ -84,7 +79,6 @@ window.Editor = (() => {
     return out.map((b, i) => (i ? (out[i - 1].kind === 'h' && b.kind === 'list' ? '\n' : '\n\n') : '') + b.md).join('');
   }
 
-  // ---- the editor ----
   function open(host, md, onChange) {
     host.innerHTML = `
       <div class="ed-bar"><div class="ed-tools" role="toolbar" aria-label="Formatting">${TOOLS.map(([k, v]) => `<button type="button" data-tool="${k}">${v}</button>`).join('')}<span class="ed-table" hidden><button type="button" data-tool="row">Add row</button><button type="button" data-tool="unrow">Delete row</button></span></div>
@@ -94,8 +88,8 @@ window.Editor = (() => {
           <div class="row"><button class="btn" type="submit">Use this formula</button><button class="btn plain" type="button" data-tool="unformula">Remove</button><button class="btn plain" type="button" data-tool="close">Cancel</button></div></form></div>
       <div class="text ed-page" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your notes">${editable(md) || '<p><br></p>'}</div>`;
     const $ = (s) => host.querySelector(s), pageEl = $('.ed-page'), form = $('.ed-formula'), input = $('.ed-formula input');
-    try { document.execCommand('defaultParagraphSeparator', false, 'p'); document.execCommand('styleWithCSS', false, 'false'); } catch { /* old browser */ }
-    let place = null, chip = null;   // where the caret was, and the formula being changed
+    try { document.execCommand('defaultParagraphSeparator', false, 'p'); document.execCommand('styleWithCSS', false, 'false'); } catch { }
+    let place = null, chip = null;
     const near = (sel) => { const n = place?.startContainer; const el = n && (n.nodeType === 1 ? n : n.parentElement); return el && pageEl.contains(el) ? el.closest(sel) : null; };
     const caret = (el, end = false) => { const r = document.createRange(); r.selectNodeContents(el); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); place = r.cloneRange(); };
     const back = () => { pageEl.focus({ preventScroll: true }); if (place) { const s = getSelection(); s.removeAllRanges(); s.addRange(place); } else caret(pageEl, true); };
@@ -145,7 +139,7 @@ window.Editor = (() => {
       unformula: () => { chip?.remove(); closed(); onChange(); },
       close: closed,
     };
-    host.addEventListener('mousedown', (e) => { if (e.target.closest('.ed-tools button, [data-part]')) e.preventDefault(); });   // keep the selection
+    host.addEventListener('mousedown', (e) => { if (e.target.closest('.ed-tools button, [data-part]')) e.preventDefault(); });
     host.addEventListener('click', (e) => {
       const b = e.target.closest('[data-tool]'), part = e.target.closest('[data-part]'), flag = e.target.closest('[data-flag]'), tex = e.target.closest('[data-tex]');
       if (b) { if (/^(bold|heading|list|undo)$/.test(b.dataset.tool)) back(); tools[b.dataset.tool](); moved(); if (/^(bold|heading|list|undo)$/.test(b.dataset.tool)) onChange(); }
@@ -162,7 +156,7 @@ window.Editor = (() => {
       if (chip) { chip.dataset.tex = tex; chip.innerHTML = shown; } else {
         const el = Object.assign(document.createElement('span'), { className: 'ed-tex', contentEditable: 'false', tabIndex: 0, innerHTML: shown });
         el.dataset.tex = tex; el.setAttribute('role', 'button');
-        const after = document.createTextNode('\u200b');   // somewhere for the caret to go
+        const after = document.createTextNode('\u200b');
         if (!place) caret(pageEl.lastElementChild || pageEl, true);
         place.deleteContents(); place.insertNode(after); place.insertNode(el);
         place = document.createRange(); place.setStart(after, 1); place.collapse(true);
@@ -181,7 +175,6 @@ window.Editor = (() => {
       const cell = near('td, th');
       if (cell) { e.preventDefault(); addRow(cell); }
     });
-    // only words come in from elsewhere, never another page's styling; and a pasted picture must not start an upload here
     pageEl.addEventListener('paste', (e) => {
       e.preventDefault(); e.stopPropagation();
       const t = e.clipboardData.getData('text/plain');

@@ -1,8 +1,5 @@
-// SnapStudy: the shared effects. Every one draws only when something changes and then stops, so an idle page costs
-// nothing; each keeps a plain version when WebGL is missing, and holds still under prefers-reduced-motion.
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---- a full-canvas shader; null when it can't run ----
 export function shader(canvas, body, scale = 1) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!gl) return null;
@@ -25,7 +22,6 @@ export function shader(canvas, body, scale = 1) {
   };
 }
 
-// runs step(seconds since start) every frame until it returns false; wake() starts it again
 export function ticker(step) {
   let id = 0, from = 0;
   const loop = (t) => { from ||= t; id = step((t - from) / 1000) === false ? 0 : requestAnimationFrame(loop); };
@@ -33,7 +29,6 @@ export function ticker(step) {
 }
 export const seen = (el, fn, margin = '0px') => new IntersectionObserver((list) => fn(list.at(-1).isIntersecting), { rootMargin: margin }).observe(el);
 
-// ---- the logo as an enamel pin: gold edge, glossy fill. It turns to face the pointer, and can be dragged round ----
 export async function pin(host, { spin = true } = {}) {
   const T = await import('three');
   let gl;
@@ -43,7 +38,6 @@ export async function pin(host, { spin = true } = {}) {
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 1, 400), badge = new T.Group();
   cam.position.z = 112; scene.add(badge);
 
-  // a small studio of light panels, only ever seen as reflections in the metal and the gloss
   const room = new T.Scene(), panel = (x, y, z, w, h, power) => {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(power, power, power), side: T.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
@@ -61,7 +55,6 @@ export async function pin(host, { spin = true } = {}) {
     s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
     return new T.Mesh(new T.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 5, curveSegments: 14 }), mat);
   };
-  // the same shapes and colours as assets/logo-mark.svg (48 units square, y downwards)
   const plate = (cx, cy, w, h, r, z, colour, turn = 0) => {
     const g = new T.Group(), back = slab(w, h, r, 2.4, gold, 0.7), face = slab(w - 2.2, h - 2.2, Math.max(0.3, r - 1.1), 0.5, enamel(colour), 0.45);
     face.position.z = 2.75; g.add(back, face); g.position.set(cx - 24, 24 - cy, z); g.rotation.z = turn; badge.add(g);
@@ -74,7 +67,6 @@ export async function pin(host, { spin = true } = {}) {
   const want = { x: 0.06, y: -0.22 }, now = { x: 0.06, y: -0.22 }, pace = { x: 0, y: 0 };
   let held = null, dragged = false;
   const size = () => { const n = host.clientWidth; if (n) { gl.setSize(n, n, false); wake(); } };
-  // a spring: it settles, and then nothing is drawn until it is touched again
   const wake = ticker(() => {
     let moving = !!held;
     for (const k of ['x', 'y']) {

@@ -38,9 +38,8 @@ PAGE_DIRS = [ROOT / "development" / "01_reading_test" / "test_pages", HERE / "pa
 LABELS = HERE / "labels"
 RUN1 = ROOT / "development" / "01_reading_test" / "results" / "2026-12-21_colab_t4_4bit_raw.csv"
 TARGET = 30
-ABSTAIN = "What is the name of the teacher who wrote this page?"  # not on any page
+ABSTAIN = "What is the name of the teacher who wrote this page?"
 
-# Free Colab has no hourly price, so cost uses published prices for the same GPU. Change these to try another price.
 PRICES = [
     {"name": "Google Cloud, T4 GPU alone", "usd_per_hour": 0.35, "seen": "28 Dec 2026",
      "source": "https://cloud.google.com/products/compute/gpus-pricing", "note": "on demand, Iowa (us-central1); the machine around the GPU costs extra"},
@@ -52,9 +51,7 @@ SYSTEMS = {"patram_4bit": "Patram 1.5, decoder in 4-bit", "patram_8bit": "Patram
            "tesseract": "Tesseract (baseline)"}
 
 
-# ---------- saved outputs ----------
 def save(path: Path, data: dict):
-    """Write in one move, so a disconnect can never leave half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".part")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -81,7 +78,6 @@ def stamp() -> str:
     return time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
 
 
-# ---------- running the models ----------
 def straightened(path: Path):
     from PIL import Image
     from snapstudy.preprocess import preprocess
@@ -112,8 +108,6 @@ def run_tesseract(todo: dict[str, Path], out: Path):
 
 
 class Patram:
-    """Loaded only when there is a page left to read."""
-
     def __init__(self, quant: str, model: str):
         self.quant, self.where, self._reader = quant, model, None
 
@@ -161,7 +155,7 @@ def run_read(todo: dict[str, Path], out: Path, patram: Patram):
             d = reader.describe_diagram(img) if has_figure(tr.text) else None
             total = time.time() - t
             ab = reader.ask(ABSTAIN, img, max_new_tokens=256)
-        except Exception as e:  # noqa: BLE001 - one bad page must not stop the run; it is tried again next time
+        except Exception as e:  # noqa: BLE001
             print(f"! {name} failed: {type(e).__name__}: {str(e)[:300]}", flush=True)
             continue
         save(dest, {"page": name, "text": tr.text, "seconds": round(tr.seconds, 2), "tokens": tr.tokens, "looped": tr.looped,
@@ -176,13 +170,13 @@ def run_write(todo: dict[str, Path], out: Path, quant: str, model: str, url: str
     left = [n for n in todo if n in readings and not (out / "notes" / "writer" / f"{n}.json").exists()]
     if not left:
         return
-    os.environ["SNAPSTUDY_CACHE"] = tempfile.mkdtemp(prefix="snapstudy_eval_")  # empty, or saved answers would look fast
+    os.environ["SNAPSTUDY_CACHE"] = tempfile.mkdtemp(prefix="snapstudy_eval_")
     from snapstudy import writer
 
     writer.CACHE = Path(os.environ["SNAPSTUDY_CACHE"])
     w = writer.OllamaWriter(model, url)
     try:
-        w.chat("Say ready.", max_new_tokens=5)  # loads the model, so the first page isn't timed with it
+        w.chat("Say ready.", max_new_tokens=5)
     except OSError as e:
         print(f"! The writer isn't running at {url} ({e}). Start Ollama, then run this again.")
         return
@@ -204,8 +198,6 @@ def run_write(todo: dict[str, Path], out: Path, quant: str, model: str, url: str
 
 
 def run_benchmark(n: int, out: Path, patram: Patram, stages: list[str]):
-    """Lines of English handwriting from the IAM test split (https://huggingface.co/datasets/Teklia/IAM-line).
-    The lines are spread evenly over the whole split, so no one can pick the easy ones."""
     system = f"patram_{patram.quant}"
     want = [s for s in (["tesseract"] if shutil.which("tesseract") else []) + [system]
             if len(list((out / "iam" / s).glob("*.json"))) < n]
@@ -236,12 +228,10 @@ def run_benchmark(n: int, out: Path, patram: Patram, stages: list[str]):
 
 
 def import_earlier(out: Path):
-    """Copy two earlier results into the same form as the others: Patram's first run (21 Dec, one CSV file), and the
-    packs Qwen3 4B wrote from it for the website."""
     for f in sorted((ROOT / "frontend" / "saved").glob("*.json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         dest = out / "notes" / "writer_saved_site" / f"{Path(p.get('name', '')).stem}.json"
-        if "flashcards" in p and (PAGE_DIRS[0] / p["name"]).exists() and not dest.exists():  # only the first nine pages
+        if "flashcards" in p and (PAGE_DIRS[0] / p["name"]).exists() and not dest.exists():
             save(dest, {"page": dest.stem, "from": f"frontend/saved/{f.name}", **{k: p[k] for k in ("notes", "notes_report", "flashcards", "flashcard_report", "quiz", "quiz_report")}})
     if not RUN1.exists():
         return
@@ -259,7 +249,6 @@ def import_earlier(out: Path):
                         "gpu": tr["gpu"], "quant": tr["quant"], "when": "2026-12-21", "from": RUN1.name})
 
 
-# ---------- scoring ----------
 def score_notes(out: Path, truth: dict[str, dict], names: list[str]) -> dict:
     res = {}
     for s in SYSTEMS:
@@ -313,7 +302,7 @@ def grounding(writer: dict, truth: dict) -> dict | None:
             r["dropped"] += rep["dropped"]
             for it in w["quiz" if kind.startswith("quiz") else "flashcards"]:
                 r["shown"] += 1
-                if truth.get(n, {}).get("text"):  # against the correct text, so a card copied from a misreading is caught
+                if truth.get(n, {}).get("text"):
                     real = truth[n]["text"] + "\n" + "\n".join(truth[n]["diagram labels"])
                     c = claim(it)
                     r["with_label"] += 1
@@ -324,13 +313,11 @@ def grounding(writer: dict, truth: dict) -> dict | None:
 
 
 def score_line(truth: str, answer: str) -> dict:
-    """IAM's correct text has a space on both sides of every comma and full stop. Put the same spaces in both texts."""
     apart = lambda t: re.sub(r"([^\w\s])", r" \1 ", plain(t))
     return score_page(apart(truth), apart(answer))
 
 
 def subject(page: str) -> str:
-    """The subject is the second part of the photo's name, as in 04_maths_factor_theorem."""
     part = (page.split("_") + ["", ""])[1]
     return {"cs": "Computer science"}.get(part, part.capitalize() or "Other")
 
@@ -345,7 +332,7 @@ def table(head: list[str], rows: list[list]) -> str:
 
 def report(out: Path, results: Path) -> str:
     truth, photos = labels(), pages()
-    names = [n for n in photos if truth.get(n, {}).get("text")]  # a label nobody has filled in yet doesn't count
+    names = [n for n in photos if truth.get(n, {}).get("text")]
     notes = score_notes(out, truth, names)
     writer = {n: w for n, w in load_all(out / "notes" / "writer").items() if n in photos}
     main = best_patram(notes)
@@ -364,7 +351,7 @@ def report(out: Path, results: Path) -> str:
         both = [r["page"] for r in notes[main]["rows"]]
         for s in SYSTEMS:
             if s in notes:
-                sub = notes[s]["rows"] if s != "tesseract" else [r for r in notes[s]["rows"] if r["page"] in both]  # same photos as Patram
+                sub = notes[s]["rows"] if s != "tesseract" else [r for r in notes[s]["rows"] if r["page"] in both]
                 if not sub:
                     continue
                 a = totals(sub)
