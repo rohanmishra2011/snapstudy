@@ -10,13 +10,17 @@
   const view = $('#view'), input = $('#file'), toast = $('#toast'), dropping = $('#dropping');
   const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
   const MAX_MB = 25, UNSORTED = 'Unsorted';
+  const PHOTOS = 'https://github.com/rohanmishra2011/snapstudy/tree/main/photos-to-try';
   const SAMPLES = [['03_cs_cpu_diagram', 'Inside the CPU', 'Computer Science'], ['06_history_vietnam_timeline', 'Vietnam War timeline', 'History'],
     ['02_physics_radiation_equations', 'Alpha, beta and gamma', 'Physics']];
   const STEPS = { uploading: 'Uploading', queued: 'Waiting its turn', straightening: 'Straightening the page', reading: 'Patram is reading',
     'reading diagram': 'Reading the diagram', 'writing revision notes': 'Writing revision notes', 'drawing diagrams': 'Drawing diagrams', 'making flashcards': 'Making flashcards', 'writing quiz': 'Writing the quiz' };
 
+  const me = window.Account?.id || '';   // whose notes these are: '' for anyone who hasn't signed in
+  const stepOf = (p) => (hosted ? 'Loading' : STEPS[p.step] || 'Reading');
   let pages = [];        // every page the student has, newest first
-  let notice = null;     // { text, bad } about the reading server
+  let guests = [];       // notes added on this browser before signing in, until the student says they are theirs
+  let notice = null;     // { text, bad, link } about the reading server
   let session = null;    // the flashcard or quiz run in progress
   let show = '';         // which notes the list shows: '' for all, 'b' for bookmarked, or s:<subject>
   let find = '';         // what is typed in the search box
@@ -48,7 +52,7 @@
     try {
       const h = await (await fetch('/api/health')).json();
       hosted = !!h.hosted;
-      if (hosted) notice = { text: 'Preview: the Patram vision model isn’t connected to this website yet, so only the sample pages can be read.' };
+      if (hosted) { notice = { text: 'Only our test photos work on this website. You’ll see what Patram read from them earlier, not a live reading.', link: [PHOTOS, 'Get the test photos'] }; $('#loading-title').textContent = 'Opening Patram’s saved result'; }
       else if (h.error) notice = { bad: true, text: 'Patram failed to load on the server, so new pages can’t be read right now.' };
       else if (h.demo) notice = { text: 'Demo mode: Patram isn’t running here, so only the nine test pages can be read.' };
       else if (!h.ready) { notice = { text: 'Patram is still loading. Pages you add will wait in line.' }; again = 3000; }
@@ -58,7 +62,8 @@
     if (el) el.outerHTML = noticeHTML();
     if (again) setTimeout(health, again);
   }
-  const noticeHTML = () => `<p id="notice" class="notice${notice?.bad ? ' bad' : ''}" role="status"${notice ? '' : ' hidden'}>${esc(notice?.text)}</p>`;
+  const guestsHTML = () => (guests.length ? `<div class="stale"><p>${plural(guests.length, 'note')} ${guests.length === 1 ? 'was' : 'were'} added on this browser before you signed in.</p><button class="btn" type="button" data-act="claim">${guests.length === 1 ? 'It’s mine' : 'They’re mine'}</button></div>` : '');
+  const noticeHTML = () => `<p id="notice" class="notice${notice?.bad ? ' bad' : ''}" role="status"${notice ? '' : ' hidden'}>${esc(notice?.text)}${notice?.link ? ` <a href="${notice.link[0]}" target="_blank" rel="noopener">${esc(notice.link[1])}</a>` : ''}</p>`;
 
   // ---- adding pages ----
   let addTo = UNSORTED;
@@ -103,7 +108,7 @@
     batch = batch || crypto.randomUUID();
     for (const [i, it] of items.entries()) {
       const p = { id: crypto.randomUUID(), added: t - i, sent: t, name: it.file.name, title: it.title || tidy(it.file.name), named: !!it.title,
-        subject: it.subject, status: 'working', step: 'uploading', batch };
+        subject: it.subject, status: 'working', step: 'uploading', batch, owner: me };
       if (it.file.type.startsWith('image/')) thumbs[p.id] = URL.createObjectURL(it.file);
       pages.push(p);
       upload(p, it.file);
@@ -111,7 +116,7 @@
     sort(); changed();
     if (!fresh) return;
     const id = batch, mine = () => pages.filter((p) => p.batch === id);
-    Loading.start({ pages: mine, label: (p) => STEPS[p.step] || 'Reading', done: () => {
+    Loading.start({ pages: mine, label: (p) => stepOf(p), done: () => {
       batch = null;
       const list = mine();
       const news = [...held, ...(list.length && list.every((p) => p.status === 'error') ? [list[0].error] : [])];
@@ -145,10 +150,12 @@
 
   async function fromSaved(p, file) {
     const sum = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-    const r = await fetch(`saved/${[...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16)}.json`);
-    if (!r.ok) return fail(p, 'The Patram vision model isn’t connected to this website yet, so it can only read the sample pages.');
+    const id = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+    const copies = await fetch('saved/copies.json').then((x) => x.json()).catch(() => ({}));   // the same photos, saved by another program
+    const r = await fetch(`saved/${copies[id] || id}.json`);
+    if (!r.ok) return fail(p, 'This website can only open the photos in our “photos-to-try” folder, and only as the exact files you download from it. Patram needs a GPU to read a new photo, and this free website doesn’t have one.');
     const got = await r.json();
-    for (const step of ['straightening', 'reading', 'writing revision notes', 'making flashcards', 'writing quiz']) { p.step = step; changed(p.id); await wait(500); }
+    for (const step of ['reading', 'writing quiz']) { p.step = step; changed(p.id); await wait(500); }
     take(p, got);
   }
 
@@ -232,7 +239,7 @@
         <header class="top"><div><h1>Your notes</h1><p class="sub">Photograph a page of class notes. The Patram vision model reads it, and you get revision notes, flashcards and a quiz.</p></div></header>
         <button class="drop" type="button" data-act="add"><span class="plus" aria-hidden="true"></span><strong>Add your first pages</strong><span>JPG, PNG, WebP or PDF. You can also drop or paste them.</span></button>
         <p class="after-drop">No notes to hand? <button class="text-btn" type="button" data-act="samples">Try three sample pages</button></p>
-        ${noticeHTML()}`;
+        ${guestsHTML()}${noticeHTML()}`;
       return;
     }
     if (show.startsWith('s:') && !subjects().includes(show.slice(2))) show = '';
@@ -246,7 +253,7 @@
         <div><h1>Your notes</h1><p class="sub">${plural(pages.length, 'note')} in ${plural(subjects().length, 'subject')}</p></div>
         <button class="btn bubble" type="button" data-act="add"${show.startsWith('s:') ? ` data-subject="${esc(show.slice(2))}"` : ''} data-key="add">Add pages</button>
       </header>
-      ${noticeHTML()}
+      ${guestsHTML()}${noticeHTML()}
       ${cards || qs.length ? `<div class="next">
         ${due || soon ? `<a class="go" href="${to('review')}" data-key="go-review"><span class="big">${due ? `${plural(due, 'card')} due today` : 'Nothing due today'}</span><span class="quiet">${due ? 'A quick look now keeps them in your head' : `${plural(soon.count, 'card')} ${soon.count === 1 ? 'comes' : 'come'} back ${Review.when(soon.due)}`}</span><span class="cta">${due ? 'Start today’s review' : 'See your review'}</span></a>` : ''}
         ${cards ? `<a class="go" href="${to('cards')}" data-key="go-cards"><span class="big">${left ? `${plural(left, 'card')} to learn` : 'Every card learnt'}</span><span class="meter" aria-hidden="true"><i style="width:${Math.round((1 - left / cards) * 100)}%"></i></span><span class="quiet">${cards - left} of ${cards} learnt</span><span class="cta">${left ? 'Study flashcards' : 'Go through them again'}</span></a>` : ''}
@@ -309,7 +316,7 @@
 
   function row(p, n, up, down) {
     const c = p.flashcards?.length || 0, q = p.quiz?.length || 0, open = menu === p.id;
-    const line = p.status === 'working' ? `<span class="busy">${esc(STEPS[p.step] || 'Reading')}</span>`
+    const line = p.status === 'working' ? `<span class="busy">${esc(stepOf(p))}</span>`
       : p.status === 'error' ? '<span class="bad-text">Not read</span>'
       : `${esc(p.subject)}, added ${new Date(p.added).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`;
     const item = (act, label, extra = '') => `<button type="button" data-act="${act}" data-id="${p.id}" data-key="${act}${extra.match(/data-\w+="(\w+)"/)?.[1] || ''}-${p.id}" ${extra}>${label}</button>`;
@@ -342,7 +349,7 @@
     if (!TABS[tab]) tab = 'notes';
     const count = { cards: p.flashcards?.length, quiz: p.quiz?.length };
     let body;
-    if (p.status === 'working') body = `<div class="waiting"><p class="busy">${esc(STEPS[p.step] || 'Reading')}</p><p class="quiet">A page usually takes under a minute. You can leave this screen; it keeps going.</p><span class="line"></span><span class="line"></span><span class="line short"></span></div>`;
+    if (p.status === 'working') body = `<div class="waiting"><p class="busy">${esc(stepOf(p))}</p><p class="quiet">A page usually takes under a minute. You can leave this screen; it keeps going.</p><span class="line"></span><span class="line"></span><span class="line short"></span></div>`;
     else if (p.status === 'error') body = `<div class="empty"><h2>This page wasn’t read</h2><p>${esc(p.error)}</p></div>`;
     else body = `<nav class="tabs" aria-label="This page">${Object.entries(TABS).map(([k, v]) => `<a href="#/page/${p.id}/${k}" data-key="tab-${k}"${k === tab ? ' aria-current="page"' : ''}>${v}${count[k] ? ` <span class="count">${count[k]}</span>` : ''}</a>`).join('')}</nav>
       <div class="pane">${stale(p)}${panes[tab](p, ref)}</div>`;
@@ -665,6 +672,7 @@
   const acts = {
     add: (b) => { addTo = b.dataset.subject || UNSORTED; input.click(); },
     samples: addSamples,
+    claim: () => { guests.forEach((p) => { p.owner = me; save(p); }); pages.push(...guests); guests = []; sort(); draw(false); tell('Added to your notes'); },
     flip: () => { session.open = !session.open; redraw(); },
     again: () => answerCard(false),
     got: () => answerCard(true),
@@ -758,7 +766,9 @@
   // ---- start ----
   const checked = health();
   (async () => {
-    pages = await Store.all();
+    const all = await Store.all();
+    pages = all.filter((p) => (p.owner || '') === me);
+    guests = me ? all.filter((p) => !p.owner) : [];
     sort();
     if (Store.failed) $('#saved').textContent = 'Can’t save in this browser';
     pages.filter((p) => p.status === 'working' && !p.job).forEach((p) => fail(p, 'The upload was interrupted. Add this page again.'));

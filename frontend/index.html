@@ -26,8 +26,14 @@
     <nav aria-label="Sections">
       <a class="link" href="#how">How it works</a>
       <a class="link" href="/app">Open the app</a>
+      <a class="link" id="home-signin" href="/app?signin" hidden>Sign in</a>
     </nav>
   </header>
+  <script src="config.js"></script>
+  <script>
+    // sign-in is optional, and shown only on the addresses Google allows
+    if (window.SNAPSTUDY?.googleClientId && SNAPSTUDY.signInSites.includes(location.origin)) document.getElementById('home-signin').hidden = false;
+  </script>
 
   <main id="main">
 
