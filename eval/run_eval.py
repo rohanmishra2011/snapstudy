@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import statistics as st
 import subprocess
@@ -322,6 +323,12 @@ def grounding(writer: dict, truth: dict) -> dict | None:
     return res
 
 
+def score_line(truth: str, answer: str) -> dict:
+    """IAM's correct text has a space on both sides of every comma and full stop. Put the same spaces in both texts."""
+    apart = lambda t: re.sub(r"([^\w\s])", r" \1 ", plain(t))
+    return score_page(apart(truth), apart(answer))
+
+
 def pct(x) -> str:
     return "n/a" if x is None else f"{100 * x:.1f}%"
 
@@ -420,11 +427,11 @@ def report(out: Path, results: Path) -> str:
     for s in SYSTEMS:
         got = load_all(out / "iam" / s)
         if got:
-            iam[s] = totals([score_page(g["truth"], g["text"]) for g in got.values()])
+            iam[s] = totals([score_line(g["truth"], g["text"]) for g in got.values()])
     if iam:
         md += [table(["Reader", "Lines", "CER", "WER"], [[SYSTEMS[s], a["pages"], pct(a["cer"]), pct(a["wer"])] for s, a in iam.items()]), "",
                "Lines spread evenly over the test split of https://huggingface.co/datasets/Teklia/IAM-line. IAM is neat English handwriting cut into single lines, so it is easier in "
-               "some ways than a tilted page of class notes, and it has no maths or diagrams. That is why our own pages are the main test. Our text clean-up makes these numbers not directly comparable with published ones.", ""]
+               "some ways than a tilted page of class notes, and it has no maths or diagrams. That is why our own pages are the main test. Punctuation is spaced the same way in both texts. Our text clean-up makes these numbers not directly comparable with published ones.", ""]
     else:
         md += ["Not run yet.", ""]
 

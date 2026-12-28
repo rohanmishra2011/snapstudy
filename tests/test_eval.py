@@ -41,6 +41,12 @@ def test_facts_must_match_exactly():
     assert found(["2^7 (128)"], "2^(128)") == [False]
 
 
+def test_iam_punctuation_spacing_does_not_count():
+    r = run_eval.score_line('" Bella Marie " ( Parlophone ) , a lively song .', '"Bella Marie" (Parlophone), a lively song.')
+    assert r["char_edits"] == r["word_edits"] == 0
+    assert run_eval.score_line("a lively song .", "a lovely song.")["word_edits"] == 1
+
+
 def test_abstaining():
     assert abstained("null") and abstained("The page does not show a teacher's name.")
     assert not abstained("Mrs Sharma")
