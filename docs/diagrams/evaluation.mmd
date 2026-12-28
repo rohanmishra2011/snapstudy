@@ -1,0 +1,13 @@
+flowchart TD
+    P["35 photos of real class notes"] --> PA["Patram 1.5"]
+    P --> TE["Tesseract, the baseline"]
+    P --> LA["Correct text, written from the photo only"]
+    PA --> CL["The same text clean-up for all three"]
+    TE --> CL
+    LA --> CL
+    CL --> M1["Characters and words wrong"]
+    CL --> M2["Key facts and diagram labels read exactly"]
+    PA --> M3["Seconds per page and cost"]
+    PA --> QW["Qwen3 4B writes the pack"]
+    QW --> M4["How many cards and answers the page supports"]
+    LA --> M4

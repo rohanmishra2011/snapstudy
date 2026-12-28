@@ -1,0 +1,7 @@
+flowchart TD
+    A["A flashcard or quiz answer from the writer"] --> B["How many of its main words are in the text Patram read?"]
+    B -->|less than 40%| X["Dropped. The student never sees it"]
+    B -->|40% to 70%| Y["Shown with a 'check this' warning"]
+    B -->|70% or more| C{"Do all its numbers and formulas match the text?"}
+    C -->|no| Y
+    C -->|yes| Z["Shown, with the line of the page it came from"]

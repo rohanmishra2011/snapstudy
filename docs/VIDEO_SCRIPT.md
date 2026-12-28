@@ -1,6 +1,6 @@
 # Video script (up to 3 minutes)
 
-Say it in your own words. About 300 words, so there is time to breathe. Record the screen from the live Colab link, not from the
+Say it in your own words. About 300 words, so there is time to breathe. Record the app from cell 8 of the notebook, not from the
 saved-readings website, so the judges see Patram really running. **Fill the gaps marked [ ] from `eval/results/results.md` after the
 final run. Leave out any line that still has a gap.**
 
@@ -16,6 +16,7 @@ final run. Leave out any line that still has a gap.**
 | 2:50 to 3:00 | Back to the notebook next to the finished flashcards. | "Your own notes, ready to revise. That's SnapStudy." |
 
 **Before you record**
-- Run cells 1 to 8 of the notebook and open the link once, so the first page isn't slow.
-- Use a page with a diagram, such as the CPU page. Keep a spare recording in case the link drops.
+- Run cells 1 to 8 of the notebook and add one page first, so the page you film isn't slow.
+- If the app doesn't open in cell 8, film cell 7 reading a page, then show the website. Say that the website shows saved results.
+- Use a page with a diagram, such as the CPU page. Keep a spare recording in case Colab stops.
 - Check that no names, faces, messages or tokens are on screen.

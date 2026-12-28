@@ -10,21 +10,43 @@ BharatGen, Track 4: *Built for Bharat*.
 
 ![The notes screen, with cards due today, cards to learn and quiz questions](docs/images/your-notes.png)
 
+## How judges can test it
+
+**On the website, in two minutes, with nothing to install**
+
+1. Download a photo from the [`photos-to-try`](photos-to-try/) folder. Open it and click **Download raw file**.
+2. Open the [app](https://snapstudy-self.vercel.app/app) and drop the photo on the page, or press **Add pages**. You don't need to sign in.
+3. Look at the notes, flashcards, quiz and lesson, and open **What Patram read** to compare the reading with the page.
+
+**Only these nine photos work on the website, and what you see is a saved result.** Patram really read these pages, on 21 December 2026, but the website
+shows that reading again instead of making a new one. It knows a photo by its exact file, so a screenshot or a resized copy won't match.
+
+**Why we couldn't open it to every photo:** Patram needs a GPU with about 16 GB of memory. The free website has no GPU, and
+[Google's rules for Colab](https://research.google.com/colaboratory/faq.html) don't allow running a website from it.
+
+**On your own photos, with Patram running live**
+
+1. Ask for access to [Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B) with your own Hugging Face account, and make a **Read** token. The model is
+   gated, so we can't share ours.
+2. Open [the notebook](colab/snapstudy_colab.ipynb) in Google Colab, choose a **T4 GPU**, and add the token under the key icon as `HF_TOKEN`.
+3. Run cells 1 to 8. Cell 7 reads one page from photo to flashcards, and cell 8 opens the app inside the notebook, where you can add any photo.
+
 ## Contents
 
-1. [What it is for](#what-it-is-for)
-2. [Results so far](#results-so-far)
-3. [Try it or check it yourself](#try-it-or-check-it-yourself)
-4. [How it works](#how-it-works)
-5. [What stops it making things up](#what-stops-it-making-things-up)
-6. [Everything the website does](#everything-the-website-does)
-7. [The models, and why these two](#the-models-and-why-these-two)
-8. [What it is built with](#what-it-is-built-with)
-9. [How we tested it](#how-we-tested-it)
-10. [The main decisions](#the-main-decisions)
-11. [Where it fails](#where-it-fails)
-12. [What is in this repository](#what-is-in-this-repository)
-13. [Status and next steps](#status-and-next-steps)
+1. [How judges can test it](#how-judges-can-test-it)
+2. [What it is for](#what-it-is-for)
+3. [Results so far](#results-so-far)
+4. [Try it or check it yourself](#try-it-or-check-it-yourself)
+5. [How it works](#how-it-works)
+6. [What stops it making things up](#what-stops-it-making-things-up)
+7. [Everything the website does](#everything-the-website-does)
+8. [The models, and why these two](#the-models-and-why-these-two)
+9. [What it is built with](#what-it-is-built-with)
+10. [How we tested it](#how-we-tested-it)
+11. [The main decisions](#the-main-decisions)
+12. [Where it fails](#where-it-fails)
+13. [What is in this repository](#what-is-in-this-repository)
+14. [Status and next steps](#status-and-next-steps)
 
 ## What it is for
 
@@ -67,14 +89,12 @@ model, from the photo alone. No person has checked it yet.
 
 | What you want | What to do | What you need |
 |---|---|---|
-| Look at the app | Open the [website](https://snapstudy-self.vercel.app) and choose **Try three sample pages** | A browser |
+| Look at the app | Open the [website](https://snapstudy-self.vercel.app) and choose **Try three sample pages**, or add a photo from [`photos-to-try`](photos-to-try/) | A browser |
 | Check our results | `python eval/run_eval.py --rescore` | Python 3 only, no GPU, nothing to install |
-| Run it live on your own page | Open [the notebook](colab/snapstudy_colab.ipynb) in Google Colab and run cells 1 to 8. It tests one page from photo to flashcards, then prints a temporary public link | A free T4 GPU and a Hugging Face token with access to Patram |
+| Run it live on your own page | Open [the notebook](colab/snapstudy_colab.ipynb) in Google Colab and run cells 1 to 8. It tests one page from photo to flashcards, then opens the app inside the notebook | A free T4 GPU and a Hugging Face token with access to Patram |
 | Run the whole evaluation again | Cells 9 to 11 of the notebook, or `python eval/run_eval.py` | A GPU with 16 GB |
 | Run the tests | `python -m pytest -q tests` | Python 3, Node |
 | Run the app on a laptop | The commands below | Python 3 |
-
-The hosted website has no GPU behind it. It can only show the first nine test pages, from saved results, and it says so on the page.
 
 <details>
 <summary><b>Commands for a laptop or a GPU machine</b></summary>
@@ -108,23 +128,7 @@ Then open http://localhost:8000.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Photo or PDF of class notes"] --> B["Straighten the page"]
-    B --> C["Patram 1.5 reads the page"]
-    C --> D{"Is there a drawing?"}
-    D -->|yes| E["Patram 1.5 reads the drawing again, on its own"]
-    D -->|no| F["The page as text"]
-    E --> F
-    F --> G["Qwen3 4B writes notes, flashcards, a quiz and diagrams"]
-    G --> H["Code checks every line against Patram's text"]
-    F -.->|the text to check against| H
-    H --> I["Study pack, saved in the student's browser"]
-    I --> J["Notes"]
-    I --> K["Flashcards and daily review"]
-    I --> L["Quiz"]
-    I --> M["Lesson"]
-```
+<img src="docs/diagrams/how-it-works.png" width="560" alt="A photo is straightened, read by Patram, written up by Qwen, checked by code, and becomes notes, flashcards, a quiz and a lesson">
 
 1. **Straighten.** The photo is turned so that its lines are level (up to 15 degrees) and made no larger than 2,000 pixels. This is ordinary
    image code and needs no GPU. A PDF is split into pages first.
@@ -141,15 +145,7 @@ The server does one page at a time, because there is one GPU. The website asks i
 A study app must not teach something that isn't in the notes. In our first test, Patram explained CIR as "Control Instruction Register". It is
 the *Current* Instruction Register, and the student had only written the letters. So nothing is trusted until it has been compared with the page.
 
-```mermaid
-flowchart TD
-    A["A flashcard or quiz answer from the writer"] --> B["How many of its main words are in the text Patram read?"]
-    B -->|less than 40%| X["Dropped. The student never sees it"]
-    B -->|40% to 70%| Y["Shown with a 'check this' warning"]
-    B -->|70% or more| C{"Do all its numbers and formulas match the text?"}
-    C -->|no| Y
-    C -->|yes| Z["Shown, with the line of the page it came from"]
-```
+<img src="docs/diagrams/checks.png" width="640" alt="A claim with under 40% of its words on the page is dropped, 40% to 70% gets a warning, and 70% or more is shown if its numbers and formulas match">
 
 The other checks, all in [`writer.py`](backend/snapstudy/writer.py), [`checks.py`](backend/snapstudy/checks.py) and
 [`guards.py`](backend/snapstudy/guards.py):
@@ -177,7 +173,7 @@ The pictures below show the app with its saved sample pages. The live site uses 
 
 **One note**
 
-<img src="docs/images/one-note.png" width="620" alt="A note called Inside the CPU: the photo on the left, clean revision notes on the right, and the student's CPU diagram drawn again below">
+<img src="docs/images/one-note.png" width="820" alt="A note called Inside the CPU: the photo on the left, clean revision notes on the right, and the student's CPU diagram drawn again below">
 
 - Your photo sits beside clean revision notes, with formulas typeset and your drawing done again as a tidy diagram.
 - **What Patram read** shows the plain reading, so you can always compare it with your page.
@@ -187,14 +183,34 @@ The pictures below show the app with its saved sample pages. The live site uses 
 - After you change your notes, **Make new ones** writes new flashcards and a new quiz from your corrected text. Cards that come out the same keep
   your progress. This needs the server, so it is not on the hosted website.
 
+<details>
+<summary><b>More pictures: what Patram read, and editing a note</b></summary>
+
+<img src="docs/images/what-patram-read.png" width="820" alt="The plain text Patram read, beside the photo, with a warning that the page has a diagram">
+
+<img src="docs/images/edit-notes.png" width="820" alt="Editing a note on the page, with buttons for bold, headings, lists and formulas">
+
+</details>
+
 **Studying**
 
-| | |
-|---|---|
-| <img src="docs/images/flashcard.png" alt="A flashcard with its answer and the line of the page it came from"> | **Flashcards.** Turn the card, then say "Again" or "Got it". A card you miss goes round again. Under each answer is the line of your page it came from. |
-| <img src="docs/images/daily-review.png" alt="Today's review with four cards left"> | **Today's review.** A card you know comes back after 1, 3, 7 and 16 days. A card you miss comes back the next day and starts again. |
-| <img src="docs/images/quiz.png" alt="A quiz question with a wrong and a right answer marked"> | **Quiz.** Each question has four options. You see the right answer and where it is in your notes, and you can try the ones you missed again. |
-| <img src="docs/images/lesson.png" alt="A lesson asking which term matches a meaning"> | **Learn.** A short lesson on one note: read a part, answer a quick check, carry on. Questions you miss come back at the end. Many of the checks are made by code from lines in your notes, with no model. |
+**Flashcards.** Turn the card, then say "Again" or "Got it". A card you miss goes round again. Under each answer is the line of your page it came
+from.
+
+<img src="docs/images/flashcard.png" width="720" alt="A flashcard showing its answer, the line of the page it came from, and the buttons Again and Got it">
+
+**Today's review.** A card you know comes back after 1, 3, 7 and 16 days. A card you miss comes back the next day and starts again.
+
+<img src="docs/images/daily-review.png" width="720" alt="Today's review, with a flashcard question and four cards left">
+
+**Quiz.** Each question has four options. You see the right answer and where it is in your notes, and you can try the ones you missed again.
+
+<img src="docs/images/quiz.png" width="720" alt="A quiz question with a wrong answer in red, the right answer in green, and the line from the page">
+
+**Learn.** A short lesson on one note: read a part, answer a quick check, carry on. Questions you miss come back at the end. Many of the checks are
+made by code from lines in your notes, with no model.
+
+<img src="docs/images/lesson.png" width="720" alt="A lesson asking which term means the data to use">
 
 **Keeping it tidy**
 
@@ -203,9 +219,16 @@ The pictures below show the app with its saved sample pages. The live site uses 
 - Keys 1 to 4 answer the quiz, and 1 and 2 answer flashcards.
 - It works on a phone, and it holds still if your device is set to reduce motion.
 
+**Signing in, if you want to**
+
+- You never have to sign in. Everything works without it.
+- **Sign in with Google** shows your name and keeps your notes apart from other people's on the same browser, for a shared computer.
+- It does not back up your notes or move them to another device, and it is not a lock. Someone using the same browser could still find them.
+- Google's script loads only after you press "Sign in". SnapStudy keeps your name and Google's ID number for you in the browser, and nothing else.
+
 **Privacy**
 
-- There are no accounts. Notes and progress are kept in the student's own browser.
+- Notes and progress are kept in the student's own browser, signed in or not.
 - The page goes to the machine that runs SnapStudy, where both models run. No outside AI service is called.
 
 ## The models, and why these two
@@ -229,21 +252,7 @@ because shrinking the vision encoder makes it crash. What this does to accuracy 
 
 ## What it is built with
 
-```mermaid
-flowchart TD
-    UI["Website and app<br/>HTML, CSS, plain JavaScript"]
-    DB[("Notes and progress<br/>in the browser")]
-    UI --- DB
-    UI -->|upload a page| API
-    UI -.->|sample pages only| SAVED["Hosted website, no GPU<br/>saved results of nine pages, Vercel"]
-    subgraph gpu["One machine, 16 GB GPU"]
-        API["Server<br/>Python, FastAPI"] --> PRE["Straightening<br/>OpenCV"]
-        PRE --> PAT["Patram 1.5<br/>transformers"]
-        PAT --> QW["Qwen3 4B<br/>Ollama"]
-        QW --> CHK["Checks<br/>plain Python"]
-    end
-    CHK -->|study pack| UI
-```
+<img src="docs/diagrams/stack.png" width="640" alt="The website talks to one GPU machine that runs the server, straightening, Patram, Qwen and the checks. The hosted site uses saved results">
 
 | Part | What we used |
 |---|---|
@@ -251,27 +260,13 @@ flowchart TD
 | Server | FastAPI with one queue. `POST /api/jobs` sends pages, `GET /api/jobs/<id>` follows them, `POST /api/remake` makes new cards from corrected notes, and `GET /api/health` says if Patram is ready |
 | Images and PDFs | OpenCV, Pillow and PyMuPDF |
 | Models | PyTorch, transformers, accelerate and bitsandbytes for Patram. Ollama for Qwen |
-| Live demo | Google Colab's free T4, with a temporary public link from cloudflared |
+| Live run | Google Colab's free T4. The app opens inside the notebook |
 | Hosted website | Vercel, serving the `frontend` folder |
 | Testing | pytest and Node for the code, Tesseract as the baseline, IAM as the public benchmark |
 
 ## How we tested it
 
-```mermaid
-flowchart TD
-    P["35 photos of real class notes"] --> PA["Patram 1.5"]
-    P --> TE["Tesseract, the baseline"]
-    P --> LA["Correct text, written from the photo only"]
-    PA --> CL["The same text clean-up for all three"]
-    TE --> CL
-    LA --> CL
-    CL --> M1["Characters and words wrong"]
-    CL --> M2["Key facts and diagram labels read exactly"]
-    PA --> M3["Seconds per page and cost"]
-    PA --> QW["Qwen3 4B writes the pack"]
-    QW --> M4["How many cards and answers the page supports"]
-    LA --> M4
-```
+![35 photos go to Patram and to Tesseract. Both are cleaned up the same way and compared with the correct text](docs/diagrams/evaluation.png)
 
 - **The pages.** 35 photos of one student's own notes in Computer Science, Physics, Maths, History, Geography and English. They were
   photographed on a phone and not cleaned up. Pages 1 to 9 were used while we built the app. Pages 10 to 35 are new.
@@ -298,7 +293,7 @@ flowchart TD
 | 28 Dec | Error rates on the same 9 readings, against Tesseract | In the [results](#results-so-far) above |
 | 28 Dec | Are the saved flashcards and answers supported? | 61 of 70 flashcards and 28 of 30 quiz answers |
 | 28 Dec | Tesseract on all 35 pages | 65.2% of characters wrong |
-| Every change | 29 automatic tests for scoring, checks, review dates and resuming | All pass |
+| Every change | 31 automatic tests for scoring, checks, review dates, sign-in, the photos to try and resuming | All pass |
 | 28 Dec | The website in a hidden browser, on desktop and phone sizes | No page errors |
 | | Patram on all 35 pages, a live study pack, 8-bit, IAM | not run yet |
 
@@ -315,7 +310,7 @@ confirmed them. The full log, page by page, is in [`development/EVAL_LOG.md`](de
 | Straighten the photo | The most tilted page came back with its lines in the wrong order |
 | Check with code, not with another model | A code check gives the same answer every time and can't invent anything |
 | Show doubtful lines with a warning | Hiding them would lose real notes. Showing them plainly would teach mistakes |
-| Keep notes in the browser, with no accounts | Students' notes are private, and there is no password to look after |
+| Keep notes in the browser, and make sign-in optional | Students' notes are private, and anyone can try the app straight away |
 | Show only real results on the hosted website | There is no GPU behind it, so it refuses any page it hasn't really read |
 
 Each one, with the others and what they cost us, is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
@@ -335,11 +330,12 @@ Each one, with the others and what they cost us, is in [`docs/DECISIONS.md`](doc
 | Folder | What it holds |
 |---|---|
 | [`backend/snapstudy/`](backend/snapstudy/) | The server: straightening, Patram, the writer and the checks |
+| [`photos-to-try/`](photos-to-try/) | Nine photos that work on the website |
 | [`frontend/`](frontend/) | The website and the app |
 | [`colab/`](colab/) | The notebook that runs everything on a free T4 |
 | [`eval/`](eval/) | The evaluation script, new photos, correct text, raw outputs and results |
 | [`development/`](development/) | The first reading test and the testing log |
-| [`docs/`](docs/) | The write-up, the decisions, the video script and the pictures |
+| [`docs/`](docs/) | The write-up, the decisions, the video script, the pictures and the source of each diagram |
 | [`tests/`](tests/) | The automatic tests |
 
 All test photos are the owner's own notes, with no location data in them.

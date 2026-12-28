@@ -71,13 +71,15 @@ comes from Patram's description of a drawing, it says so. One card with names th
 
 ## The website
 
-**22. No accounts.** Notes stay in the browser (IndexedDB). There is nothing to sign up for and no password to protect. The catch is that notes don't
-move between devices.
+**22. Notes stay in the browser, and sign-in is optional.** Notes are kept on the student's device (IndexedDB), so there is no store of student notes to
+protect. Anyone can use the app without signing in. Signing in with Google only shows a name and keeps two people's notes apart on one computer. We
+read Google's answer in the browser and don't check it on a server, because nothing is unlocked by it. The catch is that notes don't move between devices.
 
 **23. No framework.** The site is plain HTML, CSS and JavaScript with no build step, so it can be served by the same small server or by any web host.
 
-**24. An honest hosted site.** There is no GPU behind the public website. It recognises the nine sample pages by their exact file and shows the packs that
-were really made for them. It refuses anything else, and it says why.
+**24. An honest hosted site.** There is no GPU behind the public website. It recognises nine photos by their exact file and shows the packs that
+were really made for them. It refuses anything else, and it says why. We looked at running it from free Colab, but Google's rules don't allow a website
+to be hosted there.
 
 **25. Let students fix mistakes.** The notes can be edited on the page, and new cards made from them. Cards that come out the same keep their progress,
 so fixing one word doesn't undo a week of revision.

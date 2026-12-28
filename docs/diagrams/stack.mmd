@@ -1,0 +1,11 @@
+flowchart TD
+    UI["Website and app<br/>HTML, CSS, plain JavaScript"]
+    DB[("Notes and progress<br/>in the browser")]
+    UI --- DB
+    UI -->|upload a page| API
+    UI -.->|sample pages only| SAVED["Hosted website, no GPU<br/>saved results of nine pages, Vercel"]
+        API["Server, on one GPU machine<br/>Python, FastAPI"] --> PRE["Straightening<br/>OpenCV"]
+        PRE --> PAT["Patram 1.5<br/>transformers"]
+        PAT --> QW["Qwen3 4B<br/>Ollama"]
+        QW --> CHK["Checks<br/>plain Python"]
+    CHK -->|study pack| UI

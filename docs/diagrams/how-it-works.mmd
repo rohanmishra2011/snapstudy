@@ -1,0 +1,15 @@
+flowchart TD
+    A["Photo or PDF of class notes"] --> B["Straighten the page"]
+    B --> C["Patram 1.5 reads the page"]
+    C --> D{"Is there a drawing?"}
+    D -->|yes| E["Patram 1.5 reads the drawing again, on its own"]
+    D -->|no| F["The page as text"]
+    E --> F
+    F --> G["Qwen3 4B writes notes, flashcards, a quiz and diagrams"]
+    G --> H["Code checks every line against Patram's text"]
+    F -.->|the text to check against| H
+    H --> I["Study pack, saved in the student's browser"]
+    I --> J["Notes"]
+    I --> K["Flashcards and daily review"]
+    I --> L["Quiz"]
+    I --> M["Lesson"]
