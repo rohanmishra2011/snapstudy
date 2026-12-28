@@ -1,0 +1,137 @@
+{
+ "page": "25_geography_population_policy",
+ "seconds": 16.39,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Pro-natalist Policies and Population Trends\n\n### Key Policies\n- **Paternity and maternity leave rights**\n- **Better childcare provisions**\n- **Increased child benefits**\n- **Free pre-schools**\n- **Tax allowances for larger families**\n\n### Policy Timeline and Impact\n- **1979 to 2015**\n- **Promoted contraception**\n- **Placed lines on having two children**\n- **Provided better jobs for one children families**\n- **Birth rate fell**\n- **Population growth slowed**\n- **Ageing population**\n- **30 million more young men than women**\n- **Less freedom for families**\n\n### Population Data\n- **170,000 x 1000** = $1,000,000\n- **2005 (1.26)**\n- **2013 (1.45)**\n- **2024 (1.15)**\n\n### Also in your notes\n- 1979 to 2015, although it was relaxed in 1999\n- it worked but caused long term problems",
+ "notes_report": {
+  "kept": 18,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 17,
+  "dropped": 0,
+  "added_back": 2
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "The birth rate fell and population growth slowed",
+   "front": "What happened to the birth rate and population growth during the pro-natalist period?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "There is an ageing population and 30 million more young men than women",
+   "front": "What long-term demographic issues resulted from the pro-natalist policies?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Tax allowances for larger families",
+   "front": "What financial support was introduced to encourage larger families?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Free pre-schools",
+   "front": "What education provision was introduced to support families?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "170,000 x 1000 = $1,000,000",
+   "front": "What is the result of multiplying 170,000 by 1000?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "2005 (1.26) 2013 (1.45) 2024 (1.15)",
+   "front": "What were the total fertility rates in 2005, 2013, and 2024?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Paternity and maternity leave rights",
+   "front": "What employment rights were improved to support families?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Better childcare provisions",
+   "front": "What childcare improvements were made to support families?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "When was the pro-natalist policy in place?",
+   "options": [
+    "2005 to 2015",
+    "1979 to 2015",
+    "1999 to 2015",
+    "1980 to 2015"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What was the birth rate in 2024?",
+   "options": [
+    "1.15",
+    "1.45",
+    "1.30",
+    "1.26"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What imbalance exists in the population?",
+   "options": [
+    "20 million more men than women",
+    "40 million more young men than women",
+    "15 million more women than men",
+    "30 million more young men than women"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:11 UTC"
+}

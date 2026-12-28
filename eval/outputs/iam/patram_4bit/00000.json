@@ -1,0 +1,13 @@
+{
+ "page": "00000",
+ "text": "assuredness \"Bella Bella Marie\" (Parlophone), a lively song that changes tempo mid-way.",
+ "truth": "assuredness \" Bella Bella Marie \" ( Parlophone ) , a lively song that changes tempo mid-way .",
+ "seconds": 3.44,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:44 UTC"
+}

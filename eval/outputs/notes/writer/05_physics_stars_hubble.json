@@ -1,0 +1,198 @@
+{
+ "page": "05_physics_stars_hubble",
+ "seconds": 17.9,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Stellar Life Cycles and Hubble's Constant\n\n### Star Formation and Evolution\n- **Nebula**\n- **Stablestar**\n- **Red supergiant** {{check}}\n- **Red giant**\n\n### End States of Stars\n- **Supernova**\n- **Planetary nebula**\n- **White dwarf**\n\n### Hubble's Constant and Cosmic Expansion\n- **Hubble's constant**: $H_0 \\ (s^{-1}) = \\frac{U \\ (m/s)}{d \\ (m)}$\n- **Hubble's constant value**: $H_0 = 2.2 \\times 10^{-18} \\ s^{-1}$\n- **Distance**: 20 light years away\n- **1 light year** = $9.5 \\times 10^{15} \\ m$\n- $2.2 \\times 10^{-18} = \\frac{U}{9.5 \\times 10^{15} \\ s}$\n- $2.2 \\times 10^{-18} \\times 9.5 \\times 10^{15} \\ s = 0.0209$\n- $\\approx 0.021 \\ m/s$\n\n### Also in your notes\n- High mass star\n- Low - mass star",
+ "notes_report": {
+  "kept": 13,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 7,
+  "dropped": 0,
+  "added_back": 2
+ },
+ "drawings": [
+  {
+   "title": "High mass star",
+   "groups": [],
+   "arrows": [
+    {
+     "from": "Nebula",
+     "to": "protostar",
+     "label": ""
+    },
+    {
+     "from": "protostar",
+     "to": "stablestar",
+     "label": ""
+    },
+    {
+     "from": "stablestar",
+     "to": "redsupergiant",
+     "label": ""
+    },
+    {
+     "from": "redsupergiant",
+     "to": "supernova",
+     "label": ""
+    },
+    {
+     "from": "supernova",
+     "to": "neutron star (black hole)",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "Low - mass star",
+   "groups": [],
+   "arrows": [
+    {
+     "from": "Nebula",
+     "to": "protostar",
+     "label": ""
+    },
+    {
+     "from": "protostar",
+     "to": "stablestar",
+     "label": ""
+    },
+    {
+     "from": "stablestar",
+     "to": "red giant",
+     "label": ""
+    },
+    {
+     "from": "red giant",
+     "to": "planetary nebula",
+     "label": ""
+    },
+    {
+     "from": "planetary nebula",
+     "to": "white dwarf",
+     "label": ""
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "back": "$H_0 = 2.2 \\times 10^{-18} \\ s^{-1}$",
+   "front": "What is the value of Hubble's constant $H_0$ in $s^{-1}$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$1 \\text{ light year} = 9.5 \\times 10^{15} \\text{ m}$",
+   "front": "What is the length of 1 light year in meters?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$2.2 \\times 10^{-18} \\times 9.5 \\times 10^{15} = 0.0209$",
+   "front": "What is the result of $2.2 \\times 10^{-18} \\times 9.5 \\times 10^{15}$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "check"
+   }
+  },
+  {
+   "back": "$\\approx 0.021 \\text{ m/s}$",
+   "front": "What is the approximate speed in m/s derived from Hubble's constant?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "High mass star: Nebula → protostar → stable star → red supergiant → supernova → neutron star (black hole)",
+   "front": "What is the life sequence of a high mass star?",
+   "grounding": {
+    "score": 0.93,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Low mass star: Nebula → protostar → stable star → red giant → planetary nebula → white dwarf",
+   "front": "What is the life sequence of a low mass star?",
+   "grounding": {
+    "score": 0.92,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 1,
+  "dropped": 1
+ },
+ "quiz": [
+  {
+   "question": "What is Hubble's constant in s^{-1} according to the notes?",
+   "options": [
+    "Hubble's constant is 3.0e-18 s^{-1",
+    "Hubble's constant is 2.2e-18 s^{-1}",
+    "Hubble's constant is 2.5e-18 s^{-1}",
+    "Hubble's constant is 1.0e-18 s^{-1"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What is the value of 1 light year in meters?",
+   "options": [
+    "1 light year equals 9.5e15 m",
+    "1 light year equals 9.5e16 m",
+    "1 light year equals 9.5e17 m",
+    "1 light year equals 9.5e14 m"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.5,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What is Hubble's constant in s^{-1} as given in the notes?",
+   "options": [
+    "Hubble's constant is 2.2e-18 s^{-1}",
+    "Hubble's constant is 2.0e-18 s^{-1}",
+    "Hubble's constant is 1.5e-18 s^{-1",
+    "Hubble's constant is 3.0e-18 s^{-1}"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "question": "How far is the object mentioned in the notes?",
+   "options": [
+    "10 light years away",
+    "20 light years away",
+    "30 light years away",
+    "15 light years away"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 1,
+  "check": 3,
+  "dropped": 0
+ },
+ "when": "2026-12-28 07:50 UTC"
+}

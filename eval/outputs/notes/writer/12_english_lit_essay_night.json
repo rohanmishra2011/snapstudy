@@ -1,0 +1,115 @@
+{
+ "page": "12_english_lit_essay_night",
+ "seconds": 10.79,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## The Impact and Personification of Nighttime Stories\n\n### The Ephemeral Nature of Stories\n- The repetition shows this is the repetitive part of their life that they can not fix.\n- The stories have an **ephemeral impact** that captures the minds of the audience in the night.\n- This ephemeral impact places a limit on the power and impact of the stories.\n- The stories only provide **temperate relief** from the struggles of people's daily life.\n\n### The Impact of Stories on People\n- Despite being ephemeral, the stories provide **hope** to the people.\n- The stories impact is shown to ease the grueling work of tasks throughout the day.\n- The stories offer a sense of hope that will always return in the night.\n\n### Personification of Stories\n- **Personification** is used to show the stories as bats.\n- The stories are described as \"hung themselves upside down\".\n- The stories are shown as **nocturnal elements**.\n- The stories are described as animals that are alive and nocturnal.\n- This gives a sense of certainty that the stories are living creatures.\n- This helps cement the role the stories play in people's lives.\n- The stories seem like living creatures that will soar through the air again in the night.",
+ "notes_report": {
+  "kept": 14,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "The repetition shows this is the repetitive part of their life that they can not fix.",
+   "front": "What does the repetition in the text indicate about the people's daily life?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories provide temperate relief from the struggles of people's daily life.",
+   "front": "How do the stories help people during their daily struggles?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories impact is shown to provide hope to the people.",
+   "front": "What does the impact of the stories provide to the people?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Personification is used to show the stories as bats that hung themselves upside down.",
+   "front": "How is personification used to describe the stories in the text?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Describing stories as animals that are alive and nocturnal gives a sense of certainty.",
+   "front": "What effect does describing stories as living, nocturnal animals have?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories will always return in the night, showing a sense of hope.",
+   "front": "What does the return of the stories in the night signify?",
+   "grounding": {
+    "score": 0.86,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories offer hope to ease the grueling work of daily tasks.",
+   "front": "How do the stories help people during their grueling daily tasks?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 7,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What do the stories provide to the people?",
+   "options": [
+    "The stories provide escape to the people",
+    "The stories provide hope to the people",
+    "The stories provide entertainment to the people",
+    "The stories provide comfort to the people"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How are the stories personified?",
+   "options": [
+    "The stories are personified as bats",
+    "The stories are personified as cats",
+    "The stories are personified as birds",
+    "The stories are personified as dogs"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 1,
+  "check": 1,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:08 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "01_cs_compression_adc_unicode",
+ "text": "DATE __/__/__\n\n2a) $640 \\times 512 \\times 1$\n$= 327680 \\text{ bytes}$\n$\\frac{327680}{1024} = 320 \\text{ KiB}$\n\n$\\begin{cases} 8 \\text{ bits} = 256 \\text{ colours} \\\\ 8 \\text{ bits} = 1 \\text{ byte} \\end{cases}$\n\nb) Lossless compression algorithms should be used, specifically the run-length encoding (RLE) algorithm must be used. It will group together the large areas of one colour as identical elements and represent them as a single value with a count and hence this reduces the filesize of the loop.\n\n3a) using a fixed number of bits, the amplitude of the sound at SET time intervals known as the sample resolution and these measurements are known as sound samples. These samples can be converted into digital binary code and stored in secondary storage in the computer.\n\nb) The app uses Unicode instead of ASCII because Unicode uses 16 bits to represent every character or symbol and hence there is a minimum of $2^{16}$ possible symbols or characters that Unicode can represent. ASCII uses only 7 bits to represent each character or symbol and hence there are only",
+ "seconds": 42.05,
+ "tokens": 264,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.1,
+ "read_total_seconds": 42.43,
+ "angle": 2.0,
+ "abstain": "The image does not include the name of the teacher. The page only shows a \"DATE\" field at the top left, which is left blank, and there is no signature, name, or other identifying mark from a teacher anywhere on the visible page.",
+ "abstain_seconds": 10.74,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.3,
+ "when": "2026-12-28 07:54 UTC"
+}

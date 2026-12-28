@@ -1,0 +1,21 @@
+{
+ "page": "13_english_lit_essay_identity",
+ "text": "Finally, Lochhead Striking conveys the importance of the stories to the people as we see that finally, Lochhead also portrays the stories impact on herself. The repetition of the storyteller here the people's work did not define the storyteller's identity unlike the others. Her It did not matter whether her soup was tasty or dishwater tasting. It did not matter whether she was unready or spotless. It shows the ability of the stories to allow this powerful impact of the stories to allow this storyteller to find her place in the community and hence it shows the stories role in cultivating the identity of the storyteller. This is further cemented using the simile describing how the storyteller telling stories was \"like spinning, gathering air to the single strongest thread\". The simile shows the storytellers skill in manifesting the reciting the stories and the sibiline of \"single strongest\" shows how emphasises on how the stories allowed the storyteller to give back to her community by making the community one \"single\" and united force which is \"strongest\" when they are stronger. It describes the storytelling as a magical skill which shows how the stories impacted the storytellers like herself and allowed her to find her purpose in her community. It shows the greater impact of the stories to provide identities to people.",
+ "seconds": 20.73,
+ "tokens": 270,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.1,
+ "read_total_seconds": 21.08,
+ "angle": -4.0,
+ "abstain": "The image does not include the name of the teacher. The page only shows a handwritten essay on lined paper with a yellow border, and the only printed text visible is the word \"DATE\" at the top right, which is left blank. There is no signature, name, or other identifying information for a teacher anywhere on the page.",
+ "abstain_seconds": 7.8,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 09:28 UTC"
+}

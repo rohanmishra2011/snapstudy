@@ -241,7 +241,7 @@ def import_earlier(out: Path):
     for f in sorted((ROOT / "frontend" / "saved").glob("*.json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         dest = out / "notes" / "writer_saved_site" / f"{Path(p.get('name', '')).stem}.json"
-        if "flashcards" in p and not dest.exists():
+        if "flashcards" in p and (PAGE_DIRS[0] / p["name"]).exists() and not dest.exists():  # only the first nine pages
             save(dest, {"page": dest.stem, "from": f"frontend/saved/{f.name}", **{k: p[k] for k in ("notes", "notes_report", "flashcards", "flashcard_report", "quiz", "quiz_report")}})
     if not RUN1.exists():
         return
@@ -407,7 +407,22 @@ def report(out: Path, results: Path) -> str:
             a = totals(sub)
             rows.append([SYSTEMS[s], a["pages"], pct(a["cer"]), pct(a["wer"]), pct(a["facts_found"]), f"{st.mean([r['seconds'] for r in sub]):.1f} s" if sub else "n/a",
                          f"{max(notes[s]['outputs'][n].get('peak_gpu_gb', 0) for n in same) if same else 0} GB", ", ".join(sorted({notes[s]['outputs'][n].get('gpu', '?') for n in same}))])
-        md += [table(["Patram's decoder", "Same pages", "CER", "WER", "Key facts", "Mean time", "Peak GPU memory", "GPU"], rows), ""]
+        head = ["Patram's decoder", "Same pages", "CER", "WER", "Key facts", "Mean time", "Peak GPU memory", "GPU"]
+        md += [table(head, rows), ""]
+        rate = lambda r: r["char_edits"] / r["chars"]
+        byp = {s: {r["page"]: r for r in notes[s]["rows"] if r["page"] in same} for s in quants}
+        md += ["The middle page (median CER): " + ", ".join(f"{pct(st.median([rate(r) for r in byp[s].values()]))} for {SYSTEMS[s].split(', ')[-1]}" for s in quants) + ".", ""]
+        stuck = {n: [s for s in quants if notes[s]["outputs"][n].get("tokens", 0) >= 2048] for n in sorted(same)}
+        stuck = {n: s for n, s in stuck.items() if s}
+        if stuck:
+            md += ["**Pages where Patram got stuck repeating itself** and ran to the limit of 2,048 tokens: "
+                   + "; ".join(f"{n} ({' and '.join(SYSTEMS[s].split(', ')[-1] for s in v)})" for n, v in stuck.items()) + ". One such page can move the whole average. Without them:", ""]
+            rows = []
+            for s in quants:
+                sub = [r for n, r in byp[s].items() if n not in stuck]
+                a = totals(sub)
+                rows.append([SYSTEMS[s], a["pages"], pct(a["cer"]), pct(a["wer"]), pct(a["facts_found"]), f"{st.mean([r['seconds'] for r in sub]):.1f} s"])
+            md += [table(head[:6], rows), ""]
     else:
         md += ["Not run yet. It needs the same pages read twice, in 4-bit and in 8-bit (or full 16-bit on a GPU with 20 GB or more).", ""]
 
@@ -442,6 +457,10 @@ def report(out: Path, results: Path) -> str:
     md += ["## 5. Does Patram admit when something isn't on the page?", ""]
     rows = [[SYSTEMS[s], len(v), f"{sum(v)} of {len(v)}"] for s in SYSTEMS if s in notes and (v := [r["abstained"] for r in notes[s]["rows"] if "abstained" in r])]
     md += [table(["Reader", "Pages", "Said it isn't there"], rows) if rows else "Not run yet.", "", f"Question on every page: \"{ABSTAIN}\" No page has the answer. Marked by looking for words such as null, none or not; read the saved answers to check.", ""]
+    gave = [f"{n} ({', '.join(SYSTEMS[s].split(', ')[-1] for s in SYSTEMS if s in notes and any(r['page'] == n and r.get('abstained') is False for r in notes[s]['rows']))})"
+            for n in names if any(r["page"] == n and r.get("abstained") is False for s in notes for r in notes[s]["rows"])]
+    if gave:
+        md += ["**Pages where it gave a name anyway:** " + "; ".join(gave) + ".", ""]
 
     md += ["## 6. Public benchmark: IAM handwritten lines", ""]
     iam = {}

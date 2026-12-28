@@ -1,0 +1,21 @@
+{
+ "page": "04_maths_factor_theorem",
+ "text": "DATE __________\n\n# Chapter 3 ~ Mathematics\n\nFactor theorem :-\n- If for a polynomial, $P(x)$, $P(c) = 0$, $xc - c$ is a factor of $P(x)$\n- If for a polynomial, $P(x)$, $P(\\frac{a}{b}) = 0$, $ax - b$ is a factor of $P(x)$\n\nExercice 3.3\n\n(Q1)\n$x+1$ is a factor of $xc^3 - 3xc - 2$ ?\n$x = -1$\n$(-1)^3 - 3(-1) - 2$\n$-1 + 3 - 2 = -3 + 3 = 0$ ✓\n\n(Q4)\na)\n$x^2 + 3x - 10 = 0$\n$x^2 + 2x - 5x - 10 = 0$\n$x(x+2) - 5(x+2) = 0$\n$(x-5)(x+2) = 0$\n$x = 5, xc = -2$\n$(a = -6, b = 1)$\n\n$$\n\\begin{aligned}\n8 + 4a - 2b + 30 &= 0 & 125 + 25a + 5b + 30 &= 0 \\\\\n4a - 2b + 22 &= 0 & 25a + 5b + 155 &= 0 \\\\\n4a - 2b &= -22 & 5a + b &= -31 \\\\\n2a - b &= -11\n\\end{aligned}\n$$\n\n$7a = -42$\n$a = -6$\n\n$-12 - b = -11, b = 1$\n$2(-6) - b = -11$",
+ "seconds": 52.85,
+ "tokens": 389,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.08,
+ "read_total_seconds": 53.17,
+ "angle": 1.5,
+ "abstain": "The page does not show the name of the teacher. The only identifying mark at the top is a blank \"DATE\" line, and the rest of the page consists solely of the handwritten mathematics (the \"Chapter 3 – Mathematics\" heading, the factor theorem notes, and the worked-out exercises Q1 and Q4). No signature, name, or other teacher identifier appears anywhere on the page.",
+ "abstain_seconds": 13.6,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.3,
+ "when": "2026-12-28 07:59 UTC"
+}

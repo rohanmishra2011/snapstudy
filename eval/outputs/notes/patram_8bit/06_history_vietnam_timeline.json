@@ -1,0 +1,21 @@
+{
+ "page": "06_history_vietnam_timeline",
+ "text": "DATE __/__/____\n\n1945 anti-Japanese resistance movement\n1954 → French leave again\n1954 → peace conference\n1955 → Ngo Diem Diem\n1962 → Kennedy helping alot\n1963 November → Diem overthrown\nAugust 1964 → Tonkin Gulf Resolution\nFebruary 1965 → Operation Rolling Thunder\nMarch 8th 1965 → 3500 combat troops ashore at Da Nang\n1965 → La Drenq Valley\n1965 → 1972 → US bombing\n1967 → Draft introduced\nearly 1968 → Tet Offensive\nFirst half of 1968 → 100 protests, 40,000 students\nNovember 1969 → 700,000 protesters in DC.\nMarch 16th 1968 → The My Lai Massacre\nNovember 1968 → Richard Nixon\n1969 - 1973, Nixon + NSA working to end war\nJan 1973 → peace agreement in Paris",
+ "seconds": 28.08,
+ "tokens": 208,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 28.3,
+ "angle": 0.0,
+ "abstain": "The page doesn't show a teacher's name. The only header on the sheet is the \"DATE\" line at the top, and the rest of the page is just a list of handwritten historical events (from 1945 through 1973) with no signature, name, or other identifying mark. So there's no way to tell from this image who wrote it.",
+ "abstain_seconds": 12.48,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.3,
+ "when": "2026-12-28 08:01 UTC"
+}

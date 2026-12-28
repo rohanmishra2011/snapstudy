@@ -1,0 +1,151 @@
+{
+ "page": "19_english_lit_essay_plan",
+ "seconds": 13.63,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## AO Breakdown in English Literature\n\n### Assessment Objectives\n- **AO1** → Knowledge of the text\n- **AO2** → Understanding of the deeper meaning\n- **AO-3** → You explain how the writer does it\n- **AO4** → Personal response\n\n### Introduction Structure\n- **Paragraph 1** → One topic\n- **Paragraph 2** → One topic\n- **Paragraph 3** → One topic\n- **Conclusion**\n\n### Introduction Template\n- ~~Introduction~~\n- ~~At this point in the [play/story], [what has happened].~~\n- ~~The [Writer] makes the moment so~~\n\n### Topic Sentence Format\n- **[Writer]** makes the moment so **[key word]** by showing **[your idea]**\n\n### Section Breakdown\n- **Context**\n- **Thesis statement**\n- **Literary Techniques**",
+ "notes_report": {
+  "kept": 15,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 4,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "One topic",
+   "front": "What does the first paragraph of the introduction focus on?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "One topic",
+   "front": "What does the second paragraph of the introduction focus on?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "One topic",
+   "front": "What does the third paragraph of the introduction focus on?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The Writer makes the moment so [key word] by showing [your idea]",
+   "front": "What is the structure of a topic sentence in the introduction?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "AO1 → Knowledge of the text",
+   "front": "What does AO1 refer to in English Literature?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "AO2 → Understanding of the deeper meaning",
+   "front": "What does AO2 refer to in English Literature?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "AO3 → You explain how the writer does it",
+   "front": "What does AO3 refer to in English Literature?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "AO4 → Personal response",
+   "front": "What does AO4 refer to in English Literature?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What does the writer do to make the moment vivid?",
+   "options": [
+    "The writer makes the moment so vivid by showing detail",
+    "The writer makes the moment so clear by showing emotion",
+    "The writer makes the moment so deep by showing theme",
+    "The writer makes the moment so strong by showing action"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What does a topic sentence do?",
+   "options": [
+    "Topic sentence shows the writer's personal opinion",
+    "Topic sentence shows the writer's key idea",
+    "Topic sentence shows the writer's main argument",
+    "Topic sentence shows the writer's key technique"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 0.83,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How is the introduction structured?",
+   "options": [
+    "Introduction has three parts: context, thesis, techniques",
+    "Introduction has three parts: plot, theme, setting",
+    "Introduction has three parts: background, purpose, form",
+    "Introduction has three parts: character, mood, style"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.71,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does paragraph 1 cover?",
+   "options": [
+    "Paragraph 1 covers one topic",
+    "Paragraph 1 covers the whole story",
+    "Paragraph 1 covers two topics",
+    "Paragraph 1 covers the ending"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 1,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:10 UTC"
+}

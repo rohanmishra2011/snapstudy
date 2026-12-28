@@ -1,0 +1,121 @@
+{
+ "page": "14_english_lit_essay_conclusion",
+ "seconds": 8.05,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Impact of Stories in \"Storyteller\"\n\n### Community and Togetherness\n- **togetherness** is seen in the poem, showing how stories bring people together in the community\n\n### Nocturnal Element of Stories\n- **nocturnal element** of stories brings hope to workers during their daily work and eases their minds\n\n### Manifestation of Identity\n- **stories** manifest and cultivate identities, including that of the storyteller\n\n### Sense of Purpose\n- **stories** give people a sense of purpose in their community\n\n### Strongest Impact\n- **stories** are the sole strongest impact of the stories in the poem",
+ "notes_report": {
+  "kept": 5,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "the sense of togetherness seen in the poem",
+   "front": "What does the poem 'Storyteller' show about the community through stories?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "the nocturnal element of the stories brings hope to workers",
+   "front": "How do the nocturnal stories affect workers during their daily work?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "stories ease workers' minds",
+   "front": "What effect do stories have on workers' mental state?",
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "stories manifest and cultivate identities",
+   "front": "How do stories help form identities in the community?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "the storyteller gains a sense of purpose",
+   "front": "What does the storyteller gain from the stories in the poem?",
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "the ability of stories to give people a sense of purpose is the strongest impact",
+   "front": "What is the most significant impact of stories in 'Storyteller'?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 6,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What does the poem show stories provide to the community?",
+   "options": [
+    "stories give people a sense of purpose",
+    "stories bring financial growth",
+    "stories increase worker productivity",
+    "stories create new languages"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How do nocturnal stories affect workers?",
+   "options": [
+    "nocturnal stories improve worker health",
+    "nocturnal stories reduce work hours",
+    "nocturnal stories bring hope to workers",
+    "nocturnal stories cause worker fear"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the poem show about stories and identity?",
+   "options": [
+    "stories create artificial identities",
+    "stories replace real connections",
+    "stories erase personal history",
+    "stories cultivate identities of storyteller and people"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:08 UTC"
+}

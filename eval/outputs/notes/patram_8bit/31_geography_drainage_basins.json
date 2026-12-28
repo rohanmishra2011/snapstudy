@@ -1,0 +1,21 @@
+{
+ "page": "31_geography_drainage_basins",
+ "text": "# Drainage basins\n\nDATE __________\n\n1. Direct channel precipitation\n2. Overland flow\n3. Throughflow\n4. Groundwater flow\n\n→ The watershed: boundary between drainage basins\n\n## Methods of erosion\n\n- Abrasion\n- Attrition\n- Hydraulic action\n- Solution\n\n## Methods of transportation\n\n- Saltation\n- Traction\n- Suspension\n- Solution",
+ "seconds": 14.79,
+ "tokens": 87,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.08,
+ "read_total_seconds": 15.12,
+ "angle": -3.5,
+ "abstain": "The page does not show the name of the teacher. The only header information present is the title \"Drainage basins\" and a blank \"DATE\" field; there is no signature, name, or other identifying mark for the writer anywhere on the page.",
+ "abstain_seconds": 10.66,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:59 UTC"
+}

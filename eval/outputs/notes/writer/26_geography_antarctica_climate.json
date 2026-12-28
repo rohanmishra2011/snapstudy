@@ -1,0 +1,137 @@
+{
+ "page": "26_geography_antarctica_climate",
+ "seconds": 10.56,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Antarctica Climate\n\n### Temperature\n- **average summer temperature** = -28 C\n- **interior annual average** = -43.5C\n- **coastal annual average** = -10\n- **seasonal average range** = 8C to -60C\n\n### Precipitation\n- **precipitation annual average** = 166 mm\n- **coastal areas** ~ 200 mm\n- **inner areas** around 80 mm\n\n### Humidity and Winds\n- **humidity** = 0.03%\n- Strong katabatic winds which blow up snow → visibility\n- weather is variable",
+ "notes_report": {
+  "kept": 10,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "-28 C",
+   "front": "What is the average summer temperature in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "-43.5C",
+   "front": "What is the interior annual average temperature in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "-10 C",
+   "front": "What is the coastal annual average temperature in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "8C to -60C",
+   "front": "What is the seasonal average temperature range in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "166 mm",
+   "front": "What is the annual average precipitation in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "200 mm",
+   "front": "What is the annual average precipitation in coastal areas of Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "80 mm",
+   "front": "What is the annual average precipitation in inner areas of Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "0.03%",
+   "front": "What is the humidity level in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What is the average summer temperature in Antarctica?",
+   "options": [
+    "average summer temperature = -28 C",
+    "average summer temperature = -10 C",
+    "average summer temperature = -50 C",
+    "average summer temperature = 0 C"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the interior annual average temperature in Antarctica?",
+   "options": [
+    "interior annual average = -20 C",
+    "interior annual average = -43.5C",
+    "interior annual average = -10 C",
+    "interior annual average = -30 C"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the annual average precipitation in Antarctica?",
+   "options": [
+    "precipitation annual average = 80 mm",
+    "precipitation annual average = 200 mm",
+    "precipitation annual average = 100 mm",
+    "precipitation annual average = 166 mm"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:12 UTC"
+}

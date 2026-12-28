@@ -1,0 +1,21 @@
+{
+ "page": "22_english_interview_article",
+ "text": "DATE ______________\n\nInterview\n\nInterviewer:\n____________________\n\nBullet → Questions\n→ Start by responding directly\n→ Then add feeling\n\nInterviewee:\n____________________\n\nArticle\n\n1. Headline (Catchy, snazzy)\n2. Intro paragraph that sets up the topic, and hooks the reader\n3. Body paragraph for each bullet\n4. Concluding paragraph with final judgement\n\n1a) See Such in charge\nb)\ni) The and\n(ii) No",
+ "seconds": 10.11,
+ "tokens": 103,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.22,
+ "read_total_seconds": 10.7,
+ "angle": 0.0,
+ "abstain": "null",
+ "abstain_seconds": 3.73,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 09:31 UTC"
+}

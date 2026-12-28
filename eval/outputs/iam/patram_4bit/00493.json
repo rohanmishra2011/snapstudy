@@ -1,0 +1,13 @@
+{
+ "page": "00493",
+ "text": "if she made a list, followed a routine of work",
+ "truth": "if she made a list , followed a routine of work",
+ "seconds": 2.13,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:45 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "07_cs_packet_encryption",
+ "text": "27(128) possible characters / symbols\nrepresent. Hence the app uses that ASCII can\nit allows the app users to send different emojis because\nand different languages to send different emojis\nenough possible characters because Unicode has\nallow multiple languages and unique symbols\n\nPacket\nPacket Header\nSource IP\nDestination IP\nPacket No.\nDATA\nError checking data\nend of packet transmission\n\nEncryption\n\na) [Figure: A 4x4 grid with checkmarks in the first column and third column]\n\nb) The student is\nnot fully correct because\nthe hacker can still\nintercept the data as\nit is being transmitted over\na network or the Internet.\nHowever, encryption turns this information\ninto ciphertext and makes it meaningless\nwithout the key to decrypt it. Hence\nthe hacker will not be able to\nunderstand the data that is stolen but\nstill can intercept it.",
+ "seconds": 27.18,
+ "tokens": 186,
+ "looped": false,
+ "diagram": "Yes, there is a diagram on this page.\n\nIt is a hand-drawn box labeled **“Packet”**, representing a standard network packet structure. The diagram is divided into three main sections:\n\n---\n\n### **Packet Diagram Labels:**\n\n1. **Packet Header**  \n   - Source IP  \n   - Destination IP  \n   - Packet No.\n\n2. **DATA**  \n   - (This section is labeled simply as “DATA” and contains no further sub-labels.)\n\n3. **Error Checking Data**  \n   - End of packet transmission\n\n---\n\n### Additional Notes:\n- The diagram is drawn with blue ink on lined notebook paper.\n- It visually illustrates how data is encapsulated in a packet for transmission over a network.\n- The “Packet Header” includes metadata necessary for routing and identification, while “DATA” holds the actual payload.\n- “Error Checking Data” at the end indicates that the packet includes checksums or other error-detection mechanisms to ensure integrity during transmission.\n\nThis diagram supports the surrounding text discussing encryption and packet structure in the context of cybersecurity.",
+ "diagram_seconds": 33.03,
+ "prepare_seconds": 0.08,
+ "read_total_seconds": 60.81,
+ "angle": 2.0,
+ "abstain": "The page does not show the name of the teacher. There is no signature, name, or other identifying mark from a teacher anywhere on the sheet. The only date-related writing is a small \"DATE\" label with a blank line next to it, which was left empty, and the rest of the page consists of handwritten notes on Unicode symbols, a packet diagram, and encryption. So the teacher's name cannot be determined from this image.",
+ "abstain_seconds": 14.77,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.3,
+ "when": "2026-12-28 08:02 UTC"
+}

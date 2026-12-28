@@ -1,0 +1,151 @@
+{
+ "page": "30_geography_coral_reefs",
+ "seconds": 14.49,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Climate Change Impacts and Mitigation\n\n### Natural Systems Affected\n- **Farming**\n- **Overfishing**\n- **Explosive fishing**\n- **Tourism**\n- **Construction**\n\n### Conservation and Protection Measures\n- **Replant**\n- **Legally protect**\n- **Sustainable logging**\n- **Ecotourism**\n\n### Key Regions and Projects\n- **Ganges/Bhramaputra → Bangladesh**\n- **Ganges → India Namami Ganges Program**\n- **Nassau County, Florida**\n- **South Fletcher Avenue**\n- **Fernandina Beach** – Lost over 850 feet of sand after Hurricane Matthew\n\n### Marine Conservation Efforts\n- **Great Barrier Reef Marine Park Authority**\n- **Reef 2050 plan**",
+ "notes_report": {
+  "kept": 16,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 15,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Replant",
+   "front": "What action is taken to restore vegetation after land use changes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Legally protect",
+   "front": "What is one method used to ensure natural resources are preserved?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Sustainable logging",
+   "front": "What practice ensures timber harvesting does not deplete forests?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Ecotourism",
+   "front": "What type of tourism supports conservation and local communities?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Ganges/Bhramaputra → Bangladesh",
+   "front": "Which river system flows into Bangladesh?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Nassau County, Florida",
+   "front": "Which location in Florida is mentioned in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Fernandina beach lost over 850 feet of sand after Hurricane Matthew",
+   "front": "What happened to Fernandina Beach after Hurricane Matthew?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Reef 2050 plan",
+   "front": "What plan guides the future of the Great Barrier Reef?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What happened to Fernandina beach after Hurricane Matthew?",
+   "options": [
+    "Fernandina beach lost over 850 feet of sand",
+    "Fernandina beach gained 1000 feet of sand",
+    "Fernandina beach lost 500 feet of sand",
+    "Fernandina beach gained 850 feet of sand"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which region does the Ganges/Bhramaputra river system flow into?",
+   "options": [
+    "India receives the Ganges/Bhram-than flows into",
+    "Ganges/Bhramaputra flows into Bangladesh",
+    "Ganges/Bhramaputra flows into China",
+    "Ganges/Bhramaputra flows into India"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Where is Nassau County located?",
+   "options": [
+    "Nassau County is in Texas",
+    "Nassau County is in New York",
+    "Nassau County is in California",
+    "Nassau County is in Florida"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the Reef 2050 plan for?",
+   "options": [
+    "Reef 2050 plan is for the Caribbean Reef",
+    "Reef 2050 plan is for the Amazon Reef",
+    "Reef 2050 plan is for the Mediterranean Sea",
+    "Reef 2050 plan is for the Great Barrier Reef"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:13 UTC"
+}

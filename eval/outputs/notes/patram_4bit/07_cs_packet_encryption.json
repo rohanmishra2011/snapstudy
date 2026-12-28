@@ -1,0 +1,21 @@
+{
+ "page": "07_cs_packet_encryption",
+ "text": "27(128) possible characters / symbols\nrepresent. Hence the app uses that ASCII can\nit allows the app users to send different emojis because\nand different languages because Unicode has\nenough possible characters because Unicode has\nallow multiple languages and unique symbols\n\nPacket\nPacket Header\nSource IP\nDestination IP\nPacket No.\nDATA\nError checking data\nend of packet transmission\n\nEncryption\n\na) [Figure: A 4x4 grid with checkmarks in the first column and third column]\n\nb) The student is not fully correct because\nthe hacker can still\nintercept the data as\nit is being transmitted over\na network or the Internet.\nHowever, encryption turns this information\ninto ciphertext and makes it meaningless\nwithout the key to decrypt it. Hence\nthe hacker will not be able to\nunderstand the data that is stolen but\nstill can intercept it.",
+ "seconds": 15.95,
+ "tokens": 184,
+ "looped": false,
+ "diagram": "Yes, there is a diagram on this page.\n\nIt is a hand-drawn box labeled **“Packet”**, representing a network packet structure. The diagram is divided into sections with the following labels:\n\n- **Packet Header**  \n  - Source IP  \n  - Destination IP  \n  - Packet No.\n\n- **DATA**  \n  - (This section is left blank in the diagram, indicating where actual data would be stored.)\n\n- **Error Checking Data**  \n  - End of packet / Error\n\nThe diagram visually illustrates the components of a packet: header information (including source/destination IPs and packet number), the payload (DATA), and error-checking data at the end.\n\nThis matches the context of the surrounding text, which discusses how encryption protects data transmitted over networks — implying that such packets are sent over the Internet and can be intercepted unless encrypted.",
+ "diagram_seconds": 15.14,
+ "prepare_seconds": 0.08,
+ "read_total_seconds": 31.62,
+ "angle": 2.0,
+ "abstain": "The page does not show a teacher's name. The only name-like text on it is the word \"DATE\" written in the top margin, which is a field label for the writer to fill in, not a person's name. There is no signature, name, or other identifying mark anywhere on the page, so the author cannot be identified from this image.",
+ "abstain_seconds": 8.67,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:43 UTC"
+}

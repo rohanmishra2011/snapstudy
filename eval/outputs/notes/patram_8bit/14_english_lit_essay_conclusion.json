@@ -1,0 +1,21 @@
+{
+ "page": "14_english_lit_essay_conclusion",
+ "text": "DATE __/__/__\n\nIn conclusion, in the poem, \"Storyteller\", Lochhead strikingly shows the impact of the stories by showcasing their ability impact on the community and the sense of togetherness seen in the poem, the nocturnal element of the stories that brings hope to the workers throughout their daily work and eases their minds. Finally, it shows the ability of the stories to manifest and cultivate identities including that of the storyteller and give people a sense of purpose in their community which I believe is the sole strongest impact of the stories.",
+ "seconds": 19.12,
+ "tokens": 118,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.09,
+ "read_total_seconds": 19.47,
+ "angle": -1.5,
+ "abstain": "The page does not show the name of the teacher. The only header present is the \"DATE\" line at the top, and the rest of the page is a handwritten conclusion about the poem \"Storyteller\" by Lochhead. No teacher's name appears anywhere on the page.",
+ "abstain_seconds": 10.74,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:49 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "30_geography_coral_reefs",
+ "text": "# W DATE __/__/__\n\n- Climate change\n- Farming\n- Overfishing\n- Explosive fishing\n- Tourism\n- Construction\n- Replant\n- Legally protect\n- Sustainable logging\n- Ecotourism\n\nGanges/Bhramaputra → Bangladesh\nGanges → India Namami Ganges Program\nNassau County, Florida\n\nSouth Fletcher Avenue are only metres from the sea\nFernandina beach lost over 850 feet of sand after Hurricane Matthew\n\nGreat Barrier Reef Marine Park Authority\nReef 2050 plan",
+ "seconds": 18.76,
+ "tokens": 122,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.14,
+ "read_total_seconds": 19.18,
+ "angle": -3.5,
+ "abstain": "The page does not show the name of the teacher. The only identifying mark at the top is a handwritten signature (a stylized initial/monogram) next to the printed \"DATE\" field, and the rest of the page is just a list of notes. No teacher's name is written anywhere on it.",
+ "abstain_seconds": 12.03,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:58 UTC"
+}

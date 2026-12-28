@@ -1,0 +1,21 @@
+{
+ "page": "03_cs_cpu_diagram",
+ "text": "DATE __/__/__\n\nOpcode: The operation to carry out\nOperand: The data to use\n\n[Figure: A hand-drawn block diagram of a computer system showing Input Devices, CPU (with Control Unit, ALU, PC, MAR, MDR), and RAM, with arrows indicating data flow.]\n\nAn instruction set is a list of all the commands that can be processed by a CPU\n\nInput devices are hardware components that allow users to interact with a computer system.\n\n- Barcode Scanner\n- QR Code Scanner\n- Keyboard\n- Optical Mouse\n- Microphone\n- Digital Camera\n- Touch Screen (Resistive)\n- Touch Screen (Infrared)\n- Touch Screen (Capacitive)\n- 2D Scanner\n- 3D Scanner",
+ "seconds": 23.85,
+ "tokens": 159,
+ "looped": false,
+ "diagram": "Yes, there is a diagram on this page.\n\nIt is a hand-drawn block diagram illustrating the basic components of a computer system and how they interact. The diagram is centered on the CPU, which is shown as a large box containing several sub-components. Arrows indicate the flow of data and control between these components.\n\nHere are all the labels in the diagram:\n\n**Main Components:**\n*   **CPU** (Central Processing Unit)\n*   **RAM** (Random Access Memory)\n*   **Input Devices**\n*   **Output Devices**\n\n**Sub-components within the CPU:**\n*   **Control Unit (CU)**\n    *   **CIR** (Control Instruction Register)\n*   **ALU** (Arithmetic Logic Unit)\n    *   **ACC** (Accumulator)\n*   **PC** (Program Counter)\n*   **MAR** (Memory Address Register)\n*   **MDR** (Memory Data Register)\n\n**Flow Arrows (indicating data/control flow):**\n*   From **Input Devices** to **CPU**\n*   From **CPU** to **RAM**\n*   From **CPU** to **Output Devices**\n*   From **RAM** to **MDR**\n*   From **MDR** to **MAR**\n*   From **MAR** to **PC**\n\nThe diagram also includes some explanatory text below it:\n*   \"An instruction set is a list of all the commands that can be processed by a CPU.\"\n*   \"Input devices are hardware components that allow users to interact with a computer system.\"",
+ "diagram_seconds": 44.51,
+ "prepare_seconds": 0.17,
+ "read_total_seconds": 69.1,
+ "angle": 0.0,
+ "abstain": "The page does not show the name of the teacher. The only header information present is a blank \"DATE\" line at the top, and there is no signature, name, or other identifying mark anywhere on the page.",
+ "abstain_seconds": 8.76,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.3,
+ "when": "2026-12-28 07:58 UTC"
+}

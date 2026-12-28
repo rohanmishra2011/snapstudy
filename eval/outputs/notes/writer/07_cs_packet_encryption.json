@@ -1,0 +1,143 @@
+{
+ "page": "07_cs_packet_encryption",
+ "seconds": 11.75,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Network Packet Structure and Encryption\n\n### Packet Components\n- **Packet Header**\n- **DATA**\n- **Error checking data**\n\n### Encryption Protection\n- Encryption turns data into **ciphertext**\n- Ciphertext is meaningless without the **key** to decrypt it\n- Hacker can still **intercept** data during transmission\n- Hacker cannot **understand** stolen data due to encryption {{check}}\n- Encryption prevents hackers from accessing meaningful content {{check}}\n\n### Unicode and Character Representation\n- Unicode has enough possible characters to represent **27(128) possible characters / symbols**\n- Unicode allows multiple languages and unique symbols\n\n### Also in your notes\n- represent. Hence the app uses that ASCII can\n- it allows the app users to send different emojis because\n- Source IP\n- Destination IP\n- a) [Figure: A 4x4 grid with checkmarks in the first column and third column]\n- b) The student is not fully correct because\n- it is being transmitted over",
+ "notes_report": {
+  "kept": 8,
+  "check": 2,
+  "diagram": 0,
+  "trimmed": 3,
+  "dropped": 0,
+  "added_back": 7
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "27(128) possible characters / symbols",
+   "front": "How many possible characters does ASCII have?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Unicode has enough possible characters",
+   "front": "Why can the app support different languages and emojis?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Packet Header contains Source IP, Destination IP, and Packet No.",
+   "front": "What information is in the Packet Header of a network packet?",
+   "grounding": {
+    "score": 0.89,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "DATA section holds the actual transmitted data",
+   "front": "What part of the packet contains the actual data?",
+   "grounding": {
+    "score": 0.83,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Error checking data ensures packet integrity",
+   "front": "What does error checking data in a packet do?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Encryption turns data into ciphertext",
+   "front": "What happens to data during encryption?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Hacker can still intercept data but not understand it",
+   "front": "Can a hacker still access data during transmission if encrypted?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 6,
+  "check": 1,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "Why can apps support multiple languages and emojis?",
+   "options": [
+    "ASCII has enough possible characters",
+    "The app uses only one character set",
+    "Unicode has too few possible characters",
+    "Unicode has enough possible characters"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the Packet Header contain?",
+   "options": [
+    "Packet Header includes Packet No. only",
+    "Packet Header includes Source IP and Destination IP",
+    "Packet Header includes DATA and Error Checking",
+    "Packet Header includes encryption key"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 0.86,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Where is error checking data located?",
+   "options": [
+    "Error checking data is in the Packet Header",
+    "Error checking data is in the DATA section",
+    "Error checking data is at the end of packet transmission",
+    "Error checking data is before the Packet No."
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does encryption do to data?",
+   "options": [
+    "Encryption deletes the data completely",
+    "Encryption makes data visible to hackers",
+    "Encryption sends data directly to the user",
+    "Encryption turns data into ciphertext"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 07:51 UTC"
+}

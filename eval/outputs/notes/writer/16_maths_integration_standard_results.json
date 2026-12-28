@@ -1,0 +1,46 @@
+{
+ "page": "16_maths_integration_standard_results",
+ "seconds": 14.62,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Integration Rules\n\n### Basic Integrals\n- **$\\int \\frac{1}{x} dx$** → $\\ln x + c$\n- **$\\int \\cos x dx$** → $\\sin x + c$\n- **$\\int \\sin x dx$** → $-\\cos x + c$\n- **$\\int \\sec^2 x dx$** → $\\tan x$\n\n### Linear Substitution\n- **$\\int \\frac{1}{ax+b} dx$** → $\\frac{1}{a} \\left( \\ln(ax+b) \\right) + c$ {{check}}\n- **$\\int \\frac{10}{4x+3} dx$** → $\\frac{5}{2} \\left( \\ln 4x+3 \\right) + c$\n\n### Exponential Integration\n- **$\\int e^{x+c} dx$** → $e^{x+c} + c$\n\n### Also in your notes\n- $\\int e^{x+c} dx = e^{x+c} + c$\n- $\\frac{1}{x} \\rightarrow \\ln$, eg. $\\int \\frac{1}{x} dx = \\ln x + c$\n- $\\int \\frac{1}{ax+b} dx = \\frac{1}{dx} \\left( \\ln(ax+b) \\right) + c$\n- $\\int \\frac{10}{4x+3} dx = 10 \\left( \\frac{1}{4} \\right) \\left( \\ln 4x+3 \\right) + c$\n- $= \\frac{5}{2} \\left( \\ln 4x+3 \\right) + c$\n- $\\cos x \\rightarrow \\sin x$\n- $\\int \\cos x dx = \\sin x + c$\n- $\\int \\sin x dx = -\\cos x + c$\n- $\\int \\sec^2 x dx = \\tan x$",
+ "notes_report": {
+  "kept": 6,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 9
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "$e^{x+c} + c$",
+   "front": "What is $\\int e^{x+c} dx$ equal to?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$\\frac{1}{4} \\ln(4x+3) + c$",
+   "front": "What is $\\int \\frac{1}{4x+3} dx$ equal to?",
+   "grounding": {
+    "score": 1.0,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 1,
+  "check": 1,
+  "dropped": 4
+ },
+ "quiz": [],
+ "quiz_report": {
+  "verified": 0,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:09 UTC"
+}

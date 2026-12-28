@@ -1,0 +1,115 @@
+{
+ "page": "10_english_lit_essay_start",
+ "seconds": 10.65,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## The Impact of Stories in \"Storyteller\"\n\n### Sense of Unity\n- **Unity** is shown as stories bring people together, creating a sense of togetherness and community.\n- Lochhead highlights how stories build up community, reinforcing shared experiences. {{check}}\n\n### Use of Alliteration\n- **Alliteration** is used in \"five or forty fingers were hard stitched\" to emphasise the number of people listening.\n\n### Stories and Hard Work\n- The stories ease the **relentless hardwork** endured by people.\n\n### Structural Devices\n- **Enjambments**, **similes**, and **metaphors** are used to strikingly convey the impact of stories.\n\n### Nocturnal Nature of Stories\n- This timing contrasts with the day’s hard work, highlighting stories as a relief. {{check}}\n\n### Also in your notes\n- The power of the stories to capture the attention of the people for a few moments despite all the work.",
+ "notes_report": {
+  "kept": 4,
+  "check": 2,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 4,
+  "added_back": 1
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "The stories bring people together, creating a sense of unity and togetherness.",
+   "front": "How do the stories in 'Storyteller' create a sense of unity among people?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Lochhead uses alliteration in 'five or forty fingers were hard stitched' to show many people listen to stories.",
+   "front": "What does the alliteration in 'five or forty fingers were hard stitched' show about story listeners?",
+   "grounding": {
+    "score": 0.85,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories ease the relentless hard work of daily life.",
+   "front": "How do the stories help people cope with their daily hard work?",
+   "grounding": {
+    "score": 0.71,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Loch's uses enjambments, similes, and metaphors to convey the stories' impact.",
+   "front": "What structural and figurative devices does Lochhead use to show story impact?",
+   "grounding": {
+    "score": 0.88,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories are told at night, highlighting their nocturnal nature.",
+   "front": "When are the stories in 'Storyteller' told?",
+   "grounding": {
+    "score": 0.5,
+    "status": "check"
+   }
+  },
+  {
+   "back": "The word 'fingers' emphasizes the large number of people listening to stories.",
+   "front": "How does the word 'fingers' emphasize the number of people listening?",
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories build up the community seen in the poem.",
+   "front": "What does the poem suggest about the stories' role in community building?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 2,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What does the poem show about stories in Storyteller?",
+   "options": [
+    "The stories create division",
+    "The stories end the community",
+    "The stories make people work harder",
+    "The stories bring people together"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What literary device does Lochhead use in the poem?",
+   "options": [
+    "Lochhead uses rhyme",
+    "Lochhead uses alliteration",
+    "Lochhead uses simile",
+    "Lochhead uses metaphor"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 2,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:07 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "11_english_lit_essay_community",
+ "text": "is metonymic for people and shows that the work of these people and the \"fingers\" stitching is the identity of these people. And that the stories are able to weave these identities together to make one community. The enjambment Form \"corn was grated....\" to \"darning was done\" shows that while these stories were told, the people worked to complete tasks that they still had to do. However the enjambment shows that the stories eased this task and made it more smooth. The enjambment shows how synchronized the tasks were without any abrupt stops or difficulties and shows the powerful impact of the stories to bring the people together to work on the tasks they must complete and shorces once again shows the stories ability to bring the community together ***\n\nSubsequently, as Lochhead shows the nocturnal nature of the stories which is a time of magic and rest and hence shows the stories them hope ability ephemeral strong yet ephemeral impact to ease the minds and body of the women and peasants after long days of work. The storyteller is described as \"spinning, gathering air to a single The repetition anaphoric repetition of the word \"as\" shows that the \"women\" and \"peasants\" shows that in the morning, they despite the stories, the people still have",
+ "seconds": 38.98,
+ "tokens": 272,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.09,
+ "read_total_seconds": 39.32,
+ "angle": -1.5,
+ "abstain": "The page does not show the name of the teacher. The only name that appears on it is \"Lochhead,\" and that is the name of the author of the stories being discussed, not the person who wrote the page. There is no signature, name, or other identifying mark for a teacher anywhere on the page.",
+ "abstain_seconds": 12.26,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:47 UTC"
+}

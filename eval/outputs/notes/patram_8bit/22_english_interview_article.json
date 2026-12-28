@@ -1,0 +1,21 @@
+{
+ "page": "22_english_interview_article",
+ "text": "DATE ______________\n\nInterview\n\nBullet → Questions\n→ Start by responding directly\n→ Then add feeling\n\nInterviewer:\n____________________\n____________________\n____________________\nInterviewee:\n____________________\n____________________\n\n1a) See Such in charge\nb)\ni) The and\n(ii) No\n\nArticle\n\n1. Headline (Catchy, snazzy)\n2. Intro paragraph that sets up the topic, and hooks the reader\n3. Body paragraph for each bullet\n4. Concluding paragraph with final judgement",
+ "seconds": 18.02,
+ "tokens": 112,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.21,
+ "read_total_seconds": 18.57,
+ "angle": 0.0,
+ "abstain": "The page does not show the name of the teacher. The only identifying mark at the top is the printed \"DATE\" field, which is left blank, and the rest of the page contains just the handwritten notes (the Interview and Article outlines) with no signature, name, or other attribution. So the teacher's name cannot be determined from this image.",
+ "abstain_seconds": 13.08,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:54 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "02_physics_radiation_equations",
+ "text": "DATE __/__/__\n\nAlpha particles (α)\n- Charge of 2+\n- Same as a helium nucleus $^4_2\\text{He}$\n- Gamma radiation (γ)\n- electromagnetic waves\n- no charge\n\nBeta-particles (β-)\n- Fast-moving electrons\n- Charge of 1-\n- Neutron = proton + electron\n\n[Figure: Diagram showing alpha particles (α) being stopped by paper, beta particles (β-) being stopped by aluminium (few mm), and gamma radiation (γ) passing through thick lead]\n\nAlpha particles → highest ionising power → highest charge, highest kinetic energy (highest mass)\n\nAlpha radiation\n$$ ^A_Z X \\rightarrow ^{A-4}_{Z-4} X + ^4_2 \\alpha $$\n\nBeta radiation\n$$ ^A_Z X \\rightarrow ^{A}_{Z+1} X + ^0_{-1} \\beta $$\n\nγ-radiation\n$$ ^A_Z X \\rightarrow ^{A}_{Z} X + ^0_0 \\gamma $$",
+ "seconds": 18.24,
+ "tokens": 223,
+ "looped": false,
+ "diagram": "Yes, there is a diagram on this page.\n\nIt is a hand-drawn schematic illustrating the interaction of alpha particles (α) with different materials to produce radiation. The diagram shows a horizontal beam of alpha particles entering from the left and passing through three different materials, with arrows indicating the resulting radiation.\n\nHere are the labels for the diagram:\n\n- **α (alpha particle)**: Represented by a symbol resembling a Greek letter alpha (α) with a superscript “2+”, indicating it has a charge of +2.\n- **paper**: Labeled above the first material box; alpha particles pass through it without interaction.\n- **B⁻ (beta particle)**: Labeled above the second material box; alpha particles interact here and produce a beta particle (electron).\n- **aluminium (few mm)**: Labeled above the third material box; alpha particles pass through this material without interaction.\n- **thick lead**: Labeled above the fourth material box; alpha particles interact here and produce gamma radiation (γ).\n- **γ (gamma radiation)**: Labeled to the right of the thick lead box; indicates the type of radiation emitted after interaction.\n\nThe diagram visually represents the concept of radiation shielding: alpha particles are stopped by paper but penetrate aluminum and thick lead, which then emit gamma radiation as a result of the interaction.\n\nAdditionally, below the diagram, there is a note explaining that alpha particles have the highest ionizing power, highest charge, highest kinetic energy, and highest mass — which explains why they penetrate deeply enough to interact with thick materials like lead.",
+ "diagram_seconds": 25.26,
+ "prepare_seconds": 0.14,
+ "read_total_seconds": 44.27,
+ "angle": 3.0,
+ "abstain": "The page does not show a teacher's name. The only header field on the sheet is a blank \"DATE\" line at the top right, and the rest of the page consists of handwritten notes on alpha, beta, and gamma radiation. There is no signature, name, or other identifying mark for a teacher anywhere on the page.",
+ "abstain_seconds": 8.24,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:40 UTC"
+}

@@ -1,0 +1,78 @@
+{
+ "page": "17_maths_integration_trig_and_curve",
+ "seconds": 20.91,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Integration of Trigonometric Functions and Polynomial Curves\n\n### Basic Integration Formulas\n- **$\\int \\cos(ax+b) dx$**: $\\frac{1}{d(ax+b)} \\left( \\sin(ax+b) \\right) + c$\n- **$\\int \\sin(ax+b) dx$**: $\\frac{1}{d(ax+b)} \\left( -\\cos(ax+b) \\right) + c$\n- **$\\int \\sec^2(ax+b) dx$**: $\\frac{1}{d(ax+b)} \\left( \\sec^2(ax+b) \\right) + c$\n\n### Polynomial Integration and Curve Equation\n- **$\\frac{dy}{dx} = 6x^2 - 4$**: Curve goes through $\\frac{1}{3}, 3$\n- **$\\int (6x^2 - 4) dx$**: $\\frac{6x^3}{3} - \\frac{4x}{1} + c = 2x^3 - 4x + c$\n- **$y = 2x^3 - 4x + c$**: Equation of the curve\n- **$3 = 2(1)^3 - 4(1) + c$**: Substitution at $x = 1$ {{check}}\n- **$3 = 2 - 4 + c$**: Simplified result\n- **$3 = -2 + c$**: Final equation after simplification\n- **$c = S$**: Constant value determined\n- **Curve $= 2x^3 - 4x + S$**: Final form of the curve equation\n\n### Also in your notes\n- $\\int \\cos(ax+b) dx = \\frac{1}{d(ax+b)} \\left( \\sin(ax+b) \\right) + c$\n- $\\int \\sin(ax+b) dx = \\frac{1}{d(ax+b)} \\left( -\\cos(ax+b) \\right) + c$\n- $\\int \\sec^2(ax+b) dx = \\frac{1}{d(ax+b)} \\left( \\sec^2(ax+b) \\right) + c$\n- $\\int (6x^2 - 4) dx = \\frac{6x^3}{3} - \\frac{4x}{1} + c = 2x^3 - 4x + c$",
+ "notes_report": {
+  "kept": 10,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 4
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "$\\frac{1}{d(ax+b)} \\left( \\sin(ax+b) \\right) + c$",
+   "front": "What is the integral of $\\cos(ax+b)$ with respect to $x$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$\\frac{1}{d(ax+b)} \\left( -\\cos(ax+b) \\right) + c$",
+   "front": "What is the integral of $\\sin(ax+b)$ with respect to $x$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$\\frac{1}{d(ax+b)} \\left( \\sec^2(ax+b) \\right) + c$",
+   "front": "What is the integral of $\\sec^2(ax+b)$ with respect to $x$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$y = 2x^3 - 4x + c$",
+   "front": "What is the general equation of the curve given $\\frac{dy}{dx} = 6x^2 - 4$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$2x^3 - 4x + S$",
+   "front": "What is the final equation of the curve?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$\\int (6x^2 - 4) dx = 2x^3 - 4x + c$",
+   "front": "What is the integral of $6x^2 - 4$ with respect to $x$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 1,
+  "dropped": 2
+ },
+ "quiz": [],
+ "quiz_report": {
+  "verified": 0,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:09 UTC"
+}

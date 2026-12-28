@@ -1,0 +1,13 @@
+{
+ "page": "02610",
+ "text": "He came to his senses, a cold hand",
+ "truth": "then caught her breath , a cold hand",
+ "seconds": 2.52,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:48 UTC"
+}

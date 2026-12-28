@@ -1,0 +1,93 @@
+{
+ "page": "04_maths_factor_theorem",
+ "seconds": 18.54,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Factor Theorem and Polynomial Factorisation\n\n### Factor Theorem Conditions\n- If for a polynomial, $P(x)$, $P(c) = 0$, **$x - c$** is a factor of $P(x)$\n- If for a polynomial, $P(x)$, $P(\\frac{a}{b}) = 0$, **$ax - b$** is a factor of $P(x)$\n\n### Polynomial Factorisation Steps\n- Factor $x^2 + 3x - 10 = 0$ into $x(x+2) - 5(x+2) = 0$\n- Factor fully to $(x-5)(x+2) = 0$\n- Solve to get $x = 5, x = -2$\n\n### Solving Linear Equations\n- $4a - 2b + 22 = 0$ {{check}}\n- $25a + 5b + 155 = 0$ {{check}}\n- $4a - 2b = -22$ {{check}}\n- $5a + b = -31$ {{check}}\n- $2a - b = -11$ {{check}}\n\n### Variable Solution Values\n- $a = -6$\n- $b = 1$\n\n### Also in your notes\n- Exercice 3.3\n- $x+1$ is a factor of $x^3 - 3x^2 - 2$ ?\n- $x^2 + 2x - 5x - 10 = 0$\n- $7a = -42$\n- $-12 - b = -11, b = 1$\n- $2(-6) - b = -11$",
+ "notes_report": {
+  "kept": 7,
+  "check": 5,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 6
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "If $P(c) = 0$, then $x - c$ is a factor of $P(x)$",
+   "front": "What is the factor theorem for a polynomial $P(x)$ when $P(c) = 0$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "If $P(\\frac{a}{b}) = 0$, then $ax - b$ is a factor of $P(x)$",
+   "front": "What is the factor theorem for a polynomial $P(x)$ when $P(\\frac{a}{b}) = 0$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$x+1$ is a factor of $x^3 - 3x^2 - 2$",
+   "front": "Is $x+1$ a factor of $x^3 - 3x^2 - 2$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$(x-5)(x+2) = 0$",
+   "front": "What is the factored form of $x^2 + 3x - 10 = 0$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$2a - b = -11$",
+   "front": "What is the simplified equation from $4a - 2b = -22$?",
+   "grounding": {
+    "score": 1.0,
+    "status": "check"
+   }
+  },
+  {
+   "back": "$7a = -42$",
+   "front": "What equation results from solving the system in Exercise 3.3, Question 4?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 1,
+  "dropped": 2
+ },
+ "quiz": [
+  {
+   "question": "What is the factored form of x^2 + 3x - 10 = 0?",
+   "options": [
+    "(x-2)(x+5) = 0",
+    "(x-4)(x+2) = 0",
+    "(x-5)(x+2) = 0",
+    "(x-3)(x+3) = 0"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 1,
+  "check": 0,
+  "dropped": 1
+ },
+ "when": "2026-12-28 07:50 UTC"
+}

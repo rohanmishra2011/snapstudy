@@ -1,0 +1,121 @@
+{
+ "page": "33_cs_hexadecimal_binary",
+ "seconds": 11.22,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Uses of Hexadecimal\n\n### Representation Efficiency\n- **Hexadecimal** takes fewer digits than binary to represent the same value\n- More bits in binary make it harder for humans to read and copy accurately {{check}}\n\n### Common Applications\n- Used in **MAC addresses**\n- Used in **colour codes**\n- Used in **error messages**\n\n### Binary to Hexadecimal Conversion\n- $1001_2$ converts to $9_{16}$ {{check}}\n- $0100_2$ converts to $4_{16}$ {{check}}\n- $1101_2$ converts in steps: $1\\ 1\\ 0\\ 1$ → $1\\ 1\\ 0\\ 1$ {{check}}\n\n### Conversion Example\n- $1001_2$ → $9_{16}$ {{check}}\n- $0100_2$ → $4_{16}$ {{check}}\n- $1101_2$ → $D_{16}$ {{check}}",
+ "notes_report": {
+  "kept": 4,
+  "check": 7,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Hexadecimal takes fewer digits than binary to represent values",
+   "front": "Why is hexadecimal used instead of binary for large values?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Hexadecimal is used in MAC addresses, colour codes, and error messages",
+   "front": "What are three examples of where hexadecimal is used?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1001 in binary equals 9 in decimal",
+   "front": "What decimal value does the binary 1001 represent?",
+   "grounding": {
+    "score": 0.5,
+    "status": "check"
+   }
+  },
+  {
+   "back": "0100 in binary equals 4 in decimal",
+   "front": "What decimal value does the binary 0100 represent?",
+   "grounding": {
+    "score": 0.5,
+    "status": "check"
+   }
+  },
+  {
+   "back": "1101 in binary equals 13 in decimal",
+   "front": "What decimal value does the binary 1101 represent?",
+   "grounding": {
+    "score": 0.4,
+    "status": "check"
+   }
+  },
+  {
+   "back": "1101 binary equals 13 decimal",
+   "front": "What is the decimal value of 1101 in binary?",
+   "grounding": {
+    "score": 0.4,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 2,
+  "check": 4,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What is one use of hexadecimal?",
+   "options": [
+    "It is used in passwords",
+    "It is used in file names",
+    "It is used in email addresses",
+    "Hexadecimal is used in MAC addresses"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Where is hexadecimal used in computing?",
+   "options": [
+    "Hexadecimal is used in colour codes",
+    "In network routing",
+    "In database queries",
+    "In memory addresses"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What kind of messages use hexadecimal?",
+   "options": [
+    "In user login forms",
+    "In software updates",
+    "Hexadecimal is used in error messages",
+    "In system logs"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:13 UTC"
+}

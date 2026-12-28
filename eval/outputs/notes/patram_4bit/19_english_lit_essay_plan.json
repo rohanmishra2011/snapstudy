@@ -1,0 +1,21 @@
+{
+ "page": "19_english_lit_essay_plan",
+ "text": "DATE __/__/__\n\n# English Literature\n\n- AO1 → Knowledge of the text\n- AO2 → Understanding of the deeper meaning\n- AO3 → You explain how the writer does it\n- AO4 → Personal response\n\n# Introduction\n\n- Paragraph 1 → One topic\n- Paragraph 2 → One topic\n- Paragraph 3 → One topic\n- Conclusion\n\n~~~Introduction~~~\n~~~At this point in the [play/story], [what has happened].~~~\n~~~The [Writer] makes the moment so~~~\n\n## Introduction\n\n1. Context\n2. Thesis statement\n3. Literary Techniques.\n\n## Topic Sentence\n\n[Writer] makes the moment so [key word] by showing [your idea]",
+ "seconds": 12.5,
+ "tokens": 155,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 12.69,
+ "angle": 0.0,
+ "abstain": "The page doesn't show a teacher's name. The only header field is \"DATE,\" which is left blank, and the rest of the page is just handwritten notes on English Literature (AO1–AO4, the Introduction/Conclusion structure, and the topic sentence formula). There's no signature, name, or other identifying mark anywhere on it, so I can't tell you who wrote it.",
+ "abstain_seconds": 8.36,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 09:30 UTC"
+}

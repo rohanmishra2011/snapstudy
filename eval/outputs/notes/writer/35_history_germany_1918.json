@@ -1,0 +1,137 @@
+{
+ "page": "35_history_germany_1918",
+ "seconds": 17.71,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## The German Revolution of 1918 and Economic Impact\n\n### Key Events\n- **Sailors** in Northern Germany mutinied and took over the town of Kiel\n- This triggered **other revolts** in German ports\n- The **Kaiser's old enemies**, the **Socialists**, led uprisings of workers and soldiers\n- Soon, **other German cities** followed the uprisings\n- In **Bavaria**, an independent **Socialist Republic** was declared\n- On **November 11th 1918**, the **Kaiser abdicated** his throne and fled to the Netherlands\n- **Friedrich Ebert** took over as leader of the Republic\n\n### Economic Impact\n- **Income**\n- **Production**\n- In 1918, **50%** of milk, **60%** of butter and meat were produced\n- In 1918, **300,000** died from starvation and hypothermia\n- **600,000** widows, **2 million** fatherless children, **1/8** of budget in war pensions by 1925",
+ "notes_report": {
+  "kept": 12,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 2,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "The Kaiser abdicated his throne on November 11th 1918 and fled to the Netherlands",
+   "front": "When did the Kaiser abdicate and where did he flee to?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Friedrich Ebert took over as leader of the Republic",
+   "front": "Who took over as leader of the Republic after the Kaiser's abdication?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Income was 1/3 of 1913 levels",
+   "front": "What fraction of 1913 income levels remained in 1918?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Production was 2/3 of 1913 levels",
+   "front": "What fraction of 1913 production levels remained in 1918?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "back": "In 1918, 50% of milk and 60% of butter and meat were available",
+   "front": "What percentage of milk, butter, and meat was available in 1918?",
+   "grounding": {
+    "score": 0.86,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "300,000 people died in 1918 due to starvation and hypothermia",
+   "front": "How many people died in 1918 from starvation and hypothermia?",
+   "grounding": {
+    "score": 0.62,
+    "status": "check"
+   }
+  },
+  {
+   "back": "There were 600,000 widows and 2 million fatherless children in 1918",
+   "front": "How many widows and fatherless children were there in 1918?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "War pensions accounted for 1/8 of the budget by 1925",
+   "front": "What fraction of the budget was spent on war pensions by 1925?",
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 3,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "When did the Kaiser abdicate?",
+   "options": [
+    "The Kaiser abdicated in 1919",
+    "The Kaiser abdicated on November 11th 1918",
+    "The Kaiser abdicated in 1920",
+    "The Kaiser abdicated in 1917"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Who took over as leader of the Republic?",
+   "options": [
+    "Otto von Bismarck became leader",
+    "The Socialists became leader",
+    "Kaiser Wilhelm II became leader",
+    "Friedrich Ebert became leader of the Republic"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What percentage of milk was available in 1918?",
+   "options": [
+    "40% of milk was available",
+    "60% of milk was available",
+    "50% of milk was available in 1918",
+    "70% of milk was available"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:14 UTC"
+}

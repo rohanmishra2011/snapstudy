@@ -1,0 +1,95 @@
+{
+ "page": "20_english_lit_evidence_steps",
+ "seconds": 7.99,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Evidence Breakdown\n\n### Types of Evidence\n- **Explicit**\n- **Implicit**\n- **Method**\n- **Effect**\n\n### Evidence Structure\n- **Point**\n- **Evidence**\n- **Technique**\n- **Analysis**\n- **Link**\n\n### Conclusion\n- **Your judgement**\n\n### Also in your notes\n- A full paragraph\n- Your judgement (biggest reason, not every reason)",
+ "notes_report": {
+  "kept": 10,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 10,
+  "dropped": 0,
+  "added_back": 2
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Evidence is broken down into Explicit, Implicit, Method, Effect.",
+   "front": "What are the five parts of breaking down evidence?','back':'Evidence is broken down into Explicit, Implicit, Method, Effect.'}]}{",
+   "grounding": {
+    "score": 0.71,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 1,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What type of evidence is described as not directly stated?",
+   "options": [
+    "Evidence is explicit or implicit",
+    "Evidence is a point in a conclusion",
+    "Evidence is a method of analysis",
+    "Evidence is a full paragraph"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the method part of evidence include?",
+   "options": [
+    "Method includes technique and analysis",
+    "Method includes conclusion and judgement",
+    "Method includes effect and link",
+    "Method includes point and evidence"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the result of evidence in a paragraph?",
+   "options": [
+    "Effect is the link to conclusion",
+    "Effect is the technique used",
+    "Effect is the result of the evidence",
+    "Effect is the main judgement"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What is the biggest reason in a conclusion?",
+   "options": [
+    "Judgement is the final link",
+    "Judgement is the first point",
+    "Judgement is the analysis step",
+    "Judgement is the biggest reason"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 1,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:10 UTC"
+}

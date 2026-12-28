@@ -1,0 +1,129 @@
+{
+ "page": "32_physics_solar_system",
+ "seconds": 14.24,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Solar System Structure\n\n### Planets and Categories\n- The solar system consists of the sun, eight planets, dwarf planets, natural and artificial satellites, asteroids and comets {{check}}\n- **Asteroid** – Small rocky object, between Mars and Jupiter (asteroid belt), orbits the Sun\n- **Comets** – Made of dust and ice and have highly elliptical orbits around the Sun. The ice melts as the comet nears the Sun to form a comet tail\n- 4 **Inner Planets** → rocky and small, 4 **Outer planets** → gaseous and large\n\n### Orbital Time Calculations\n- time = distance / speed = $5.8 \\times 10^{10} / 8 \\times 10^ 8$ {{check}}\n- $ \\approx 1.6666667 $ {{check}}\n- $ \\approx 1.75 $ {{check}}\n- $ \\approx 193.333 $ {{check}}\n- $ \\approx 1935 $ {{check}}\n\n### Also in your notes\n- Mercury, Venus, Earth, Mars, & the Jupiter, Saturn, Uranus, Neptune",
+ "notes_report": {
+  "kept": 3,
+  "check": 6,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 1
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "The solar system consists of the sun, eight planets, dwarf planets, natural and artificial satellites, asteroids and comets.",
+   "front": "What are the main components of the solar system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Asteroids are small rocky objects in the asteroid belt between Mars and Jupiter.",
+   "front": "Where are asteroids located in the solar system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Comets are made of dust and ice with highly elliptical orbits; ice melts near the Sun to form a tail.",
+   "front": "What is the composition and orbit of comets?",
+   "grounding": {
+    "score": 0.92,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The four inner planets are rocky and small; the four outer planets are gaseous and large.",
+   "front": "How do the inner and outer planets differ in composition and size?",
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Time = distance / speed = 5.8 × 10^10 / 8 × 10^-8 ≈ 1.6666667",
+   "front": "What is the calculated time using distance 5.8 × 10^10 and speed 8 × 10^8?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The value of time is approximately 1.75 × 10^3 years.",
+   "front": "What is the approximate time in years from the calculation?",
+   "grounding": {
+    "score": 0.5,
+    "status": "check"
+   }
+  },
+  {
+   "back": "The value of time is approximately 1935 years.",
+   "front": "What is the final approximate value of time in years?",
+   "grounding": {
+    "score": 0.4,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 2,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What are the eight planets in the solar system?",
+   "options": [
+    "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune",
+    "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Pluto",
+    "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Moon",
+    "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Neptune, Pluto"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Where is the asteroid belt located?",
+   "options": [
+    "Asteroid belt is between Venus and Earth",
+    "Asteroid belt is between Mars and Jupiter",
+    "Asteroid belt is between Jupiter and Saturn",
+    "Asteroid belt is between Earth and Mars"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What type of orbits do comets have?",
+   "options": [
+    "Comets have straight orbits",
+    "Comets have circular orbits",
+    "Comets have highly elliptical orbits",
+    "Comets have parabolic orbits"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:13 UTC"
+}

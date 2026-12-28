@@ -1,0 +1,21 @@
+{
+ "page": "33_cs_hexadecimal_binary",
+ "text": "DATE __/__/__\n\n# Uses of Hexadecimal\n\n→ Often used when working with larger values. It takes fewer digits to represent a hexadecimal value than binary. More bits makes it harder for a human to read, and they're more prone to errors copying the data over. Hexadecimal is used in MAC addresses, colour codes, error messages\n\n```\n1001\n~~~~~\n0100\n1101\n\n1001\n0100\n1101\n\n1 0 0 1\n0 1 0 0\n1 1 0 1\n\n1 1 0 1\n1",
+ "seconds": 150.41,
+ "tokens": 2048,
+ "looped": true,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.21,
+ "read_total_seconds": 150.81,
+ "angle": 4.0,
+ "abstain": "The page does not show a teacher's name. The only header field present is \"DATE,\" which is left blank, and there is no signature, name, or other identifying mark anywhere on the page. So the name of the teacher who wrote it cannot be determined from this image.",
+ "abstain_seconds": 7.37,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.9,
+ "when": "2026-12-28 09:37 UTC"
+}

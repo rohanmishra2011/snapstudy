@@ -1,0 +1,21 @@
+{
+ "page": "20_english_lit_evidence_steps",
+ "text": "DATE __/__/__\n\n1. Evidence → Exp\nHow to breakdown evidence\n1. Evidence\n2. Explicit\n3. Implicit\n4. Method\n5. Effect.\n\nA full paragraph\nPoint\nEvidence\nTechnique\nAnalysis\nLink\n\nConclusion\n1. Your judgement (biggest reason, not every reason)",
+ "seconds": 12.59,
+ "tokens": 71,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.09,
+ "read_total_seconds": 12.93,
+ "angle": -5.5,
+ "abstain": "The page does not show a teacher's name. The only identifying mark at the top is a blank \"DATE\" field, and the rest of the page consists solely of handwritten notes (a heading about breaking down evidence, a list of paragraph components, and a conclusion point). No name of any kind—teacher or otherwise—appears anywhere on the page.",
+ "abstain_seconds": 13.11,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:53 UTC"
+}

@@ -1,0 +1,143 @@
+{
+ "page": "29_geography_climate_change",
+ "seconds": 15.19,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Climate Change Evidence and Key Agreements\n\n### Natural Climate Records\n- **Tree rings**\n- **Pollen**\n- **Arctic ice**\n- **Ice cores**\n\n### Natural Climate Drivers\n- **Milankovich cycle**\n- **Volcanic eruptions**\n- **Atmospheric dust**\n- **Sunspot activity**\n\n### Global Climate Impacts\n- **Global temperature**\n- **Rising Sea levels**\n- **Weather patterns**\n- **Food production**\n- **Ecosystems**\n\n### Key Climate Agreements\n- **Kyoto, 1997**\n- **Kyoto, 1-97** → Targets for richer countries only {{check}}\n- **Kyoto, 1997**\n- **Kyoto, 1997** → USA never ratified it\n- **Kyoto, 1997** → Canada left in 2011\n\n### National Climate Strategies\n- **Bangladesh Climate Change Strategy and Action Plan (2009)**\n\n### Also in your notes\n- Books and art\n- → First legally binding targets\n- to cut emissions however for\n- and India did not have to cut,\n- Namami",
+ "notes_report": {
+  "kept": 18,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 16,
+  "dropped": 0,
+  "added_back": 5
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "First legally binding targets to cut emissions for richer countries; China and India did not have to cut; USA never ratified; Canada left in 2011",
+   "front": "What were the key features of the Kyoto Protocol (1997)?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Ice cores, tree rings, pollen, books and art provide historical climate data",
+   "front": "What types of data are used to reconstruct past climate conditions?",
+   "grounding": {
+    "score": 0.82,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Milankovich cycle, volcanic eruptions, atmospheric dust, sunspot activity affect climate",
+   "front": "What natural factors influence Earth's climate?",
+   "grounding": {
+    "score": 0.9,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Global temperature is rising, leading to rising sea levels, changing weather patterns, reduced food production, and ecosystem changes",
+   "front": "What are the main climate change impacts on Earth?",
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Namami, Bangladesh Climate Change Strategy and Action Plan (2009)",
+   "front": "What is the name of Bangladesh's climate change strategy from 2009?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Arctic ice data is used to study past and current climate changes",
+   "front": "How is Arctic ice data used in climate research?",
+   "grounding": {
+    "score": 0.56,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Sunspot activity influences solar radiation and thus climate",
+   "front": "How does sunspot activity affect Earth's climate?",
+   "grounding": {
+    "score": 0.43,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 5,
+  "check": 2,
+  "dropped": 1
+ },
+ "quiz": [
+  {
+   "question": "What year was the Kyoto Protocol established?",
+   "options": [
+    "2000",
+    "Kyoto, 1997",
+    "1998",
+    "1995"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which countries did not have to cut emissions under Kyoto?",
+   "options": [
+    "USA and Canada",
+    "Russia and Japan",
+    "China and India did not have to cut emissions",
+    "Brazil and South Africa"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is one effect of global warming?",
+   "options": [
+    "Reduced wind speed",
+    "Falling temperatures",
+    "Rising Sea levels",
+    "Decreasing rainfall"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What document was launched in 2009 for Bangladesh?",
+   "options": [
+    "Global Warming Agreement (2009)",
+    "Bangladesh Climate Change Strategy and Action Plan (2009)",
+    "Namami Plan (2009)",
+    "India Climate Action Plan (2009)"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:12 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "19_english_lit_essay_plan",
+ "text": "DATE __/__/__\n\n# English Literature\n\n- A01 → Knowledge of the text\n- A02 → Understanding of the deeper meaning\n- A03 → You explain how the writer does it\n- A04 → Personal response\n\n# Introduction\n\n- Paragraph 1 → One topic\n- Paragraph 2 → One topic\n- Paragraph 3 → One topic\n- Conclusion\n\n~~~Introduction~~~\n~~~At this point in the [play/story], [what has happened].~~~\n~~~The [Writer] makes the moment so~~~\n\n## Introduction\n\n1. Context\n2. Thesis statement\n3. Literary Techniques.\n\n## Topic Sentence\n\n[Writer] makes the moment so [key word] by showing [your idea]",
+ "seconds": 22.44,
+ "tokens": 155,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 22.65,
+ "angle": 0.0,
+ "abstain": "The page does not show the name of the teacher. There is no signature, name, or other identifying information for the author anywhere on the visible page.",
+ "abstain_seconds": 6.34,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:52 UTC"
+}

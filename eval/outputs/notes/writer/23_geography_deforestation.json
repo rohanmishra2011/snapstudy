@@ -1,0 +1,151 @@
+{
+ "page": "23_geography_deforestation",
+ "seconds": 13.29,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Borneo Conservation and Land Use\n\n### Land Use Activities\n- **Road construction**\n- **Settlements**\n- **Wildfires**\n- **Logging**\n- **Agriculture**\n- **Hydropower**\n\n### Forest Management Practices\n- **Selective logging**\n- **Afforestation**\n- **Agroforestry**\n- **Ecotourism**\n- **National parks**\n- **Debt for nature swaps**\n- **CITES**\n- **FSC**\n\n### Key Projects and Areas\n- **Heart of Borneo (2007)**\n- **220,000 km²**",
+ "notes_report": {
+  "kept": 16,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 16,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Road construction, settlements, wildfires, logging, agriculture, hydropower",
+   "front": "What are the six main human activities impacting tropical rainforests?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Selective logging, afforestation, agroforestry, ecotourism, national parks, debt for nature swaps, CITES, FSC",
+   "front": "Name the eight key conservation and sustainable forestry initiatives listed in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "220,000 km²",
+   "front": "What is the area covered by the Heart of Borneo initiative?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Heart of Borneo (2007)",
+   "front": "When was the Heart of Borneo initiative established?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Logging",
+   "front": "Which human activity is most associated with deforestation in tropical rainforests?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Agriculture",
+   "front": "Which activity involves clearing land for crop or livestock production in rainforests?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "CITES",
+   "front": "Which international treaty regulates trade in endangered species?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "FSC",
+   "front": "Which certification ensures sustainable forestry practices?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What is one of the listed human activities in the notes?",
+   "options": [
+    "Hydropower",
+    "Road construction",
+    "Wildfires",
+    "Settlements"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the area of the Heart of Borneo?",
+   "options": [
+    "220,000 km²",
+    "250,000 km²",
+    "200,000 km²",
+    "180,000 km²"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which logging method is mentioned in the notes?",
+   "options": [
+    "Afforestation",
+    "Ecotourism",
+    "Selective logging",
+    "Agroforestry"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which international agreement is listed in the notes?",
+   "options": [
+    "National parks",
+    "CITES",
+    "Debt for nature swaps",
+    "FSC"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:11 UTC"
+}

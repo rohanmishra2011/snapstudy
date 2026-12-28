@@ -1,0 +1,151 @@
+{
+ "page": "27_geography_antarctica_threats",
+ "seconds": 11.68,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Threats to Antarctica\n\n### Resource Exploitation\n- **Resource exploitation** is a threat to Antarctica\n\n### Tourism\n- **Tourism** is a threat to Antarctica\n\n### Need for Water\n- **Need for water** is a threat to Antarctica {{check}}\n\n### Scientific Research\n- **Scientific research** is a threat to Antarctica {{check}}\n\n### Climate Change\n- **Climate change** is a threat to Antarctica {{check}}\n\n### Impact of Threats\n- **Overfishing**\n- **Tourism**\n- **Global climate system**\n- **Bio diversity loss**\n- **Ozone depletion**\n- **Food web collapse**\n\n### Legal Framework\n- **Antarctica Treaty System** started in 1959 with 12 countries\n- **Madrid protocol**\n- Marine protected areas have a **ban on mining, drilling, resource extraction**",
+ "notes_report": {
+  "kept": 11,
+  "check": 3,
+  "diagram": 0,
+  "trimmed": 7,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Overfishing is a threat to Antarctica",
+   "front": "What is one threat to Antarctica listed in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Tourism is a threat to Antarctica",
+   "front": "What is another threat to Antarctica listed in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Climate change is an impact on Antarctica",
+   "front": "What impact of human activity is listed in the notes for Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The Madrid Protocol was established in 1991",
+   "front": "When was the Madrid Protocol introduced according to the notes?",
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The Antarctica Treaty System was formed in 1959",
+   "front": "In what year was the Antarctica Treaty System established?",
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Marine protected areas ban mining and drilling",
+   "front": "What does the marine protected areas policy prohibit in Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Scientific research is a listed activity in Antarctica",
+   "front": "What activity is listed as occurring in Antarctica in the notes?",
+   "grounding": {
+    "score": 0.6,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Ozone depletion is an impact on Antarctica",
+   "front": "What environmental impact is listed in the notes related to Antarctica?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 7,
+  "check": 1,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "When was the Antarctica Treaty System established?",
+   "options": [
+    "1959",
+    "1970",
+    "1960",
+    "1980"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "When was the Madrid Protocol established?",
+   "options": [
+    "2000",
+    "1995",
+    "1991",
+    "1985"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the Antarctica Treaty System prohibit?",
+   "options": [
+    "Overfishing in waters",
+    "Scientific research",
+    "Tourism growth",
+    "Ban on mining, drilling, resource extraction"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which system is affected by Antarctica's environmental changes?",
+   "options": [
+    "Bio diversity loss",
+    "Food web collapse",
+    "Global climate system",
+    "Ozone depletion"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:12 UTC"
+}

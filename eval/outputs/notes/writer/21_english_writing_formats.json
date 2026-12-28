@@ -1,0 +1,86 @@
+{
+ "page": "21_english_writing_formats",
+ "seconds": 46.14,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Letter Structure\n\n### Opening\n- **\"Dear....\"**\n- Two sentences about why your writing\n\n### Body\n- **Body paragraph per bullet point**\n- Each paragraph explains one idea clearly {{check}}\n\n### Closing\n- **Final thought or request**\n- Ends with **\"Sincerely....\"** or **\"Love....\"** {{check}}\n\n## Report Structure\n\n### Title\n- **Title**\n\n### Purpose\n- **Sentence of purpose**\n\n### Body\n- **One paragraph per bullet**\n- Subheadings show each section’s topic {{check}}\n\n### Conclusion\n- **Conclusion /Recommendations**\n- Offers final thoughts or suggestions {{check}}\n\n## Journal Structure\n\n### Time Cue\n- **A time cue that sets the moment**\n- Example: \"Today morning...\" {{check}}\n\n### Body\n- **Body for each bullet**\n- Shows what happened → reflects current feelings {{check}}\n\n### Closing\n- **What you learnt, hope**\n\n## Speech Structure\n\n### Hook\n- **Great hook**\n\n### Audience\n- **Great audience**\n- Identifies who the speech is for {{check}}\n\n### Speaker Identity\n- **Who you are, why your speech**\n\n### Sections\n- **Firstly, etc., etc.**\n- Each section covers one key point {{check}}\n\n### Final Line\n- **A strong final line**",
+ "notes_report": {
+  "kept": 16,
+  "check": 8,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 5,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [],
+ "flashcard_report": {
+  "verified": 0,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What should start a letter?",
+   "options": [
+    "Dear...",
+    "Hi there...",
+    "Greetings...",
+    "Hello..."
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What structure does a letter have in the body?",
+   "options": [
+    "One sentence per bullet",
+    "A summary after each bullet",
+    "A body paragraph per bullet point",
+    "Two paragraphs per bullet"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What should start a report?",
+   "options": [
+    "Opening sentence",
+    "First paragraph",
+    "Title",
+    "Introduction"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What should start a speech?",
+   "options": [
+    "A strong final line",
+    "A personal story and purpose",
+    "Firstly, etc., etc.",
+    "Great hook → Great audience → who you are, why your speech"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:10 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "26_geography_antarctica_climate",
+ "text": "DATE __/__/__\n\n# Antarctica\n\naverage summer temperature = -28 C\ninterior annual average = -43.5C\ncoastal annual average = -10\nseasonal average range = 8C to -60C\n\nprecipitation annual average = 166 mm\ncoastal areas ~ 200 mm\ninner areas around 80 mm\n\nHumidity = 0.03%.\n\nStrong katabatic winds which blow up snow → visibility\nweather is variable",
+ "seconds": 15.45,
+ "tokens": 104,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 15.66,
+ "angle": 0.0,
+ "abstain": "The page doesn't show a teacher's name. The only header information present is the \"DATE\" field at the top right, which is left blank, and the rest of the page is just handwritten notes about Antarctica's climate. There's no signature, name, or other identifying mark from a teacher anywhere on it.",
+ "abstain_seconds": 11.12,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:56 UTC"
+}

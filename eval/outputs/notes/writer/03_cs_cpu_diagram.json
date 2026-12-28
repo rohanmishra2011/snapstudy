@@ -1,0 +1,186 @@
+{
+ "page": "03_cs_cpu_diagram",
+ "seconds": 17.36,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Computer System Components and Instruction Processing\n\n### Instruction Set and CPU Components\n- **Opcode**: The operation to carry out\n- **Operand**: The data to use\n- **An instruction set**: A list of all the commands that can be processed by a CPU\n\n### Input Devices\n- **Barcode Scanner**\n- **QR Code Scanner**\n- **Keyboard**\n- **Optical Mouse**\n- **Microphone**\n- **Digital Camera**\n- **Touch Screen (Resistive)**\n- **Touch Screen (Infrared)**\n- **Touch Screen (Capacitive)**\n- **2D Scanner**\n- **3D Scanner**\n\n### CPU Internal Structure {{diagram}}\n- **CPU**: Main processor unit\n- **Control Unit (CU)**: Manages control signals\n- **CIR**: Control Instruction Register (part of CU)\n- **ALU**: Performs arithmetic and logical operations\n- **ACC**: Accumulator (part of ALU)\n- **PC**: Program Counter\n- **MAR**: Memory Address Register\n- **MDR**: Memory Data Register",
+ "notes_report": {
+  "kept": 14,
+  "check": 0,
+  "diagram": 8,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [
+  {
+   "title": "CPU",
+   "arrows": [
+    {
+     "from": "Input Devices",
+     "to": "CPU",
+     "label": ""
+    },
+    {
+     "from": "CPU",
+     "to": "RAM",
+     "label": ""
+    },
+    {
+     "from": "CPU",
+     "to": "Output Devices",
+     "label": ""
+    }
+   ],
+   "groups": [
+    {
+     "name": "CPU",
+     "boxes": [
+      "Control Unit (CU)",
+      "CIR",
+      "ALU",
+      "ACC",
+      "PC",
+      "MAR",
+      "MDR"
+     ]
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "back": "Opcode: The operation to carry out",
+   "front": "What is the definition of an opcode in a computer instruction?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Operand: The data to use",
+   "front": "What is the definition of an operand in a computer instruction?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "An instruction set is a list of all the commands that can be processed by a CPU",
+   "front": "What is an instruction set in a computer system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Input devices are hardware components that allow users to interact with a computer system",
+   "front": "What is the role of input devices in a computer system?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Barcode Scanner, QR Code Scanner, Keyboard, Optical Mouse, Microphone, Digital Camera, Touch Screen (Resistive), Touch Screen (Infrared), Touch Screen (Capacitive), 2D Scanner, 3D Scanner",
+   "front": "List all the input devices mentioned in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "CPU contains Control Unit (CU), ALU, PC, MAR, MDR",
+   "front": "Which components are inside the CPU as shown in the diagram?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "PC (Program Counter), MAR (Memory Address Register), MDR (Memory Data Register)",
+   "front": "What are the three registers shown within the CPU in the diagram?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Input Devices → CPU → RAM → Output Devices",
+   "front": "What is the data flow path shown in the diagram from input to output?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What do input devices allow users to do in a computer system?",
+   "options": [
+    "Input devices display results to users",
+    "Input devices process instructions in the CPU",
+    "Input devices allow users to interact with a computer system",
+    "Input devices store data for long-term use"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What components are inside the CPU?",
+   "options": [
+    "The CPU contains a monitor and a mouse",
+    "The CPU contains RAM and a keyboard",
+    "The CPU contains a Control Unit and an ALU",
+    "The CPU contains a power supply and a fan"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does PC stand for in computer architecture?",
+   "options": [
+    "PC stands for Program Clock",
+    "PC stands for Power Circuit",
+    "PC stands for Processing Control",
+    "PC stands for Program Counter"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does MAR hold in a computer system?",
+   "options": [
+    "MAR holds the memory address to access",
+    "MAR holds the instruction from the ALU",
+    "MAR holds the data from RAM",
+    "MAR holds the output to display"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 07:50 UTC"
+}

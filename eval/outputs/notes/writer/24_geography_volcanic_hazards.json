@@ -1,0 +1,135 @@
+{
+ "page": "24_geography_volcanic_hazards",
+ "seconds": 12.04,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Volcanic Hazards\n\n### Types of Volcanic Hazards\n- **Tephra**\n- **Pyroclastic flow**\n- **Lahars**\n- **Lava flow**\n- **Earthquakes**\n- **Toxic gases**\n\n### Benefits of Volcanic Activity\n- **Geothermal energy**\n- **Fertile soil**\n- **Access to water from fractured rock aquifers**\n- **Tourism and trade**\n- Some people are too poor to move\n- Some people have family there and do not want to move",
+ "notes_report": {
+  "kept": 12,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 10,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Tephra, pyroclastic flow, lahars, lava flow, earthquakes, and toxic gases are volcanic hazards.",
+   "front": "What are the main volcanic hazards listed in the notes?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Geothermal energy, fertile soil, and access to water from fractured rock aquifers are benefits of volcanoes.",
+   "front": "What are three benefits of volcanoes mentioned in the notes?",
+   "grounding": {
+    "score": 0.82,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Tourism and trade are economic benefits of volcanoes.",
+   "front": "What are two economic benefits of volcanoes listed in the notes?",
+   "grounding": {
+    "score": 0.4,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Some people are too poor to move during volcanic disasters.",
+   "front": "Why might some people not evacuate during a volcanic disaster according to the notes?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Some people have family there and do not want to move during volcanic disasters.",
+   "front": "Why might some people choose not to evacuate during a volcanic disaster according to the notes?",
+   "grounding": {
+    "score": 0.78,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Lahars are volcanic debris flows that can travel down valleys.",
+   "front": "What is a lahar and how does it move?",
+   "grounding": {
+    "score": 0.43,
+    "status": "check"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 3,
+  "check": 3,
+  "dropped": 1
+ },
+ "quiz": [
+  {
+   "question": "What is tephra made of?",
+   "options": [
+    "Tephra is volcanic ash and fragments",
+    "Tephra is volcanic gas and steam",
+    "Tephra is water and minerals",
+    "Tephra is lava and rock fragments"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.5,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What are lahars?",
+   "options": [
+    "Lahars are volcanic earthquakes",
+    "Lahars are volcanic gases",
+    "Lahars are volcanic mudflows",
+    "Lahars are lava flows"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What is a lava flow?",
+   "options": [
+    "Lava flow is a volcanic earthquake",
+    "Lava flow is a river of molten rock",
+    "Lava flow is a volcanic gas release",
+    "Lava flow is a volcanic explosion"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 0.6,
+    "status": "check"
+   }
+  },
+  {
+   "question": "What are toxic gases?",
+   "options": [
+    "Toxic gases are dangerous volcanic emissions",
+    "Toxic gases are volcanic water sources",
+    "Toxic gases are safe volcanic emissions",
+    "Toxic gases are volcanic rock fragments"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.6,
+    "status": "check"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 0,
+  "check": 4,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:11 UTC"
+}

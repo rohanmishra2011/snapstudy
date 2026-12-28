@@ -1,0 +1,129 @@
+{
+ "page": "34_history_germany_treaties",
+ "seconds": 16.33,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Treaty of Versailles and German Losses\n\n### Land and Population Losses\n- Germany lost **13% of its land**, 12.5% of its population\n- Germany lost **48% of its iron production**, 16% of its coalfield production\n\n### Key Territorial Adjustments\n- Alsace Lorraine, Eupen and Malmedy, North-Schleswig, Polish corridor, Port of Danzig, Colonies, Rhineland\n\n### Currency Exchange Rates\n- 1918, **1 USD = 4.2 marks**\n- 1923, **1 USD = 4.2 trillion marks**\n\n### Russia's Losses\n- Russia lost **34% of its land**, 54% of its population\n- Russia lost **32% of agricultural land**, **6 billion marks**\n\n### Numbered Points\n- **2, 3 comes**\n- **4 ors, 6 comes**",
+ "notes_report": {
+  "kept": 9,
+  "check": 0,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 5,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Germany lost 13% of its land, 12.5% of its population, 48% of its iron production, 16% of its coalfield production",
+   "front": "What percentage of its land and iron production did Germany lose according to the treaty?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Alsace Lorraine, Eupen and Malmedy, North-Schleswig, Polish corridor, Port of Danzig, Colonies, Rhineland",
+   "front": "What territories did Germany lose as part of the treaty?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1918, 1 USD = 4.2 marks",
+   "front": "What was the exchange rate between USD and marks in 1918?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "1923, 1 USD = 4.2 trillion marks",
+   "front": "What was the exchange rate between USD and marks in 1923?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Russia lost 34% of its land, 54% of its population, 32% of agricultural land, 6 billion marks",
+   "front": "What percentage of land and population did Russia lose according to the treaty?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "2, 3 comes",
+   "front": "What happens after the sequence 1, 2, 3?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "4 ors, 6 comes",
+   "front": "What happens after the sequence 4, 5, 6?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 7,
+  "check": 0,
+  "dropped": 1
+ },
+ "quiz": [
+  {
+   "question": "What percentage of its land did Germany lose?",
+   "options": [
+    "Germany lost 15% of its land",
+    "Germany lost 13% of its land",
+    "Germany lost 12% of its land",
+    "Germany lost 14% of its land"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What was the exchange rate in 1918?",
+   "options": [
+    "1919, 1 USD = 4.2 marks",
+    "1920, 1 USD = 4-2 marks",
+    "1918, 1 USD = 4.2 marks",
+    "1923, 1 USD = 4.2 marks"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What percentage of its land did Russia lose?",
+   "options": [
+    "Russia lost 34% of its land",
+    "Russia lost 32% of its land",
+    "Russia lost 33% of its land",
+    "Russia lost 35% of its land"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 3,
+  "check": 0,
+  "dropped": 1
+ },
+ "when": "2026-12-28 10:13 UTC"
+}

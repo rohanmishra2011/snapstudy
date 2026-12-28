@@ -1,0 +1,21 @@
+{
+ "page": "28_geography_rivers_coasts",
+ "text": "DATE ______________ 10/11\n\nUpper course\n- Waterfalls and gorges\n- Rapids\n- Interlocking spurs\n- Potholes\n- V-shaped valleys\n\nNamami Gange Program (2014)\n\nGanges /Bhramaputra, Bangladesh → Flooding\n- Natural causes\n- cyclones, Himalayan ice and snow\n\nCoastal processes\n- Mass Hydraulic action\n- Attrition\n- Abrasion\n- Solution\n\n5° → 30°\n27°C, 50 - 60m deep\n\n- Seawalls\n- Groynes\n- Rip Raps\n- Gabions\n- Revetments\n\n- Beach replenishment\n- Dune regeneration\n- Cliff regading\n- Mangrove restoration\n\nFAP\nFlooding\n\nNamami Gange Program",
+ "seconds": 14.05,
+ "tokens": 174,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 14.26,
+ "angle": 0.0,
+ "abstain": "The page doesn't show a teacher's name. The only name-like entry is the handwritten \"10/4\" at the top right, which looks like a date rather than a person, and the \"DATE\" line at the top left is left blank. So there's no teacher identified on this page.",
+ "abstain_seconds": 6.6,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 09:33 UTC"
+}

@@ -1,0 +1,115 @@
+{
+ "page": "22_english_interview_article",
+ "seconds": 9.21,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Interview Structure\n\n### Interview Flow\n- **Interviewer**\n- **Interviewer**\n\n### Interviewee Response\n- **Interviewee**\n- **Interviewee**\n\n### Article Structure\n- **Headline**: Catchy\n- **Intro paragraph**: Sets up the topic and hooks the reader\n- **Body paragraph**\n- **Concluding paragraph**\n\n### Article Bullet Points\n- **1a)** See Such in charge\n- **1b)** ii) No {{check}}\n\n### Also in your notes\n- ____________________\n- → Start by responding directly\n- → Then add feeling\n- i) The and",
+ "notes_report": {
+  "kept": 9,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 7,
+  "dropped": 1,
+  "added_back": 4
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "1. Headline (Catchy, snazzy)",
+   "front": "What is the first element in an article structure?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "2. Intro paragraph that sets up the topic, and hooks the reader",
+   "front": "What does the second element in an article structure do?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "3. Body paragraph for each bullet",
+   "front": "What is the third element in an article structure?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "4. Concluding paragraph with final judgement",
+   "front": "What is the fourth element in an article structure?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "→ Start by responding directly",
+   "front": "What should you do first when responding in an interview?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "→ Then add feeling",
+   "front": "What should you do after responding directly in an interview?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$Interviewer:____________________$",
+   "front": "Who asks questions in an interview?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 7,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What should you do first in an interview response?",
+   "options": [
+    "Begin with a story",
+    "Start by responding directly",
+    "Respond with emotion",
+    "Add feeling first"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What is the first element in an article?",
+   "options": [
+    "Intro paragraph",
+    "Headline (Catchy, snazzy)",
+    "Conclusion",
+    "Body paragraph"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 2,
+  "check": 0,
+  "dropped": 2
+ },
+ "when": "2026-12-28 10:11 UTC"
+}

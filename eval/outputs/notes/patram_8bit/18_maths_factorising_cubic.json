@@ -1,0 +1,21 @@
+{
+ "page": "18_maths_factorising_cubic",
+ "text": "# Factorising a cubic completely\n\neg. $x^3 + ax^2 + bx + c$\n\nSTEP 1 $\\Rightarrow$ Find the positive and negative factors of c\n\nSTEP 2 $\\Rightarrow$ test them all with the polynomial to see if 0 is obtained. If it is $x - (the factor)$ is a factor of $f(x)$\n\nSTEP 3 $\\Rightarrow$ Division, STEP $\\Rightarrow$ Factorise the quotient\n\neg. $x^3 - 3x^2 - 13x + 15$\n\n$15 = \\pm 1, \\pm 3, \\pm 5, \\pm 15$ $xC - 1$ is a factor\n\n$(1)^3 - 3(1)^2 - 13 + 15$\n\n$1 - 3 + 2 = -2 + 2 = 0$",
+ "seconds": 27.82,
+ "tokens": 188,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.21,
+ "read_total_seconds": 28.29,
+ "angle": -2.5,
+ "abstain": "The page doesn't show a teacher's name. It's a handwritten math note on a lined notebook page, and the only text on it is the title \"Factoring a cubic completely,\" the step-by-step instructions (Step 1, Step 2, Step 3), and a worked example with the polynomial x³ − 3x² − 13x + 15. There's no signature, name, or other identifying mark from a teacher anywhere on the page, so I can't tell you who wrote it.",
+ "abstain_seconds": 17.38,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:52 UTC"
+}

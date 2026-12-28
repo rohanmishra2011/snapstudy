@@ -1,0 +1,21 @@
+{
+ "page": "09_cs_input_output_sensors",
+ "text": "DATE __/__/__\n\nInput Devices\n→ Allow users to interact with a computer system\nOutput Devices\n→ Recieve information from a computer system and present it to users in an understandable form\n\nInput Devices\n→ Barcode Scanner\n→ QR code scanner\n→ Digital Camera\n→ Microphone\n→ Speaker\n→ Optical Mouse\n→ Keyboard\n→ Resistive Touch Screen\n→ Infrared Touch Screen\n→ Capacitive Touch Screen\n→ 2D Scanner\n→ 3D Scanner\n\nOutput Devices\n→ Actuator\n→ Digital Light Processing (DLP) Proj\n→ Inkjet Printer\n→ Laser Printer\n→ LED Screen\n→ LCD Screen\n→ LCD Projector\n→ Speaker\n→ 3D Printer\n\nSensors\n→ Accelerometer\n→ Flow\n→ Level\n→ Proximity\n→ Infra-red\n→ Light\n→ Pressure\n→ Gas\n→ Humidity\n→ Temperature\n→ pH\n→ Moisture\n→ Magnetic Field",
+ "seconds": 28.94,
+ "tokens": 201,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.21,
+ "read_total_seconds": 29.38,
+ "angle": 3.5,
+ "abstain": "The page does not show the name of the teacher. The only header information present is a blank \"DATE\" line at the top right, and the rest of the page consists solely of handwritten notes on input devices, output devices, and sensors. No signature, name, or other identifying mark for a teacher appears anywhere on the page.",
+ "abstain_seconds": 11.77,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.3,
+ "when": "2026-12-28 08:03 UTC"
+}

@@ -1,0 +1,13 @@
+{
+ "page": "00986",
+ "text": "to their aid.",
+ "truth": "to their aid .",
+ "seconds": 1.28,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:46 UTC"
+}

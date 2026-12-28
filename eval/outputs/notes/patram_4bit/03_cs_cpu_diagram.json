@@ -1,0 +1,21 @@
+{
+ "page": "03_cs_cpu_diagram",
+ "text": "DATE __/__/__\n\nOpcode: The operation to carry out\nOperand: The data to use\n\n[Figure: A hand-drawn block diagram of a computer system showing Input Devices, CPU (with Control Unit, ALU, PC, MAR, MDR), and RAM, with arrows indicating data flow.]\n\nAn instruction set is a list of all the commands that can be processed by a CPU\n\nInput devices are hardware components that allow users to interact with a computer system.\n\n- Barcode Scanner\n- QR Code Scanner\n- Keyboard\n- Optical Mouse\n- Microphone\n- Digital Camera\n- Touch Screen (Resistive)\n- Touch Screen (Infrared)\n- Touch Screen (Capacitive)\n- 2D Scanner\n- 3D Scanner",
+ "seconds": 14.19,
+ "tokens": 159,
+ "looped": false,
+ "diagram": "Yes, there is a diagram on this page. It’s a hand-drawn block diagram illustrating the internal structure of a computer system, specifically focusing on the CPU and its components.\n\nHere’s a description and list of all labels in the diagram:\n\n---\n\n**Diagram Description:**\n\nThe diagram shows a central rectangular box labeled **CPU**, which contains several sub-components arranged in a hierarchical or functional layout:\n\n- At the top left inside the CPU box: **Control Unit (CU)** — with a smaller box labeled **CIR** (Control Instruction Register) beneath it.\n- At the top right inside the CPU box: **ALU** (Arithmetic Logic Unit) — with a smaller box labeled **ACC** (Accumulator) beneath it.\n- Below the CU and ALU, still within the CPU box: **PC** (Program Counter), **MAR** (Memory Address Register), and **MDR** (Memory Data Register). These are shown as connected boxes with arrows indicating data flow between them.\n- To the left of the CPU box: an arrow points from **Input Devices** to the CPU.\n- To the right of the CPU box: an arrow points from the CPU to **RAM**.\n- Below the CPU box: an arrow points from the CPU to **Output Devices**.\n\nAdditionally, there’s a curved arrow at the bottom right pointing from the CPU to **RAM**, suggesting data storage or retrieval.\n\n---\n\n**Labels in the Diagram:**\n\n1. **CPU** — Main processor unit.\n2. **Control Unit (CU)** — Manages control signals.\n3. **CIR** — Control Instruction Register (part of CU).\n4. **ALU** — Performs arithmetic and logical operations.\n5. **ACC** — Accumulator (part of ALU).\n6. **PC** — Program Counter.\n7. **MAR** — Memory Address Register.\n8. **MDR** — Memory Data Register.\n9. **Input Devices** — External hardware for user interaction.\n10. **Output Devices** — External hardware for displaying results.\n11. **RAM** — Random Access Memory for temporary data storage.\n\n---\n\nThis diagram visually represents how input is processed by the CPU, how instructions are fetched (via PC), how data is fetched and stored (via MAR/MDR), and how results are output — forming the core operational loop of a computer system.",
+ "diagram_seconds": 35.72,
+ "prepare_seconds": 0.15,
+ "read_total_seconds": 50.54,
+ "angle": 0.0,
+ "abstain": "The page does not show a teacher's name. The only header field on the sheet is the \"DATE\" line at the top left, and the rest of the page consists of handwritten notes and a diagram about computer hardware (CPU, RAM, input/output devices, etc.). There is no signature, name, or title identifying a teacher anywhere on the page.",
+ "abstain_seconds": 8.76,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:41 UTC"
+}

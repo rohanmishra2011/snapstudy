@@ -1,0 +1,21 @@
+{
+ "page": "24_geography_volcanic_hazards",
+ "text": "DATE __________\n\n# Volcanic Hazards\n\n- Tephra\n- Pyroclastic Flow\n- Lahars\n- Lava Flow\n- Earthquakes\n- Toxic gases\n\n- Geothermal energy\n- Fertile soil\n- Access to water from fractured rock aquifers\n- Tourism and trade\n- Some people are too poor to move\n- Some people have family there and do not want to move.",
+ "seconds": 14.4,
+ "tokens": 94,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 14.61,
+ "angle": 0.0,
+ "abstain": "The page does not show the name of the teacher. The only header information present is the \"DATE\" line at the top left, which is left blank, and the rest of the page consists solely of the handwritten title \"Volcanic Hazards\" and the list of hazards and impacts. No teacher's name appears anywhere on the page.",
+ "abstain_seconds": 11.46,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:55 UTC"
+}

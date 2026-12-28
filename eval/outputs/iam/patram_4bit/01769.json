@@ -1,0 +1,13 @@
+{
+ "page": "01769",
+ "text": "Complete her mission.\" Paired, did Dai. For the",
+ "truth": "complete her mission . \" Paled , did Dai . For the",
+ "seconds": 2.57,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:47 UTC"
+}

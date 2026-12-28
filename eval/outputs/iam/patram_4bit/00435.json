@@ -1,0 +1,13 @@
+{
+ "page": "00435",
+ "text": "As we are unable to cure our own bodies",
+ "truth": "As we are unable to cure our own bodies",
+ "seconds": 2.39,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:45 UTC"
+}

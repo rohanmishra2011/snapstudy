@@ -1,0 +1,21 @@
+{
+ "page": "29_geography_climate_change",
+ "text": "DATE __/__/__\n\nTemperature data\nIce cores\nArctic ice\nBooks and art\nTree rings\nPollen\n\nMilankovich cycle\nVolcanic eruptions\nAtmospheric dust\nSunspot activity\n\nKyoto, 1997\n→ First legally binding targets\nto cut emissions however for\nricher countries however China\nand India did not have to cut,\nthe USA never ratified it and\nCanada left in 2011\n\nGlobal temperature\nRising Sea levels\nWeather patterns\nFood production\nEcosystems\n\nNamami\nBangladesh Climate Change Strategy and Action Plan (2009)",
+ "seconds": 18.96,
+ "tokens": 130,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.04,
+ "read_total_seconds": 19.17,
+ "angle": 0.0,
+ "abstain": "The teacher's name is **Namami**.\n\nIt’s written at the bottom of the page, just above the title “Bangladesh Climate Change Strategy and Action Plan (2009)”, which suggests it’s a note or summary related to that document — likely prepared by a student under the guidance or supervision of their teacher, **Namami**.\n\nThis is common in school notebooks where students write notes on topics taught by their teacher, and the teacher’s name is sometimes noted for attribution or credit.\n\n✅ So, the answer is: **Namami**",
+ "abstain_seconds": 16.68,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:58 UTC"
+}

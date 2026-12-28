@@ -1,0 +1,137 @@
+{
+ "page": "02_physics_radiation_equations",
+ "seconds": 13.59,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Types of Radiation\n\n### Alpha Particles (α)\n- Charge of **2+**\n- Same as a helium nucleus $^4_2\\text{He}$\n- **highest ionising power**\n- **highest charge**\n- **highest kinetic energy**\n- **highest mass**\n\n### Beta Particles (β-)\n- Fast-moving electrons\n- Charge of **1-**\n- Neutron = proton + electron\n\n### Gamma Radiation (γ)\n- Electromagnetic waves\n- No charge\n\n### Radiation Decay Equations\n- Alpha radiation: $ ^A_Z X \\rightarrow ^{A-4}_{Z-4} X + ^4_2 \\alpha $\n- Beta radiation: $ ^A_Z X \\rightarrow ^{A}_{Z+1} X + ^0_{-1} \\beta $\n- Gamma radiation: $ ^A_Z X \\rightarrow ^{A}_{Z} X + ^0_0 \\sgamma $ {{check}}\n\n### Also in your notes\n- Beta-particles (β-)\n- $$ ^A_Z X \\rightarrow ^{A}_{Z} X + ^0_0 \\gamma $$",
+ "notes_report": {
+  "kept": 13,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 0,
+  "dropped": 0,
+  "added_back": 2
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Charge of 2+",
+   "front": "What is the charge of an alpha particle?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Same as a helium nucleus $^4_2\\text{He}$",
+   "front": "What does an alpha particle correspond to in nuclear notation?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Electromagnetic waves",
+   "front": "What type of waves are gamma rays?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "No charge",
+   "front": "What is the charge of gamma radiation?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Fast-moving electrons",
+   "front": "What are beta particles?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Neutron = proton + electron",
+   "front": "What equation describes the composition of a neutron?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$^A_Z X \\rightarrow ^{A-4}_{Z-4} X + ^4_2 \\alpha$",
+   "front": "What is the nuclear equation for alpha decay?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "$^A_Z X \\rightarrow ^A_{Z+1} X + ^0_{-1} \\beta$",
+   "front": "What is the nuclear equation for beta decay?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 8,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What is an alpha particle equivalent to?",
+   "options": [
+    "Alpha particles are equivalent to a proton",
+    "Alpha particles are the same as a helium nucleus",
+    "Alpha particles are equivalent to a neutron",
+    "Alpha particles are equivalent to an electron"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What type of radiation is gamma radiation?",
+   "options": [
+    "Gamma radiation is a magnetic field",
+    "Gamma radiation is electromagnetic waves",
+    "Gamma radiation is a stream of electrons",
+    "Gamma radiation is a particle with mass"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What does the note say about a neutron?",
+   "options": [
+    "Neutron equals proton plus proton",
+    "Neutron equals electron plus electron",
+    "Neutron equals proton plus electron",
+    "Neutron equals proton plus positron"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 0.6,
+    "status": "check"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 2,
+  "check": 1,
+  "dropped": 0
+ },
+ "when": "2026-12-28 07:49 UTC"
+}

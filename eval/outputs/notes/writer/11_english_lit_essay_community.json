@@ -1,0 +1,105 @@
+{
+ "page": "11_english_lit_essay_community",
+ "seconds": 13.14,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## The Role of Stories in Community and Work\n\n### Enjambment and Task Flow\n- **Enjambment**: forms \"corn was grated...\" to \"were told\"\n- **Enjambment** shows tasks flow smoothly without abrupt stops or difficulties.\n- **Enjambment**: synchronizes work tasks\n- **Enj等** shows stories bring people together to complete tasks, shortening the effort.\n\n### Stories and Community Identity\n- **Stories** weave identities of people and \"fingers\" stitching, forming community.\n- **Stories**\n- **Stories**\n\n### Nocturnal Stories and Women Peasants\n- **Nocturnal** nature of stories shows time of magic and rest.\n- Stories provide **ephemeral** yet **strong** impact on women and peasants.\n- Stories ease the minds and bodies of women and peasants after long workdays.\n- The storyteller is described as \"spinning, gathering air to a single\"\n\n### Repetition and Anaphora\n- **Anaphoric repetition**\n- The repetition highlights \"women\" and \"peasants\" as central figures. {{check}}\n- The repetition shows that despite stories, people still have work to do in the morning.",
+ "notes_report": {
+  "kept": 13,
+  "check": 1,
+  "diagram": 0,
+  "trimmed": 5,
+  "dropped": 0,
+  "added_back": 0
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "The enjambment form 'corn was grated... to were told' shows stories easing tasks and making them smoother.",
+   "front": "How does enjambment in the text show the stories' impact on daily tasks?",
+   "grounding": {
+    "score": 0.82,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Enjambment shows tasks are synchronized without abrupt stops or difficulties.",
+   "front": "What does enjambment reveal about the synchronization of tasks in the text?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The stories have a strong yet ephemeral impact on women and peasants.",
+   "front": "What does Lochhead show about the stories' impact on women and peasants?",
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "The storyteller is described as 'spinning, gathering air to a single','front':'How is the storyteller described in the text?'}]}",
+   "front": "How does the enjambment show the stories' ability to bring people together?",
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "quiz": [
+  {
+   "question": "What does enjambment show about task completion?",
+   "options": [
+    "enjambment shows task failure",
+    "enjambment shows task delay",
+    "enjambment shows task interruption",
+    "enjambment shows smooth task completion"
+   ],
+   "answer": 3,
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What do stories do for women and peasants?",
+   "options": [
+    "stories disrupt women and peasants sleep",
+    "stories ease women and peasants minds",
+    "stories cause women and peasants stress",
+    "stories increase women and peasants fatigue"
+   ],
+   "answer": 1,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "How is the storyteller described?",
+   "options": [
+    "storyteller reads books",
+    "storyteller spins yarn",
+    "storyteller gathers air",
+    "storyteller sings songs"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 2,
+  "check": 1,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:08 UTC"
+}

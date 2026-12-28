@@ -1,0 +1,13 @@
+{
+ "page": "01160",
+ "text": "comparing the failure of a subsidized duke",
+ "truth": "comparing the failure of a subsidized duke",
+ "seconds": 1.86,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:46 UTC"
+}

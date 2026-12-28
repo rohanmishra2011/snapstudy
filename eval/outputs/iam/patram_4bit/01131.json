@@ -1,0 +1,13 @@
+{
+ "page": "01131",
+ "text": "role, a Saked Leg of mutton with oysters real stuffing and a",
+ "truth": "sole , a baked leg of mutton with oyster & veal stuffing and a",
+ "seconds": 2.29,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:46 UTC"
+}

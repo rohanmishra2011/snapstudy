@@ -1,0 +1,21 @@
+{
+ "page": "21_english_writing_formats",
+ "text": "DATE __/__/__\n\n# Letter\n\n1. \"Dear....\"\n2. Two sentences about why your writing\n3. A body paragraph per bullet point\n4. Close with a final thought or request\n5. \"Sincerely....\", \"Love....\"\n\n# Report\n\n1. Title\n2. Sentence of purpose\n3. Body (one paragraph per bullet) (Subheadings)\n4. Conclusion /Recommendations\n\n# Journal\n\n1. A time cue that sets the moment (\"Today morning....\")\n2. Body for each bullet (what happened → show you feel now)\n3. (Close) (what you learnt, hope)\n\n# Speech\n\n1. Great hook → Great audience → who you are, why your speech\n2. Section per bullet (Firstly, etc, etc)\n3. A strong final line",
+ "seconds": 26.33,
+ "tokens": 175,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.22,
+ "read_total_seconds": 26.81,
+ "angle": -1.0,
+ "abstain": "The page does not show the name of the teacher. It only contains a list of writing structure guidelines for different genres (Letter, Report, Journal, Speech) and a blank date field.",
+ "abstain_seconds": 8.74,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:53 UTC"
+}

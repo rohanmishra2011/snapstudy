@@ -1,0 +1,21 @@
+{
+ "page": "17_maths_integration_trig_and_curve",
+ "text": "DATE __/__/__\n\n1) $\\int \\cos(ax+b) dx = \\frac{1}{d(ax+b)} \\left( \\sin(ax+b) \\right) + c$\n\n2) $\\int \\sin(ax+b) dx = \\frac{1}{d(ax+b)} \\left( -\\cos(ax+b) \\right) + c$\n\n3) $\\int \\sec^2(ax+b) dx = \\frac{1}{d(ax+b)} \\left( \\sec^2(ax+b) \\right) + c$\n\n$\\frac{dy}{dx} = 6x^2 - 4$, curve goes through $\\frac{1}{3}, 3$\n\n$\\int (6x^2 - 4) dx = \\frac{6x^3}{3} - \\frac{4x}{1} + c = 2x^3 - 4x + c$\n\n$y = 2x^3 - 4x + c$\n$3 = 2(1)^3 - 4(1) + c$\n$3 = 2 - 4 + c$\n$3 = -2 + c, c = S$\n\nCurve = $2x^3 - 4x + S$",
+ "seconds": 37.42,
+ "tokens": 264,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.13,
+ "read_total_seconds": 37.77,
+ "angle": 1.5,
+ "abstain": "The page does not show the name of the teacher. The only header information present is the \"DATE\" field at the top left, which is left blank, and there is no signature, name, or other identifying mark anywhere on the page.",
+ "abstain_seconds": 10.09,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:51 UTC"
+}

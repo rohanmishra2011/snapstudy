@@ -1,0 +1,21 @@
+{
+ "page": "12_english_lit_essay_night",
+ "text": "DATE __/__/__\n\nThe repetition shows this is the repetitive part of their life that they can not fix. To continue to stir themselves and go to work to finish on their television tasks. It shows the understandable \"ephemeral impact of the stories to capture the minds of the audience in the night and places a limit on the power and impact of the stories as it only provides temperate relief from the struggles of the people's daily life. However, as ephemeral as these stories are, the stories impact is shown to provide hope to the people. Personification is used to show the stories as bats as they \"hung themselves upside down\". It shows the stories as nocturnal elements and describing the stories as too animals that are alive and nocturnal gives us a sense of certainty makes the stories seem like living creatures and helps to cement the role the stories play on the life of these people. It also gives a sense of certainty that the stories will soar through the air again in the night and shows the sense of hope that these stories give to the people as they will always return in the night and offers the impact of the stories to ease the grueling work of the tasks throughout the day with the hope of the stories in the night.",
+ "seconds": 33.98,
+ "tokens": 253,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.05,
+ "read_total_seconds": 34.24,
+ "angle": 0.0,
+ "abstain": "The image does not include the name of the teacher. The page only shows a handwritten essay with a \"DATE\" field at the top left, and there is no signature, name, or other identifying mark from a teacher anywhere on the visible page.",
+ "abstain_seconds": 9.21,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:48 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "10_english_lit_essay_start",
+ "text": "DATE __/__/__\n\n## Section A\n\n(Q2) The power of the stories to capture the attention of the people for a few moments despite all the work.\n\nA# In the poem, \"Storyteller\", the poet, Liz Lochhead strikingly conveys the impact of the stories in Storyteller by showcasing the sense of unity that the stories bring, the ability of the stories to ease the relentless hardwork and also the nocturnal nature of the stories. Liz Lochhead uses alliteration, strong precise diction, structural devices like enjambments, similes and metaphors to strikingly convey the impact of the stories.\n\nFirstly, Lochhead shows the stories ability to bring the people together which shows the impact of the stories in creating a sense of unity and togetherness and comments on how these stories have built up the community that we see. Lochhead uses alliteration when she says \"five or forty fingers were hard stitched\" as she recited stories. The use of the This shows that although the work was hard, every day different numbers of people listen which shows how the stories not only impact one person but can bring together \"forty\" people. The alliteration further emphasises on the sheer number of people that the stories can bring together. The word \"fingers\"",
+ "seconds": 38.92,
+ "tokens": 270,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.09,
+ "read_total_seconds": 39.3,
+ "angle": 1.0,
+ "abstain": "The image does not include the name of the teacher. The page only shows the student's handwritten essay (titled \"Section A,\" marked Q2) with a blank \"DATE\" line at the top; there is no signature, name, or other identifying mark from a teacher anywhere on the page.",
+ "abstain_seconds": 10.98,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:46 UTC"
+}

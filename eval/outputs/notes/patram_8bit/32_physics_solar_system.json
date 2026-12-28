@@ -1,0 +1,21 @@
+{
+ "page": "32_physics_solar_system",
+ "text": "DATE __/__/__\n\n# Mercury\n\nMercury, Venus, Earth, Mars, & the Jupiter, Saturn, Uranus, Neptune\n\nThe solar system consists of\n- The sun\n- Eight planets\n- Dwarf planets\n- Natural and artificial satellites\n- Asteroids and comets\n\nAsteroid\n- Small rocky object, between Mars and Jupiter (asteroid belt), orbits the Sun\n\nComets\n- Made of dust and ice and have highly elliptical orbits around the Sun. The ice melts as the comet nears the Sun to form a comet tail.\n\n4 Inner Planets → rocky and small, 4 Outer planets → gaseous and large\n\ntime = distance / speed = 5.8 x 10^10 / 8 x 10^8 ≈ 1.6666667\n≈ 1.75\n≈ 193.333\n≈ 1935",
+ "seconds": 28.3,
+ "tokens": 193,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.26,
+ "read_total_seconds": 28.82,
+ "angle": 0.0,
+ "abstain": "The page doesn't actually give a teacher's name. The only name‑like marks at the top are two short handwritten signatures (one on the left, one in the middle), and neither is legible enough to read as a name, and there's no printed name or signature line anywhere on the page. So based on what's visible, the writer's name can't be determined.",
+ "abstain_seconds": 13.68,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:59 UTC"
+}

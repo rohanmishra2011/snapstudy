@@ -1,0 +1,21 @@
+{
+ "page": "34_history_germany_treaties",
+ "text": "# History\n\nDATE __/__/__\n\nGermany lost 13% of its land, 12.5% of its population, 48% of its iron production, 16% of its coalfield production\n\nAlsace Lorraine, Eupen and Malmedy, North-Schleswig, Polish corridor, Port of Danzig, Colonies, Rhineland\n\n1918, 1 USD = 4.2 marks\n1923, 1 USD = 4.2 trillion marks\n\nRussia lost 34% of its land, 54% of its population, 32% of agricultural land, 6 billion marks\n\n1, 4, 5\n\n1, 2, 3\n↓\n2, 3 comes\n\n4, 5, 6\n↓\n4 ors, 6 comes",
+ "seconds": 15.39,
+ "tokens": 179,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.21,
+ "read_total_seconds": 15.88,
+ "angle": -2.0,
+ "abstain": "The page does not show a teacher's name. The only header information present is the subject title \"History\" and a blank \"DATE\" field; there is no signature, name, or other identifying mark from a teacher anywhere on the page.",
+ "abstain_seconds": 7.0,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.9,
+ "when": "2026-12-28 09:37 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "23_geography_deforestation",
+ "text": "DATE __/__/__\n\nRoad construction\nSettlements\nWildfires\nHydropower\nAgriculture\nLogging\n\nRoad construction\nSettlements\nWildfires\nLogging\nAgriculture\nHydropower\n\nSelective logging\nAfforestation\nAgroforestry\nEcotourism\nNational parks\nDebt for nature swaps\nCITES\nFSC\n\nHeart of Borneo (2007)\n220,000 km²",
+ "seconds": 15.84,
+ "tokens": 96,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.08,
+ "read_total_seconds": 16.15,
+ "angle": 1.0,
+ "abstain": "The page does not show the name of the teacher. The only header information present is a blank \"DATE\" line at the top right, and the rest of the page consists solely of handwritten notes (a list of topics on the left and a reference to \"Heart of Borneo (2007)\" on the right). No teacher's name appears anywhere on the page.",
+ "abstain_seconds": 13.56,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 09:54 UTC"
+}

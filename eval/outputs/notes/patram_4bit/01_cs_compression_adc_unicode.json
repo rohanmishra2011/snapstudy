@@ -1,0 +1,21 @@
+{
+ "page": "01_cs_compression_adc_unicode",
+ "text": "DATE __________\n\n2a) $640 \\times 512 \\times 1$ [8 bits = 256 colours]\n$= 327680$ bytes [8 bits = 1 byte]\n$\\frac{327680}{1024} = 320$ KiB\n\nb) Lossless compression algorithms should be used, specifically the run-length encoding (RLE) algorithm must be used. It will group together the large areas of one colour as identical elements and represent them as a single value with a count and hence this reduces the filesize of the loop.\n\n3a) using a fixed number of bits, the amplitude of the sound at SET time intervals known as the sample resolution, samples. These samples can be converted into digital binary code and stored in secondary storage in the computer.\n\nb) The app uses Unicode instead of ASCII because Unicode uses 16 bits to represent every character or symbol and hence there is a minimum of $2^{16}$ possible symbols or characters that Unicode can represent. ASCII uses only 7 bits to represent each character or symbol and hence there are only",
+ "seconds": 21.62,
+ "tokens": 224,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.09,
+ "read_total_seconds": 22.09,
+ "angle": 2.0,
+ "abstain": "null",
+ "abstain_seconds": 3.68,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 07:39 UTC"
+}

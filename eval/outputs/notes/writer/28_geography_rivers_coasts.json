@@ -1,0 +1,143 @@
+{
+ "page": "28_geography_rivers_coasts",
+ "seconds": 19.16,
+ "writer": "qwen3:4b-instruct",
+ "read_by": "patram_4bit",
+ "notes": "## Upper Course Features and Coastal Processes\n\n### Upper Course Landforms\n- **Waterfalls**\n- **Gorges**: are deep {{check}}\n- **Rapids**\n- **Interlocking spurs**\n- **Potholes**\n- **V-shaped valleys**\n\n### Natural Causes of Flooding\n- **Cyclones**\n- **Himalayan ice and snow**\n\n### Coastal Erosion Processes\n- **Mass**\n- **Hydraulic action**\n- **Attrition**\n- **Abrasion**\n- **Solution**\n\n### Coastal Protection Structures\n- **Seawalls**\n- **Groynes**\n- **Rip Raps**\n- **Gabions**\n- **Revetments**\n\n### Coastal Restoration Methods\n- **Beach replenishment**\n- **Dune regeneration**\n- **Cliff regading**\n- **Mangrove restoration**\n\n### Temperature and Depth\n- $5^\\circ$ to $30^\\circ$ is the range of latitudes affecting coastal processes {{check}}\n- $27^\\circ\\text{C}$ is the average temperature in these regions {{check}}\n- $50 - 60\\text{m}$ is the depth range of the water\n\n### Namami Gange Program\n- **Namami Gange Program (2014)**\n- **Ganges / Bhramaputra, Bangladesh → Flooding**\n- **FAP**\n\n### Also in your notes\n- DATE ______________ 10/11",
+ "notes_report": {
+  "kept": 25,
+  "check": 3,
+  "diagram": 0,
+  "trimmed": 25,
+  "dropped": 0,
+  "added_back": 1
+ },
+ "drawings": [],
+ "flashcards": [
+  {
+   "back": "Waterfalls and gorges form in upper course rivers",
+   "front": "What landforms form in the upper course of a river?",
+   "grounding": {
+    "score": 0.67,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Rapids occur in the upper course of rivers",
+   "front": "What feature occurs in the upper course of rivers due to fast flow?",
+   "grounding": {
+    "score": 0.6,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Interlocking spurs are formed by river erosion",
+   "front": "What landform results from river erosion in mountainous areas?",
+   "grounding": {
+    "score": 0.4,
+    "status": "check"
+   }
+  },
+  {
+   "back": "V-shaped valleys are carved by river erosion",
+   "front": "What valley shape is created by river erosion in the upper course?",
+   "grounding": {
+    "score": 0.4,
+    "status": "check"
+   }
+  },
+  {
+   "back": "Natural flooding causes include cyclones and Himalayan ice and snow",
+   "front": "What natural causes lead to flooding in the Ganges and Bhramaputra?",
+   "grounding": {
+    "score": 0.88,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Coastal processes include hydraulic action, attrition, abrasion, and solution",
+   "front": "Name four coastal processes that shape coastlines?",
+   "grounding": {
+    "score": 0.88,
+    "status": "verified"
+   }
+  },
+  {
+   "back": "Seawalls, groynes, rip raps, gabions, and revetments are coastal defenses",
+   "front": "What are five types of coastal defenses used to protect shores?",
+   "grounding": {
+    "score": 0.88,
+    "status": "verified"
+   }
+  }
+ ],
+ "flashcard_report": {
+  "verified": 3,
+  "check": 4,
+  "dropped": 1
+ },
+ "quiz": [
+  {
+   "question": "When did the Namami Gange Program begin?",
+   "options": [
+    "Namami Gange Program launched in 2016",
+    "Namami Gange Program started in 2015",
+    "Namami Gange Program started in 2014",
+    "Namami Gange Program began in 2013"
+   ],
+   "answer": 2,
+   "grounding": {
+    "score": 0.8,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "Which rivers flood in Bangladesh?",
+   "options": [
+    "Ganges and Bhramaputra flood in Bangladesh",
+    "Indus and Ganges flood in Pakistan",
+    "Bhramaputra and Brahmaputra flood in Nepal",
+    "Ganges and Yamuna flood in India"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 0.75,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What natural causes cause flooding in Bangladesh?",
+   "options": [
+    "Cyclones, Himalayan ice and snow cause flooding",
+    "Tsunamis, monsoons, river overflow",
+    "Volcanoes, earthquakes, heavy rain",
+    "Storms, melting glaciers, wind"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  },
+  {
+   "question": "What are coastal protection structures?",
+   "options": [
+    "Seawalls, groynes, rip raps, gabions, revetments",
+    "Breakwaters, jetties, seawalls, dikes",
+    "Rip currents, waves, tides, erosion",
+    "Beaches, dunes, mangroves, piers"
+   ],
+   "answer": 0,
+   "grounding": {
+    "score": 1.0,
+    "status": "verified"
+   }
+  }
+ ],
+ "quiz_report": {
+  "verified": 4,
+  "check": 0,
+  "dropped": 0
+ },
+ "when": "2026-12-28 10:12 UTC"
+}

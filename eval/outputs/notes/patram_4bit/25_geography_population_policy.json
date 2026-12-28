@@ -1,0 +1,21 @@
+{
+ "page": "25_geography_population_policy",
+ "text": "DATE __________\n\nPro-natalist\nPaternity and maternity leave rights\nBetter childcare provisions\nIncreased child benefits\nFree pre-schools\nTax allowances for larger families\n\n1979 to 2015, although it was relaxed in 1999\npromoted contraception, placed lines on having\ntwo children, provided better jobs for one\nchildren families. The birth rate fell and population\ngrowth slowed however there is an ageing population\nand 30 million more young men than women and\nhence less freedom for families. Overall\nit worked but caused long term problems\n\n170,000 x 1000\n$1,000,000\n\n2005 (1.26) 2013 (1.45)\n2024 (1.15)",
+ "seconds": 13.9,
+ "tokens": 158,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.09,
+ "read_total_seconds": 14.22,
+ "angle": 1.0,
+ "abstain": "The page does not show the name of the teacher. There is no signature, name, or other identifying information visible on the page.",
+ "abstain_seconds": 5.63,
+ "gpu": "Tesla T4",
+ "quant": "4bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 8.2,
+ "when": "2026-12-28 09:32 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "page": "35_history_germany_1918",
+ "text": "DATE __/__/__\n\n→ Sailors in Northern Germany mutinied and took over the town of Kiel. This triggered other revolts. The Kaiser's old enemies, the Socialists, led uprisings of workers and Soldiers in other German ports. Soon, other German cities followed. In Bavaria, an independent Socialist Republic was declared. On November 11th 9th 1918, the Kaiser abdicated his throne and fled to the Netherlands\n→ Friedrich Ebert took over as leader of the Republic\n\nEconomic Impact\n\n→ Income (1/3 of 1913)\n→ Production (2/3 of 1913)\n→ 1918 → 50% of milk, 60% of butter and meat\n→ 1918 → 300,000 dead → starvation + hypothermia\n→ 600,000 widows, 2 million fatherless children, 1/8 of budget in war pensions → 1925",
+ "seconds": 29.77,
+ "tokens": 204,
+ "looped": false,
+ "diagram": "",
+ "diagram_seconds": 0,
+ "prepare_seconds": 0.21,
+ "read_total_seconds": 30.2,
+ "angle": -1.0,
+ "abstain": "The page does not show the name of the teacher. The only header information present is a blank \"DATE\" line at the top right, and the rest of the page consists of handwritten notes about the German Revolution and its economic impact. No teacher's name appears anywhere on the page.",
+ "abstain_seconds": 11.07,
+ "gpu": "Tesla T4",
+ "quant": "8bit",
+ "dtype": "float16",
+ "transformers": "4.57.6",
+ "torch": "2.14.1+cu130",
+ "peak_gpu_gb": 11.7,
+ "when": "2026-12-28 10:05 UTC"
+}
