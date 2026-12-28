@@ -20,15 +20,24 @@ flowchart LR
     F -->|no| I["❌ Dropped"]
 ```
 
-Patram does the reading. Everything after that is built from what Patram read, and nothing reaches the
-student unless it can be traced back to their own notes.
+Patram does all the reading. Everything after that is built from what Patram read. Each flashcard and quiz answer is
+compared with that text: if it isn't there it is dropped, and if the match is weak it is shown with a "check this" warning.
+
+## Try it
+
+| What you want | How |
+|---|---|
+| Run it live on a free GPU | Open [`colab/snapstudy_colab.ipynb`](colab/snapstudy_colab.ipynb) in Google Colab with a T4 GPU and your own Hugging Face token. It installs everything, tests one page from photo to flashcards, and prints a temporary public link. |
+| Check our results without a GPU | `python eval/run_eval.py --rescore` (plain Python, nothing to install) |
+| Run the evaluation again from the photos | `python eval/run_eval.py` on a machine with a GPU, or cells 9 to 11 of the notebook |
+| Look around on a laptop | The saved-readings command under [The writer](#the-writer-a-second-open-model) |
 
 ## Development process
 
 ```mermaid
 flowchart LR
-    S1["<b>Step 1 ✅</b><br/>Can Patram read<br/>real student notes?"] --> S2["<b>Step 2</b><br/>Build the<br/>pipeline"]
-    S2 --> S3["<b>Step 3</b><br/>Build the<br/>website"]
+    S1["<b>Step 1 ✅</b><br/>Can Patram read<br/>real student notes?"] --> S2["<b>Step 2 ✅</b><br/>Build the<br/>pipeline"]
+    S2 --> S3["<b>Step 3 ✅</b><br/>Build the<br/>website"]
     S3 --> S4["<b>Step 4</b><br/>Full evaluation:<br/>accuracy, baseline,<br/>speed & cost"]
     S4 --> S5["<b>Step 5</b><br/>Feedback from<br/>students"]
     style S1 fill:#d4f4dd,stroke:#2e7d32
@@ -61,7 +70,9 @@ flowchart TB
 4-bit, while its vision encoder stays at full 16-bit precision (compressing the vision encoder breaks it).
 This shows SnapStudy can run on cheap hardware.
 
-**How it did** (each answer compared with the photo: 0 = wrong, 1 = partly right, 2 = right):
+**How it did** (each answer compared with the photo: 0 = wrong, 1 = partly right, 2 = right). **Claude gave these scores by
+comparing each answer with the photo. The student has not confirmed them yet, so they are provisional.** Step 4 measures the
+same reading by counting mistakes instead.
 
 | Task | Score | Mean time / page |
 |---|---|---|
@@ -73,7 +84,7 @@ This shows SnapStudy can run on cheap hardware.
 - **3.3 pages per minute** on a free GPU.
 - **5 of 9 pages** were transcribed near-perfectly, and the other 4 were usable with small errors. None failed.
   It handled LaTeX maths, nuclear equations, a 19-line history timeline and long device lists.
-- **It never made anything up.** On all 9 pages it said the answer wasn't on the page.
+- **Asked for something that isn't there, it said so** on all 9 pages.
 
 **What went wrong:**
 
@@ -99,6 +110,34 @@ This shows SnapStudy can run on cheap hardware.
 
 Full details: [`development/01_reading_test/`](development/01_reading_test/) (notebook, raw and scored
 results, test photos).
+
+### Step 4: full evaluation (in progress, 28 Dec 2026)
+
+One script, [`eval/run_eval.py`](eval/run_eval.py), reads the pages, compares Patram with a baseline, and prints every result.
+The newest full results, page by page, are in [`eval/results/results.md`](eval/results/results.md).
+
+<!-- RESULTS -->
+**So far: 9 pages, from Patram's first run on 21 Dec.** The correct text for each page was drafted by Claude from the photo, without
+seeing Patram's answers, and **no person has checked it yet**. Treat these numbers as provisional.
+
+| Reader | Characters wrong (CER) | Words wrong (WER) | Key facts read exactly |
+|---|---|---|---|
+| **Patram 1.5**, decoder in 4-bit | **10.9%** | **16.9%** | **89 of 105 (84.8%)** |
+| Tesseract 5.3.4 (baseline) | 66.1% | 105.0% | 2 of 105 (1.9%) |
+
+- Patram made fewer mistakes than Tesseract on all 9 pages. Tesseract is built for printed text, so handwriting is hard for it.
+- **Speed:** 18.2 s per page on a Tesla T4, or 3.3 pages a minute, for reading the text.
+- **Cost of reading 1,000 pages:** $1.77 for the GPU alone at Google Cloud's price ($0.35 an hour), or $2.66 for a whole AWS machine
+  with the same GPU ($0.526 an hour). Colab itself is free. Sources and dates are in the results file.
+- **Flashcards:** 61 of 70 were supported by what Patram read, 7 were shown with "check this", and 2 were dropped.
+
+| Still to run | State |
+|---|---|
+| At least 30 pages | not run yet (9 so far) |
+| Patram and the writer live together on one GPU, with timing | not run yet |
+| What quantisation does to accuracy (4-bit against 8-bit) | not run yet |
+| Public benchmark: 100 lines of the IAM handwriting test set | not run yet |
+<!-- /RESULTS -->
 
 ## The writer: a second open model
 
@@ -139,7 +178,18 @@ end. No model writes the checks that ask for a date, a missing step, a term or t
 cuts them from lines already in the notes. The rest reuse the page's own flashcards and quiz questions. Lines flagged
 "check this" or taken from a drawing are shown but never asked about.
 
+## What is in this repository
+
+| Folder | What it holds |
+|---|---|
+| `backend/snapstudy/` | The server: straightening, Patram, the writer, the checks |
+| `frontend/` | The website and the app |
+| `colab/` | The notebook that runs everything on a free T4 |
+| `eval/` | The evaluation script, correct text for each page, raw outputs and results |
+| `development/` | The first reading test and the testing log |
+| `tests/` | `python -m pytest -q tests` |
+
 ## Status
 
-Work in progress. The website and the writer run on a laptop with Patram's saved readings of the nine test pages. The
-whole pipeline has not yet been run with live Patram and the writer together on one GPU.
+The website and the writer run on a laptop with Patram's saved readings of the nine test pages. The whole pipeline has not yet been
+run with live Patram and the writer together on one GPU. The notebook for that is written, but it has not been run on a T4 yet.

@@ -151,8 +151,49 @@ Scores are **provisional**: Claude compared each answer by eye with the photos. 
 
 ---
 
+## 2026-12-28: evaluation script, baseline and first error rates
+
+**What changed**
+- `eval/run_eval.py` runs the whole evaluation and prints the results. `--rescore` recalculates them from the saved outputs with no GPU.
+- `eval/labels/` holds the correct text of each page. For the first 9 pages, Claude drafted it from the photos alone, in a separate
+  session that never opened Patram's answers. That session had been told about four of Patram's known mistakes (the x^3 - 3x - 2 line, [15],
+  CIR, and scrambled lines), so it was not fully blind. **All 9 labels are unchecked** until the student has compared them with the photos.
+- Each label also lists 11 or 12 key facts a student would revise. A fact counts only when it is read exactly.
+- The 0-to-2 scores of 21 Dec are still Claude's, and still not confirmed by the student.
+
+**Results on the 9 pages, from the readings saved on 21 Dec** (Colab T4, decoder in 4-bit, photos not straightened)
+
+| Reader | CER | WER | Words found, any order | Key facts exact | Diagram labels |
+|---|---|---|---|---|---|
+| Patram 1.5 | 10.9% | 16.9% | 92.5% | 89 of 105 | 22 of 24 |
+| Tesseract 5.3.4 (`-l eng --psm 3`, straightened photos) | 66.1% | 105.0% | 13.0% | 2 of 105 | 0 of 24 |
+
+**What the mistakes look like**
+- **p2 and p7 are the worst pages (about 1 character in 4).** On both, Patram read most words correctly but in the wrong order: two columns
+  were mixed on p2, and a tilted paragraph was scrambled on p7. An error rate punishes that heavily.
+- **Small signs change the meaning.** "Charge of -1" became "Charge of 1-", and "Neutron -> proton + electron" became "Neutron = proton + electron".
+- **It corrects the student's spelling.** "thereom" became "theorem" and "Excercise" became "Exercise". That helps a student, but it counts as a mistake here.
+- **p4, maths:** `x^3 - 3x - 2` was read as `x^3 - 3x^2 - 2`, `(x - 5)(x + 2)` as `6x - 5(x + 2)`, and `25a` as `2sa`.
+- **p8:** all three mark allocations were read as letters: [15] as [IS], [5] as [S], [10] as [IO].
+
+**Flashcards and quiz answers** (the packs saved for the website, written by Qwen3 4B from the 21 Dec readings)
+- 61 of 70 flashcards and 28 of 30 quiz answers were supported by what Patram read. The app showed 7 and 1 more with "check this", and dropped 2 and 1.
+- Against the correct text instead of Patram's, 62 of the 68 shown flashcards and 27 of the 29 shown answers hold up. Most of the
+  others are fair answers in different words. One is a real gap in our check: a card spells out PC, MAR and MDR in full, which the
+  student never wrote. Patram added the long names when it described the drawing, so the check found them and passed the card.
+
+**Cost** (18.2 s a page, reading the text only): $1.77 per 1,000 pages for a T4 alone at Google Cloud's on-demand price of $0.35 an hour, or
+$2.66 for an AWS g4dn.xlarge at $0.526 an hour. Prices were read on 28 and 27 Dec 2026. Links are in `eval/results/results.md`.
+
+**Not run yet**
+- 30 or more pages. Only 9 have a photo and a label.
+- Live Patram and the writer together on one GPU, and so the time for a whole study pack.
+- 8-bit against 4-bit (Track 4 asks what quantisation does to accuracy).
+- The public benchmark (100 lines from the IAM handwriting test set).
+- Straightened photos read by Patram. The 21 Dec run did not straighten them.
+
+---
+
 ## Open questions / things to measure later
-- Cost per 1,000 pages on a stated GPU (Track 4 requirement).
-- Accuracy change with quantisation (Track 4 requirement).
-- Baseline to compare against: Tesseract OCR → same open model.
 - Feedback from real students (adds weight in judging).
+- Handwriting in Indian languages. Patram's model card lists English and mixed English pages.
